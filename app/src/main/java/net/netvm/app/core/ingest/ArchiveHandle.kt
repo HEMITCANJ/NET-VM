@@ -155,8 +155,10 @@ class TarArchiveHandle(private val file: File) : ArchiveHandle() {
 
                 when (typeFlag) {
                     TYPE_LONG_NAME -> {
-                        // The member's data is the real file name, NUL-terminated.
-                        val nameBytes = reader.readRange(dataOffset, size)
+                        // The member's data is the real file name, NUL-terminated. Cap the read:
+                        // a corrupt size field must not turn into a multi-gigabyte allocation.
+                        val nameLength = minOf(size, MAX_LONG_NAME_BYTES.toLong()).toInt()
+                        val nameBytes = reader.readRange(dataOffset, nameLength)
                         pendingLongName = String(nameBytes, CHARSET).trimEnd('\u0000')
                     }
                     TYPE_PAX_EXTENDED, TYPE_PAX_GLOBAL -> {
@@ -216,6 +218,10 @@ class TarArchiveHandle(private val file: File) : ArchiveHandle() {
 
     companion object {
         const val BLOCK_SIZE = 512
+
+        /** Longest GNU long-name member we will read; real paths never come close. */
+        const val MAX_LONG_NAME_BYTES = 64 * 1024
+
         private val CHARSET: Charset = Charsets.UTF_8
         private const val TYPE_REGULAR = '\u0000'
         private const val TYPE_REGULAR_ALT = '0'

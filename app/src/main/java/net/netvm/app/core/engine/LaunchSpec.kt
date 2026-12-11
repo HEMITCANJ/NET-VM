@@ -1,5 +1,6 @@
 package net.netvm.app.core.engine
 
+import kotlinx.serialization.Serializable
 import net.netvm.app.core.config.AdbConfig
 import net.netvm.app.core.config.DeviceMapping
 import net.netvm.app.core.config.DisplaySpec
@@ -14,6 +15,7 @@ import net.netvm.app.core.partition.Partition
  * This is the distinction the spec draws between the two startup methods, and it is a property of
  * the *launch*, not of the image — the same imported ROM can be booted either way.
  */
+@Serializable
 enum class KernelMode {
     /** AEMU boots the guest's own kernel under full hardware virtualisation. */
     FULL,
@@ -26,6 +28,7 @@ enum class KernelMode {
 }
 
 /** Which knobs the engine is allowed to move when tuning for speed. */
+@Serializable
 enum class PerformanceProfile {
     /** Favour frame time over battery — the default for interactive use. */
     PERFORMANCE,
@@ -41,6 +44,7 @@ enum class PerformanceProfile {
  * Built by an [EngineBackend] and then handed to whatever actually executes it, so the argument
  * construction is testable without an emulator present.
  */
+@Serializable
 data class LaunchSpec(
     val vmId: String,
     val mode: EngineMode,

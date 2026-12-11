@@ -63,7 +63,7 @@ class AemuBackend : BaseEngineBackend() {
     override val mode: EngineMode = EngineMode.AEMU
 
     override fun validate(vm: VirtualMachine): List<String> {
-        val problems = baseProblems(vm)
+        val problems = baseProblems(vm).toMutableList()
         val config = vm.config
 
         if (config.engine != EngineMode.AEMU) {
@@ -140,7 +140,7 @@ class SharedKernelBackend : BaseEngineBackend() {
     override val mode: EngineMode = EngineMode.SHARED_KERNEL
 
     override fun validate(vm: VirtualMachine): List<String> {
-        val problems = baseProblems(vm)
+        val problems = baseProblems(vm).toMutableList()
         val config = vm.config
 
         if (config.engine != EngineMode.SHARED_KERNEL) {

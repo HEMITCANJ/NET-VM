@@ -239,11 +239,8 @@ object ImportPlanner {
         )
     }
 
-    /** Filesystem superblocks, sparse images and boot images all qualify. */
-    private fun looksLikeImage(header: ByteArray): Boolean =
-        FormatDetector.isSparse(header) ||
-            FormatDetector.isFilesystemImage(header) ||
-            header.startsWithAscii("ANDROID!")
+    /** Filesystem superblocks, sparse images, boot images and AVB vbmeta all qualify. */
+    private fun looksLikeImage(header: ByteArray): Boolean = FormatDetector.isInstallableImage(header)
 
     private fun ByteArray.startsWithAscii(prefix: String): Boolean {
         if (size < prefix.length) return false

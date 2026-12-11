@@ -8,10 +8,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import net.netvm.app.ui.detail.VmDetailScreen
+import net.netvm.app.ui.importing.ImportScreen
+import net.netvm.app.ui.market.MarketScreen
 import net.netvm.app.ui.screens.HomeScreen
+import net.netvm.app.ui.settings.SettingsScreen
 import net.netvm.app.ui.theme.NetVmPalette
 import net.netvm.app.ui.theme.NetVmTheme
 
@@ -51,6 +57,31 @@ fun NetVmRoot() {
                 onOpenImport = { navController.navigate(Routes.IMPORT) },
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
             )
+        }
+        composable(Routes.IMPORT) {
+            ImportScreen(
+                onBack = { navController.popBackStack() },
+                onImported = { id ->
+                    navController.popBackStack()
+                    navController.navigate(Routes.vmDetail(id))
+                },
+            )
+        }
+        composable(
+            route = Routes.VM_DETAIL,
+            arguments = listOf(navArgument("vmId") { type = NavType.StringType }),
+        ) { entry ->
+            val vmId = entry.arguments?.getString("vmId") ?: return@composable
+            VmDetailScreen(
+                vmId = vmId,
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(Routes.MARKET) {
+            MarketScreen(onBack = { navController.popBackStack() })
+        }
+        composable(Routes.SETTINGS) {
+            SettingsScreen(onBack = { navController.popBackStack() })
         }
     }
 }

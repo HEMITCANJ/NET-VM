@@ -10,6 +10,9 @@ captures/
 .externalNativeBuild/
 .cxx/
 
+# Kotlin compiler session scratch
+.kotlin/
+
 # Local SDK location
 local.properties
 

@@ -1,11 +1,14 @@
 package net.netvm.app.core.partition
 
+import kotlinx.serialization.Serializable
+
 /**
  * Guest partitions NETVM knows how to install.
  *
  * `system` is the only hard requirement — without it there is no guest. Every other partition is
  * optional and, when absent, can be supplied by AEMU's virtual hardware model instead of an image.
  */
+@Serializable
 enum class Partition(
     val label: String,
     val required: Boolean,
@@ -30,6 +33,7 @@ enum class Partition(
 }
 
 /** Where a partition image came from — kept so the UI can explain an install back to the user. */
+@Serializable
 enum class ImageSource {
     /** A GSI / factory `system.img`, possibly sparse or erofs. */
     SYSTEM_IMAGE,
@@ -46,6 +50,7 @@ enum class ImageSource {
 }
 
 /** A concrete image file backing one partition of one VM. */
+@Serializable
 data class PartitionImage(
     val partition: Partition,
     val path: String,

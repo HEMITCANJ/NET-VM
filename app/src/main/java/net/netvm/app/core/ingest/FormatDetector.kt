@@ -62,7 +62,8 @@ object FormatDetector {
 
         // Magics first: they beat a misleading extension.
         if (header.startsWithAscii("CrAU")) return ImportKind.PAYLOAD
-        if (header.startsWithAscii("ustar")) return ImportKind.ROM_ARCHIVE
+        // ustar sits at offset 257, not at the start of the header block.
+        if (header.startsWithAsciiAt("ustar", TAR_MAGIC_OFFSET)) return ImportKind.ROM_ARCHIVE
         if (header.startsWithAscii("BZh") || header.isGzip()) return ImportKind.ROM_ARCHIVE
         if (header.startsWithAscii("PK\u0003\u0004") || header.startsWithAscii("PK\u0005\u0006")) {
             return if (isArchiveName(lower)) ImportKind.ROM_ARCHIVE else ImportKind.RECOVERY_ZIP
@@ -84,7 +85,7 @@ object FormatDetector {
     fun detectImageContainer(header: ByteArray): ImageContainer = when {
         header.isEmpty() -> ImageContainer.UNKNOWN
         isSparse(header) -> ImageContainer.SPARSE
-        isErofs(header) -> ImageContainer.EROFs
+        isErofs(header) -> ImageContainer.EROFS
         isF2fs(header) -> ImageContainer.F2FS
         isExt4(header) -> ImageContainer.EXT4
         // No superblock magic anywhere: treat as a plain raw image rather than refusing it,
@@ -108,6 +109,19 @@ object FormatDetector {
 
     fun isFilesystemImage(header: ByteArray): Boolean =
         isExt4(header) || isErofs(header) || isF2fs(header)
+
+    /** `boot.img` and `recovery.img` open with the boot magic; without it they look like junk. */
+    fun isBootImage(header: ByteArray): Boolean = header.startsWithAscii("ANDROID!")
+
+    /**
+     * AVB vbmeta partitions open with `AVB0`. The spec lists vbmeta as an importable partition, so
+     * it has to be recognised — a ROM archive whose vbmeta is skipped would fail verified boot.
+     */
+    fun isVbmeta(header: ByteArray): Boolean = header.startsWithAscii("AVB0")
+
+    /** Any header NETVM recognises as something installable. */
+    fun isInstallableImage(header: ByteArray): Boolean =
+        isFilesystemImage(header) || isSparse(header) || isBootImage(header) || isVbmeta(header)
 
     /**
      * Maps a file name onto the partition it would install, or null when the name says nothing
@@ -134,9 +148,11 @@ object FormatDetector {
         listOf(".tar", ".tgz", ".tar.gz", ".tar.md5", ".zip.md5", ".pac", ".iso", ".nbh", ".sbf")
             .any { lowerName.endsWith(it) }
 
-    private fun ByteArray.startsWithAscii(prefix: String): Boolean {
-        if (size < prefix.length) return false
-        return prefix.indices.all { this[it] == prefix[it].code.toByte() }
+    private fun ByteArray.startsWithAscii(prefix: String): Boolean = startsWithAsciiAt(prefix, 0)
+
+    private fun ByteArray.startsWithAsciiAt(prefix: String, offset: Int): Boolean {
+        if (size < offset + prefix.length) return false
+        return prefix.indices.all { this[offset + it] == prefix[it].code.toByte() }
     }
 
     private fun ByteArray.isGzip(): Boolean =

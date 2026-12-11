@@ -228,6 +228,11 @@ data class VmConfig(
 
     companion object {
         const val MAX_DEVICE_MAPPINGS = 64
-        private val KEY_PATTERN = Regex("""^[A-Za-z0-9_.-]+(?:\.[A-Za-z0-9_-]+)*$""")
+
+        /**
+         * Android property keys are dot-separated segments of `[A-Za-z0-9_-]`. Requiring at least
+         * one dot rejects bare words like `nodot`, and forbidding empty segments rejects `a..b`.
+         */
+        private val KEY_PATTERN = Regex("""^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+$""")
     }
 }

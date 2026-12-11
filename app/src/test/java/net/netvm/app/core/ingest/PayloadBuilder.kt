@@ -63,7 +63,7 @@ internal object PayloadBuilder {
         op.srcExtents.forEach { add(bytesField(4, encodeExtent(it))) }
         op.dstExtents.forEach { add(bytesField(6, encodeExtent(it))) }
         op.dstLength?.let { add(varField(7, it)) }
-    }.toByteArray().let { concat(*it) }
+    }.let { concat(*it.toTypedArray()) }
 
     data class Partition(
         val name: String,
@@ -81,7 +81,7 @@ internal object PayloadBuilder {
             add(bytesField(7, concat(varField(1, it), bytesField(2, ByteArray(32)))))
         }
         partition.operations.forEach { add(bytesField(8, encodeOperation(it))) }
-    }.toByteArray().let { concat(*it) }
+    }.let { concat(*it.toTypedArray()) }
 
     data class Manifest(
         val blockSize: Int = 4096,
@@ -99,7 +99,7 @@ internal object PayloadBuilder {
         manifest.partitions.forEach { add(bytesField(manifest.partitionsField, encodePartition(it))) }
         add(varField(14, manifest.maxTimestamp))
         manifest.securityPatch?.let { add(stringField(18, it)) }
-    }.toByteArray().let { concat(*it) }
+    }.let { concat(*it.toTypedArray()) }
 
     /**
      * @param headerLayout [PayloadHeaderLayout.WIDE] writes an 8-byte version at offset 4;
