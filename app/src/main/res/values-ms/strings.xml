@@ -1,0 +1,1028 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- создано app/l10n/gen.py, правьте langs/*.py -->
+<resources>
+    <string name="channel_vm">Sistem sedang berjalan</string>
+    <string name="vm_running">%1$s sedang berjalan</string>
+    <string name="vm_running_hint">Ketik untuk kembali ke skrin sistem</string>
+    <string name="lib_subtitle">Perisian tegar Android klasik pada telefon moden</string>
+    <string name="help">Fail yang disokong</string>
+    <string name="add_firmware">Tambah perisian tegar</string>
+    <string name="settings">Tetapan</string>
+    <string name="delete_title">Padam “%1$s”?</string>
+    <string name="delete_text">Sistem dan semua data di dalamnya akan dipadam (%1$s). Folder kad memori kongsi akan kekal.</string>
+    <string name="delete">Padam</string>
+    <string name="cancel">Batal</string>
+    <string name="name">Nama</string>
+    <string name="save">Simpan</string>
+    <string name="storage_title">Folder kongsi untuk sistem</string>
+    <string name="storage_text">Benarkan akses kepada semua fail: kad memori setiap sistem akan berada dalam folder AEmulator pada storan dalaman — mudah untuk APK, muzik dan foto.</string>
+    <string name="allow">Benarkan</string>
+    <string name="empty_title">Belum ada sistem</string>
+    <string name="empty_text">Tambah perisian tegar ARM untuk Android 2.2–6.0: ZIP pemulihan, arkib Odin (.tar.md5), system.img atau imej kilang.</string>
+    <string name="empty_help">Fail yang manakah berfungsi?</string>
+    <string name="import_failed">Import gagal</string>
+    <string name="import_running">Mengimport perisian tegar</string>
+    <string name="import_done">Perisian tegar ditambah</string>
+    <string name="import_start">Memulakan</string>
+    <string name="import_ready">Selesai</string>
+    <string name="ok">Faham</string>
+    <string name="last_boot">But terakhir: %1$d s</string>
+    <string name="start">Mula</string>
+    <string name="rename">Namakan semula</string>
+    <string name="help_title">Perisian tegar yang disokong</string>
+    <string name="help_text">• Android 2.2 dan 4.0–4.4: sokongan utama; 5.x–6.x: eksperimen.\n• Hanya perisian tegar ARM 32-bit (armeabi / armeabi-v7a).\n\nFormat:\n• ZIP pemulihan CWM/TWRP (MIUI, CyanogenMod, port, kebanyakan ROM tersuai);\n• Samsung: Odin .tar / .tar.md5 atau ZIP dengan AP_*.tar.md5;\n• imej kilang Google (.tgz / .zip);\n• system.img (ext4, sparse, YAFFS2), sandaran TWRP system.ext4.win;\n• OTA dengan system.new.dat(.br) + system.transfer.list.\n\nPaling baik jika arkib mengandungi boot.img: susunan permulaan perkhidmatan diambil daripadanya.</string>
+    <string name="vs_screen">Skrin tetamu</string>
+    <string name="vs_fixed_2x">Android 2.x menggunakan skrin tetap 480×800 pada 240 dpi.</string>
+    <string name="vs_screen_hint">Skrin yang lebih kecil menjadikan sistem lebih pantas.</string>
+    <string name="vs_perf">Prestasi</string>
+    <string name="vs_gpu">GPU telefon</string>
+    <string name="vs_gpu_sub">Grafik perkakasan melalui jambatan GL. Matikan jika paparan rosak.</string>
+    <string name="vs_hwui">Pecutan perkakasan aplikasi (hwui)</string>
+    <string name="vs_hwui_sub">Lebih lancar, tetapi sesetengah perisian tegar menunjukkan artifak.</string>
+    <string name="vs_jit">Dalvik JIT</string>
+    <string name="vs_jit_sub">Lebih pantas; tanpanya perisian tegar yang cerewet lebih stabil.</string>
+    <string name="vs_legacy">Enjin 2.x sandaran</string>
+    <string name="vs_legacy_sub">Enjin Desire HD yang lebih lama: GLES 1.x sahaja, skrin 480×800. Gunakannya jika enjin utama gagal.</string>
+    <string name="vs_lowram">Mod memori rendah</string>
+    <string name="vs_lowram_sub">ro.config.low_ram — sistem menjimatkan memori.</string>
+    <string name="vs_proxy">Proksi TLS moden</string>
+    <string name="vs_proxy_sub">Membolehkan pelayar dan aplikasi lama membuka laman HTTPS masa kini.</string>
+    <string name="vs_controls">Kawalan</string>
+    <string name="vs_nav">Bar butang Android</string>
+    <string name="vs_nav_sub">Kembali, Utama, Terkini dan Menu di bawah skrin.</string>
+    <string name="vs_awake">Kekalkan skrin hidup</string>
+    <string name="vs_awake_sub">Semasa sistem dibuka.</string>
+    <string name="vs_single">Sentuhan tunggal</string>
+    <string name="vs_single_sub">Untuk perisian tegar yang tidak memahami multisentuh.</string>
+    <string name="vm_booting_short">Membut · %1$d s</string>
+    <string name="menu">Menu</string>
+    <string name="log">Log</string>
+    <string name="vol_up">Kelantangan +</string>
+    <string name="vol_down">Kelantangan −</string>
+    <string name="power">Butang kuasa</string>
+    <string name="shutdown">Matikan sistem</string>
+    <string name="back">Kembali</string>
+    <string name="home">Utama</string>
+    <string name="recents">Terkini</string>
+    <string name="failed_start">Gagal dimulakan</string>
+    <string name="close">Tutup</string>
+    <string name="retry">Cuba lagi</string>
+    <string name="st_preparing">Bersedia</string>
+    <string name="st_booting">Membut sistem · %1$d s</string>
+    <string name="st_stopping">Sedang dimatikan</string>
+    <string name="first_boot_hint">But pertama mengambil masa lebih lama: sistem mengoptimumkan aplikasi.</string>
+    <string name="host">Hos</string>
+    <string name="guest_log">Tetamu (logcat)</string>
+    <string name="as_appearance">Penampilan</string>
+    <string name="as_language">Bahasa</string>
+    <string name="as_lang_system">Lalai sistem</string>
+    <string name="as_theme">Tema</string>
+    <string name="as_theme_system">Sistem</string>
+    <string name="as_theme_light">Cerah</string>
+    <string name="as_theme_dark">Gelap</string>
+    <string name="as_dynamic">Warna dinamik</string>
+    <string name="as_dynamic_sub">Warna daripada kertas dinding anda (Android 12+)</string>
+    <string name="as_defaults">Lalai untuk sistem baharu</string>
+    <string name="as_defaults_sub">Digunakan pada setiap perisian tegar yang anda import mulai sekarang</string>
+    <string name="as_links">Projek</string>
+    <string name="as_site">Laman web</string>
+    <string name="as_channel">Saluran Telegram</string>
+    <string name="as_author">Pengarang</string>
+    <string name="as_orig">Pengarang asal</string>
+    <string name="as_orig_sub">Pencipta emulator Desire HD dan One M7 yang menjadi asas projek ini</string>
+    <string name="as_github">Kod sumber di GitHub</string>
+    <string name="as_version">Versi %1$s</string>
+    <string name="as_about">AEmulator Plus menjalankan perisian tegar Android klasik pada telefon moden. Percuma dan sumber terbuka.</string>
+    <string name="vs_memory_mode">Pengurusan memori</string>
+    <string name="vs_memory_light">Ringan</string>
+    <string name="vs_memory_medium">Sederhana</string>
+    <string name="vs_memory_aggressive">Agresif</string>
+    <string name="vs_memory_light_sub">Apl latar belakang hanya dihentikan apabila memori telefon itu sendiri hampir habis. Paling sedikit mula semula; menggunakan paling banyak memori. Berkuat kuasa selepas VM dimulakan semula sepenuhnya.</string>
+    <string name="vs_memory_medium_sub">Seimbang: mengekalkan bilangan sederhana apl latar belakang dan menghentikan selebihnya apabila memori bebas semakin berkurangan. Berkuat kuasa selepas VM dimulakan semula sepenuhnya.</string>
+    <string name="vs_memory_aggressive_sub">Mengekalkan beberapa apl latar belakang sahaja dan menyemak dengan kerap, jadi memori dibebaskan awal. Menggunakan paling sedikit memori, tetapi apl lebih kerap dimulakan semula. Berkuat kuasa selepas VM dimulakan semula sepenuhnya.</string>
+    <string name="as_accent">Warna aksen</string>
+    <string name="as_accent_sub">Pilih mana-mana warna untuk menggayakan semula keseluruhan aplikasi</string>
+    <string name="as_accent_default">Matahari terbenam (lalai)</string>
+    <string name="as_accent_pick">Pilih warna</string>
+    <string name="as_accent_reset">Set semula</string>
+    <string name="as_accent_apply">Guna</string>
+    <string name="as_accent_hex">Hex</string>
+    <string name="as_accent_hue">Rona</string>
+    <string name="as_accent_sat">Ketepuan</string>
+    <string name="as_accent_val">Kecerahan</string>
+    <string name="log_copy">Salin</string>
+    <string name="log_export">Eksport .log</string>
+    <string name="log_copied">Disalin ke papan keratan</string>
+    <string name="log_exported">Log disimpan</string>
+    <string name="log_export_failed">Tidak dapat menyimpan log</string>
+    <string name="vs_width">Lebar</string>
+    <string name="vs_height">Tinggi</string>
+    <string name="vs_dpi">DPI</string>
+    <string name="vs_ram">RAM tetamu</string>
+    <string name="vs_ram_auto">Automatik</string>
+    <string name="vs_ram_host">Hos / maks.</string>
+    <string name="vs_ram_custom">Tersuai</string>
+    <string name="vs_ram_custom_hint">Jumlah</string>
+    <string name="vs_network">Rangkaian yang dilaporkan</string>
+    <string name="vs_network_sub">Apa yang dipaparkan bar status: 2G hingga LTE. Lalai 2G, kerana tidak semua perisian tegar dapat mengendalikan 3G atau lebih baharu</string>
+    <string name="m_network">Rangkaian</string>
+    <string name="vs_radio_title">Radio</string>
+    <string name="vs_radio">Tiru modul radio</string>
+    <string name="vs_radio_sub">Telefoni, IMEI dan isyarat. Dimatikan: perisian tegar berkelakuan seperti tablet Wi-Fi</string>
+    <string name="vs_random">Rawak</string>
+    <string name="vs_device_id">Identiti peranti</string>
+    <string name="vs_serial">Nombor siri</string>
+    <string name="vs_kernel">Versi kernel</string>
+    <string name="vs_kernel_sub">Dipaparkan dalam /proc/version dan uname -r (cth. 3.0.31-custom, atau baris penuh “Linux version ...”). Berkuat kuasa pada but seterusnya. Kosong = lalai</string>
+    <string name="vs_baseband">Versi baseband</string>
+    <string name="vs_baseband_sub">Dilaporkan sebagai gsm.version.baseband dan oleh modem. Berkuat kuasa pada but seterusnya. Kosong = lalai</string>
+    <string name="vs_serial_sub">Dilaporkan sebagai ro.serialno dan ro.boot.serialno (huruf dan digit, sehingga 32). Berkuat kuasa pada but seterusnya. Kosong = lalai</string>
+    <string name="vs_advanced">Lanjutan</string>
+    <string name="vs_qemu_args">Pilihan qemu tambahan</string>
+    <string name="vs_qemu_args_sub">Contoh: -d unimp DHD_TBFLUSH=2 (NAME=value menjadi pemboleh ubah persekitaran)</string>
+    <string name="vs_strace">Jejak panggilan sistem perkhidmatan</string>
+    <string name="vs_strace_sub">Nama perkhidmatan dipisahkan dengan koma, cth. mediaserver,zygote. Memperlahankan perkhidmatan tersebut dan menulis jejak ke log mereka. Berkuat kuasa pada but seterusnya.</string>
+    <string name="vs_wifi">Rangkaian Wi-Fi</string>
+    <string name="vs_wifi_sub">Menunjukkan internet hos kepada VM sebagai rangkaian Wi-Fi yang bersambung dan bukannya Ethernet. Android 1.0–17 (8–17: eksperimen). Berkuat kuasa pada but seterusnya.</string>
+    <string name="vs_wifi_ssid">Nama rangkaian (SSID)</string>
+    <string name="vs_wifi_ssid_sub">Sehingga 32 bait</string>
+    <string name="vs_wifi_ssid_error">Nama rangkaian tidak boleh kosong</string>
+    <string name="vs_wifi_password">Kata laluan</string>
+    <string name="vs_wifi_password_sub">Biarkan kosong untuk rangkaian terbuka. WPA2 memerlukan 8–63 aksara.</string>
+    <string name="vs_wifi_password_error">Gunakan 8–63 aksara, atau biarkan kosong untuk rangkaian terbuka</string>
+    <string name="vs_wifi_show">Tunjuk</string>
+    <string name="vs_wifi_hide">Sembunyi</string>
+    <string name="vs_hardware">ro.hardware</string>
+    <string name="vs_hardware_default">Lalai perisian tegar</string>
+    <string name="vs_hardware_pick">Pilih</string>
+    <string name="vs_hardware_sub">Nilai ro.hardware yang diberikan kepada tetamu semasa pelancaran. Sistem mencari pustaka HAL berdasarkannya (gralloc.&lt;value&gt;.so, lights.&lt;value&gt;.so…), jadi ubah hanya jika anda tahu apa yang dijangka oleh perisian tegar. Berkuat kuasa selepas VM dimulakan semula sepenuhnya.</string>
+    <string name="m_power_menu">Menu kuasa</string>
+    <string name="m_keyboard">Tunjuk/sembunyi papan kekunci</string>
+    <string name="m_paste">Tampal teks daripada papan keratan</string>
+    <string name="m_sms">SMS palsu</string>
+    <string name="m_battery">Bateri</string>
+    <string name="m_screenshot">Tangkapan skrin</string>
+    <string name="m_settings">Buka tetapan Android</string>
+    <string name="m_reboot">Mulakan semula</string>
+    <string name="m_clip_empty">Papan keratan kosong</string>
+    <string name="m_screenshot_saved">Disimpan: %1$s</string>
+    <string name="m_save_logs">Simpan log ke Muat Turun</string>
+    <string name="m_save_logs_start">Menyimpan log…</string>
+    <string name="m_save_logs_ok">Log disimpan: %1$s</string>
+    <string name="m_save_logs_fail">Tidak dapat menyimpan log: %1$s</string>
+    <string name="m_failed">Gagal</string>
+    <string name="m_sms_sent">SMS dihantar ke peti masuk</string>
+    <string name="m_sms_from">Daripada</string>
+    <string name="m_sms_body">Mesej</string>
+    <string name="m_send">Hantar</string>
+    <string name="m_charging">Mengecas</string>
+    <string name="m_host_battery">Guna bateri hos</string>
+    <string name="m_apply">Guna</string>
+    <string name="m_reset">Set semula</string>
+    <string name="m_call">Panggilan masuk palsu</string>
+    <string name="m_call_ring">Panggil</string>
+    <string name="fw_folder_title">Perisian tegar dalam folder</string>
+    <string name="fw_folder_import">Import</string>
+    <string name="m_reboot_recovery">Mulakan semula ke pemulihan</string>
+    <string name="m_reboot_system">Mulakan semula ke sistem</string>
+    <string name="vs_recovery">Pemulihan</string>
+    <string name="vs_recovery_none">Tidak dipasang</string>
+    <string name="vs_recovery_sub">Mulakan semula ke dalamnya daripada menu ⋮. recovery.img TWRP, OrangeFox atau CWM boleh menggantikannya.</string>
+    <string name="vs_recovery_install">Pasang…</string>
+    <string name="vs_recovery_failed">Bukan imej pemulihan</string>
+    <string name="vs_ota">OTA</string>
+    <string name="vs_ota_install">Pasang imej OTA delta di atas imej sistem ini</string>
+    <string name="vs_ota_sub">Zip kemas kini tokokan. Metadatanya disemak dengan build.prop sistem ini sebelum apa-apa diubah.</string>
+    <string name="vs_ota_button">Pasang…</string>
+    <string name="vs_ota_checking">Menyemak OTA…</string>
+    <string name="vs_ota_confirm_title">Pasang OTA ini?</string>
+    <string name="vs_ota_confirm">Sistem ini:\n%1$s\n\nakan dikemas kini kepada:\n%2$s\n\n/system dan ramdisk but VM akan ditampal dan cache dalvik dikosongkan; aplikasi dan data dikekalkan. Jika ada yang tidak sepadan, tiada apa-apa yang diubah.</string>
+    <string name="vs_ota_partial">Amaran: sistem ini hanya mempunyai thumbprint binaan, bukan cap jari penuh. Hanya versi Android, ID binaan, tokokan, jenis binaan dan kunci tandatangan dibandingkan; pengilang, produk dan model tidak dapat disahkan. Teruskan juga?</string>
+    <string name="vs_ota_confirm_ok">Pasang</string>
+    <string name="vs_ota_working">Memasang OTA… %1$s</string>
+    <string name="vs_ota_done">Dikemas kini kepada %1$s (%2$d fail ditampal, %3$d ditambah, %4$d dibuang).</string>
+    <string name="vs_ota_failed">OTA tidak dipasang: %1$s</string>
+    <string name="m_adb">ADB melalui rangkaian</string>
+    <string name="m_shell">Shell ADB</string>
+    <string name="m_shell_hint">Shell root perisian tegar. Taip arahan (cth. ls /sdcard, getprop, pm list packages).</string>
+    <string name="m_shell_input">Arahan</string>
+    <string name="m_shell_clear">Kosongkan</string>
+    <string name="m_shell_ctrlc">Ctrl+C</string>
+    <string name="m_adb_enable">Dayakan</string>
+    <string name="m_adb_hint">Sesiapa sahaja pada rangkaian Wi-Fi ini mendapat shell root perisian tegar. Matikan pada rangkaian awam.</string>
+    <string name="add_import">Import fail perisian tegar</string>
+    <string name="add_import_sub">ZIP, TAR/MD5, IMG, sandaran TWRP &amp; CWM</string>
+    <string name="add_container">Kontena baharu</string>
+    <string name="add_container_sub">Satu lagi salinan perisian tegar yang anda ada: aplikasi, data, kad dan tetapan sendiri</string>
+    <string name="container_chip">Kontena</string>
+    <string name="container_copy_data">Salin aplikasi dan data juga</string>
+    <string name="container_hint">Kontena ialah salinan perisian tegar yang lengkap dan berasingan, termasuk /system: memasang atau mengubah satu tidak menjejaskan yang lain. /data bermula kosong kecuali disalin.</string>
+    <string name="container_create">Cipta</string>
+    <string name="section_systems">Sistem</string>
+    <string name="section_containers">Kontena</string>
+    <string name="container_of">Berasaskan: %1$s</string>
+    <string name="vs_fulldex">Kompilasi penuh aplikasi</string>
+    <string name="vs_fulldex_sub">ART menyusun aplikasi kepada kod mesin: but pertama dan pemasangan mengambil masa jauh lebih lama, aplikasi berjalan lebih pantas</string>
+    <string name="m_install_apk">Pasang APK…</string>
+    <string name="m_install_apk_start">Memasang…</string>
+    <string name="m_device">Keadaan peranti</string>
+    <string name="m_airplane">Mod pesawat</string>
+    <string name="m_stay_awake">Kekalkan skrin hidup</string>
+    <string name="as_updates">Kemas kini</string>
+    <string name="as_auto_updates">Semak kemas kini secara automatik</string>
+    <string name="as_auto_updates_sub">Semak GitHub untuk keluaran baharu apabila aplikasi dimulakan</string>
+    <string name="as_check_updates">Semak kemas kini</string>
+    <string name="as_check_updates_sub">Versi semasa: %1$s</string>
+    <string name="update_available_title">Kemas kini tersedia</string>
+    <string name="update_available_msg">Versi baharu %1$s tersedia. Adakah anda mahu mengemas kini?</string>
+    <string name="update_latest">Anda menggunakan versi terkini (%1$s)</string>
+    <string name="update_checking">Menyemak kemas kini…</string>
+    <string name="update_btn">Kemas kini</string>
+    <string name="update_later">Nanti</string>
+    <string name="update_downloading">Memuat turun kemas kini…</string>
+    <string name="update_install">Pasang</string>
+    <string name="update_error">Gagal menyemak kemas kini: %1$s</string>
+    <string name="update_download_error">Muat turun gagal: %1$s</string>
+    <string name="update_open_github">Lihat di GitHub</string>
+    <string name="vs_camera">Kamera hos (eksperimen)</string>
+    <string name="vs_camera_sub">ROM HAL1: pratonton dan foto 640×480, kamera belakang/depan. Memerlukan kebenaran dan mulakan semula VM sepenuhnya. Kamera ditutup apabila AEmulator Plus berada di latar belakang; buka semula aplikasi kamera tetamu. Video dirakam pada 640×480.</string>
+    <string name="vs_microphone">Mikrofon hos (eksperimen)</string>
+    <string name="vs_microphone_sub">Aplikasi tetamu merakam daripada mikrofon telefon (perakam suara, nota). Memerlukan kebenaran dan mulakan semula VM sepenuhnya. Rakaman berhenti apabila AEmulator Plus berada di latar belakang; buka semula aplikasi perakam tetamu. ROM 4.x sahaja.</string>
+    <string name="microphone_permission_denied">Kebenaran mikrofon ditolak. Aplikasi tetamu akan merakam senyap; berikan kebenaran dalam tetapan aplikasi Android dan mulakan semula VM sepenuhnya untuk mencuba lagi.</string>
+    <string name="vs_sim_title">Kad SIM</string>
+    <string name="vs_sim_present">Kad SIM dimasukkan</string>
+    <string name="vs_sim2_present">Kad SIM kedua dimasukkan</string>
+    <string name="vs_sim_present_sub">Dimatikan: slot kosong dan perisian tegar menunjukkan “Tiada kad SIM”. Berkuat kuasa pada but seterusnya.</string>
+    <string name="vs_sim_preset">Pengendali</string>
+    <string name="vs_sim_preset_sub">Rangkaian sebenar, atau taip kod di bawah. ✓ = perisian tegar ini mempunyai tetapan data mudah alih (APN) untuknya</string>
+    <string name="vs_sim_default">Lalai perisian tegar</string>
+    <string name="vs_sim_name">Nama pengendali</string>
+    <string name="vs_sim_code_error">MCC mempunyai 3 digit, MNC 2 atau 3</string>
+    <string name="vs_sim_no_apn">Perisian tegar ini tiada tetapan data mudah alih (APN) untuk pengendali ini, jadi data mudah alih mungkin tidak bersambung. Panggilan, SMS dan Wi-Fi tidak terjejas.</string>
+    <string name="vs_sim_number">Nombor telefon</string>
+    <string name="vs_sim_number_sub">Dipaparkan dalam Tetapan › Perihal telefon › Status</string>
+    <string name="vs_dual_sim">SIM dwi</string>
+    <string name="vs_dual_sim_sub">SIM palsu kedua. Hanya perisian tegar yang dibina untuk dua SIM menggunakannya (banyak yang daripada Samsung dan MediaTek). Berkuat kuasa pada but seterusnya.</string>
+    <string name="vs_wifi_signal">Kekuatan isyarat</string>
+    <string name="vs_wifi_signal_sub">Bilangan bar yang dipaparkan ikon Wi-Fi</string>
+    <string name="camera_permission_denied">Kebenaran kamera ditolak. ROM akan but tanpa akses kamera hos; berikan kebenaran dalam tetapan aplikasi Android dan mulakan semula VM sepenuhnya untuk mencuba lagi.</string>
+    <string name="vs_skip_setup">Langkau wizard persediaan</string>
+    <string name="vs_skip_setup_sub">Tandakan persediaan sebagai selesai dan lumpuhkan aplikasi persediaan yang dikenali pada but penuh seterusnya. Mematikannya tidak menetapkan semula persediaan yang telah selesai. Sokongan OEM mungkin berbeza.</string>
+    <string name="catalog_title">Katalog ROM</string>
+    <string name="catalog_open">Buka katalog ROM</string>
+    <string name="catalog_roms">ROM</string>
+    <string name="catalog_source">Sumber katalog</string>
+    <string name="catalog_url">URL rom.list</string>
+    <string name="catalog_url_hint">URL HTTP atau HTTPS. HTTPS disyorkan.</string>
+    <string name="catalog_reset_source">Pulihkan URL lalai</string>
+    <string name="catalog_refresh">Muat semula</string>
+    <string name="catalog_retry">Cuba lagi</string>
+    <string name="catalog_section_source">Buka sumber bahagian</string>
+    <string name="catalog_download_rom">Muat turun %1$s</string>
+    <string name="catalog_back_sections">Kembali ke bahagian</string>
+    <string name="catalog_reported">Status keserasian ROM tidak disahkan oleh aplikasi.</string>
+    <string name="catalog_no_roms">Tiada ROM buat masa ini.</string>
+    <string name="catalog_no_url">URL muat turun ROM tidak tersedia sekarang.</string>
+    <string name="catalog_status_unknown">Tidak diketahui</string>
+    <string name="catalog_status_no_boot">Tidak dapat but</string>
+    <string name="catalog_status_issues">Boleh but tetapi bermasalah</string>
+    <string name="catalog_status_works">Berfungsi</string>
+    <string name="catalog_load_failed">Tidak dapat memuatkan katalog: %1$s</string>
+    <string name="catalog_warnings">Data katalog tidak sah atau tidak lengkap pada baris: %1$s</string>
+    <string name="browser_unavailable">Tiada pelayar tersedia untuk membuka pautan ini.</string>
+    <string name="m_minimize">Kecilkan</string>
+    <string name="open_vm">Buka</string>
+    <string name="vm_restarting">Memulakan semula mesin maya…</string>
+    <string name="vm_restart_failed">Tidak dapat memulakan semula emulator. Tutup skrin ini dan buka perisian tegar sekali lagi.</string>
+    <string name="as_license_notices">Notis lesen dan pengubahsuaian</string>
+    <string name="vm_storage_busy">Storan VM sedang sibuk. Tunggu sehingga set semula data selesai, kemudian cuba lagi.</string>
+    <string name="lpm_start">Mula dalam mod mengecas sahaja</string>
+    <string name="vm_reset_data">Set semula data VM</string>
+    <string name="vm_reset_warning">Matikan VM dahulu. Padam secara kekal aplikasi tetamu, akaun, tetapan dan data dalaman (/data dan /cache)? Tiada sandaran dibuat. Perisian tegar, tetapan VM, pemulihan dan folder kad SD kongsi dikekalkan.</string>
+    <string name="vm_reset_done">Data VM telah ditetapkan semula secara kekal. Tiada sandaran dibuat.</string>
+    <string name="vm_reset_failed">Tidak dapat melengkapkan set semula. Matikan semua VM sepenuhnya dan semak fail imej. Jika pemadaman telah bermula, sebahagian data mungkin sudah dipadam secara kekal.</string>
+    <string name="vm_export">Eksport VM (.aessvm)</string>
+    <string name="vm_export_info">Hentikan semua VM dahulu. Pilih apa yang hendak disertakan. Fail kad SD kongsi tidak disertakan.</string>
+    <string name="vm_export_data">Sertakan partition data</string>
+    <string name="vm_export_data_info">Termasuk aplikasi tetamu, akaun dan fail peribadi. Kongsi arkib ini hanya dengan orang yang anda percayai.</string>
+    <string name="vm_export_working">Mengeksport VM… Sila biarkan skrin ini terbuka.</string>
+    <string name="vm_export_done">VM dieksport. Gunakan Import perisian tegar untuk memulihkan fail .aessvm.</string>
+    <string name="vm_export_failed">Eksport gagal. Matikan semua VM sepenuhnya dan semak ruang serta akses destinasi. Jika fail separa masih ada, padamkannya sebelum mencuba semula.</string>
+    <string name="vs_motion">Penderia gerakan hos</string>
+    <string name="vs_motion_sub">Memajukan penderia meter pecut, giroskop dan medan magnet yang ada (Android 2.2–7.1). Apabila dimatikan, Putar skrin mensimulasikan graviti sebagai gantinya; putaran automatik tetamu mesti didayakan. Eksperimen; berkuat kuasa selepas VM dimulakan semula sepenuhnya. Dijeda semasa skrin VM disembunyikan.</string>
+    <string name="vs_no_sensors">Lumpuhkan semua penderia</string>
+    <string name="vs_no_sensors_sub">Jalankan tetamu tanpa sebarang penderia, untuk perisian tegar yang perkhidmatan penderianya ranap semasa pengemulasian. Dihidupkan secara lalai untuk binaan Android Wear SDK pada API 24+, kerana ia diperlukan untuk but. Berkuat kuasa pada but penuh seterusnya.</string>
+    <string name="vs_gyro_lock">Kunci orientasi giroskop</string>
+    <string name="vs_gyro_lock_sub">0° / 180° mengunci penderia gerakan hos pada orientasi tetap: graviti kekal di tempatnya dan giroskop membaca sifar, jadi tetamu tidak pernah berputar secara automatik. Tiada giroskop menyembunyikan giroskop sepenuhnya daripada tetamu (gunakannya jika giroskop tidak berfungsi dengan betul); meter pecut dan magnetometer kekal sebenar. Berkuat kuasa selepas VM dimulakan semula sepenuhnya.</string>
+    <string name="vs_gyro_disabled">Dilumpuhkan</string>
+    <string name="vs_gyro_0">0°</string>
+    <string name="vs_gyro_180">180°</string>
+    <string name="vs_gyro_none">Tiada giroskop</string>
+    <string name="vs_host_resolution">Guna resolusi hos</string>
+    <string name="vs_resolution_host">Hos</string>
+    <string name="vs_host_resolution_sub">Gunakan saiz dan ketumpatan paparan fizikal hos selepas VM dimulakan semula sepenuhnya. Kawalan emulator berlapis di atas tetamu. Penghadang potongan skrin terdapat dalam tetapan aplikasi. Resolusi tinggi memerlukan lebih RAM dan masa pemaparan. Enjin 2.x lama mengekalkan resolusi tetapnya.</string>
+    <string name="as_cutout_barrier">Penghadang potongan untuk skrin VM</string>
+    <string name="as_cutout_barrier_sub">Pastikan skrin VM tidak bertindih dengan takuk atau potongan kamera. Dimatikan membenarkan skrin penuh di belakangnya. Berkuat kuasa apabila VM dibuka semula.</string>
+    <string name="as_navbar_style">Gaya bar navigasi</string>
+    <string name="as_navbar_original">Asal</string>
+    <string name="as_navbar_sunset">Matahari terbenam</string>
+    <string name="as_navbar_holo">Holo</string>
+    <string name="m_rotate_failed">Android tetamu tidak dapat memutarkan skrin. Semak log VM.</string>
+    <string name="vs_disable_google">Lumpuhkan aplikasi Google</string>
+    <string name="vs_disable_google_sub">Selepas dimulakan semula sepenuhnya, lumpuhkan aplikasi Google yang dikesan, Play Store, perkhidmatan Play dan komponen akaun Google. Pelancar, papan kekunci, WebView dan komponen sistem kritikal dikekalkan. Wizard persediaan dikawal secara berasingan. Aplikasi yang memerlukan perkhidmatan Google mungkin berhenti berfungsi. Mematikannya hanya memulihkan aplikasi yang dilumpuhkan oleh pilihan ini; APK dan data aplikasi tidak dipadam.</string>
+    <string name="m_rotate_screen">Putar skrin</string>
+    <string name="m_rotate_simulated">Putaran telefon disimulasikan. Dayakan putaran automatik dalam Android tetamu.</string>
+    <string name="vm_export_system_boot">Sistem dan but</string>
+    <string name="vm_export_system">Sistem</string>
+    <string name="vm_export_system_info">Eksport perisian tegar dan sebarang fail but yang ada bersama-sama. Tanpanya, arkib tidak dapat mencipta VM baharu.</string>
+    <string name="vm_export_config">Tetapan</string>
+    <string name="vm_export_config_info">Sertakan tetapan VM untuk pemulihan atau Import tetapan. Identiti ROM dikekalkan walaupun tetapan dikecualikan.</string>
+    <string name="vm_import_settings">Import tetapan</string>
+    <string name="vm_import_settings_done">Tetapan dimuatkan. Tekan Simpan untuk menggunakannya. Sistem, but dan data tidak berubah.</string>
+    <string name="vm_import_settings_warning_title">ROM berbeza atau tidak disahkan</string>
+    <string name="vm_import_settings_warning">Arkib: %1$s\nVM ini: %2$s\n\nPeranti/ROM berbeza, atau identitinya tidak dapat disahkan. Tetapan ini mungkin tidak sesuai untuk VM ini. Import tetapan juga? Partition tidak akan diimport.</string>
+    <string name="vm_import_failed">Import gagal: %1$s</string>
+    <string name="vm_import_boot">Import partition but</string>
+    <string name="vm_import_boot_working">Membaca partition but… Hentikan semua VM sebelum mengimport.</string>
+    <string name="vm_import_boot_done">Partition but diimport. Pelan but telah dimuat semula; sistem dan data tidak berubah.</string>
+    <string name="vm_import_oem">Import partition OEM</string>
+    <string name="vm_import_oem_working">Membaca partition OEM… Hentikan semua VM sebelum mengimport.</string>
+    <string name="vm_import_oem_done">Partition OEM diimport dan dipasang pada /oem. Sistem dan data tidak berubah.</string>
+    <string name="as_tablet_navbar_rotation">Putar bar navigasi tablet</string>
+    <string name="as_tablet_navbar_rotation_sub">Ikut putaran tetingkap tablet. Dimatikan mengekalkan kawalan pada tepi bawah semula jadi peranti. Tidak mengikut gerakan apabila putaran automatik hos dimatikan. Skrin tetamu tidak pernah diputar atau diregangkan oleh hos.</string>
+    <string name="soc_warning_title">Keserasian cipset tidak disahkan</string>
+    <string name="soc_unknown">Cipset tidak diketahui</string>
+    <string name="soc_warning_ok">Faham</string>
+    <string name="soc_warning">Cipset yang dilaporkan: %1$s\n\nKeserasian cipset anda tidak disahkan. Jika VM tidak dapat but, cuba lumpuhkan JIT dan/atau jambatan GPU dalam tetapan VM sebelum melaporkannya. Kegagalan but semata-mata pada cipset yang tidak disahkan tidak membuktikan pepijat emulator.\n\nPengesanan cipset mungkin tidak lengkap, terutamanya pada versi Android yang lebih lama. Mengenali Snapdragon, Dimensity atau Google Tensor tidak menjamin setiap ROM akan but. Jika anda tetap melaporkan isu, sertakan cipset, butiran ROM dan log VM.</string>
+    <string name="update_size">Saiz: %1$s</string>
+    <string name="update_ready_title">Sedia untuk dipasang</string>
+    <string name="update_ready_msg">Fail kemas kini (%1$s) telah dimuat turun. Ketik “Pasang” untuk mengemas kini aplikasi.</string>
+    <string name="update_none_title">Tiada kemas kini ditemui</string>
+    <string name="update_latest_github">Versi terkini di GitHub: %1$s</string>
+    <string name="update_error_title">Ralat</string>
+    <string name="update_download_failed_generic">Ralat muat turun</string>
+    <string name="update_network_error">Ralat rangkaian</string>
+    <string name="vm_export_note">Nota sekali sahaja (pilihan)</string>
+    <string name="vm_export_note_info">Dipaparkan sehingga Android but dan terus berjalan selama 10 saat.</string>
+    <string name="vm_rom_note">Nota ROM</string>
+    <string name="vs_host_battery">Guna bateri hos</string>
+    <string name="vs_host_battery_sub">Padankan tahap bateri dan keadaan pengecasan peranti anda.</string>
+    <string name="lib3d_container">Kontena</string>
+    <string name="lib3d_show_back">Tunjuk bahagian belakang</string>
+    <string name="lib3d_show_front">Tunjuk skrin</string>
+    <string name="lib3d_tap_hint">Ketik telefon untuk memusingkannya</string>
+    <string name="as_library_3d">Pustaka perisian tegar 3D</string>
+    <string name="as_library_3d_sub">Tunjukkan perisian tegar dan kontena yang diimport sebagai telefon 3D yang anda leret, bukannya senarai kad. Dimatikan secara lalai.</string>
+    <string name="th_title">Tema skrin VM</string>
+    <string name="th_sub">Kekunci bar navigasi, warna dan bingkai di sekeliling skrin tetamu, digayakan mengikut era Android atau reka bentuk anda sendiri.</string>
+    <string name="th_note">Tema hanya mengubah aplikasi di sekeliling VM; perisian tegar tidak pernah diubah suai. Perubahan berkuat kuasa apabila skrin VM dibuka semula.</string>
+    <string name="th_copy_of">%1$s (salinan)</string>
+    <string name="th_duplicate">Gandakan dan edit</string>
+    <string name="th_edit">Edit</string>
+    <string name="th_export">Kongsi sebagai fail</string>
+    <string name="th_new">Tema baharu</string>
+    <string name="th_new_name">Tema saya</string>
+    <string name="th_import">Import…</string>
+    <string name="th_exported">Tema disimpan</string>
+    <string name="th_imported">Tema diimport dan dipilih</string>
+    <string name="th_failed">Tidak dapat melakukannya: %1$s</string>
+    <string name="th_editor">Editor tema</string>
+    <string name="th_glyphs">Bentuk kekunci</string>
+    <string name="th_icon_size">Saiz kekunci</string>
+    <string name="th_colours">Warna</string>
+    <string name="th_bar">Bar</string>
+    <string name="th_icons">Kekunci</string>
+    <string name="th_pressed">Ditekan</string>
+    <string name="th_frame">Bingkai</string>
+    <string name="th_glow">Cahaya apabila ditekan</string>
+    <string name="th_glow_sub">Cahaya lembut di belakang kekunci yang ditekan (Honeycomb, Holo, Lollipop) dan bukannya kotak berisi</string>
+    <string name="th_halo">Halo di sekeliling kekunci</string>
+    <string name="th_halo_sub">Cahaya samar bar sistem Android 3.x dan 4.x</string>
+    <string name="th_rounded_bar">Bar bulat terapung</string>
+    <string name="th_rounded_bar_sub">Dimatikan: bar rata dari tepi ke tepi, seperti telefon sebenar</string>
+    <string name="th_frame_section">Bingkai dan skrin</string>
+    <string name="th_corner">Bucu skrin: %1$d dp</string>
+    <string name="th_pick_picture">Gambar latar…</string>
+    <string name="th_remove_picture">Buang gambar</string>
+    <string name="th_corner_note">Apabila jambatan GPU dihidupkan, sesetengah telefon tidak membulatkan bucu skrin tetamu.</string>
+    <string name="vs_kernel_build">Butiran binaan kernel</string>
+    <string name="vs_kernel_build_sub">Digubah ke dalam /proc/version dan uname -r. Berkuat kuasa pada but seterusnya. Kosong = lalai. Diabaikan apabila versi kernel di atas ialah baris penuh “Linux version …”</string>
+    <string name="vs_kernel_branch">Cabang (akhiran keluaran)</string>
+    <string name="vs_kernel_commit">ID commit (-g&lt;id&gt;)</string>
+    <string name="vs_kernel_user">Pengguna binaan</string>
+    <string name="vs_kernel_host">Hos binaan</string>
+    <string name="vs_kernel_compiler">Pengompil</string>
+    <string name="vs_kernel_number">Binaan #</string>
+    <string name="vs_kernel_flags">Bendera binaan</string>
+    <string name="vs_kernel_date">Tarikh binaan</string>
+    <string name="vs_kernel_preview">Hasil:</string>
+    <string name="vmfail_recovery_exited">Recovery berhenti sendiri (%1$s). Lognya disimpan ke run/recovery-last.log; buka log untuk membacanya, cuba pemulihan sekali lagi atau but sistem.</string>
+    <string name="vm_recovery_retry">Cuba pemulihan sekali lagi</string>
+    <string name="vm_boot_system">But sistem</string>
+    <string name="vm_import_csc">Import CSC (Samsung)</string>
+    <string name="vm_import_csc_replace">Ganti CSC (Samsung)</string>
+    <string name="vm_import_csc_working">Membaca pakej CSC… Hentikan semua VM sebelum mengimport.</string>
+    <string name="vm_import_csc_done">CSC dipasang ke /system/csc (apl pembawa dalam pakej tidak dipasang). Mulakan semula VM untuk menggunakannya.</string>
+    <string name="sk_pick_resolution">Pilih resolusi</string>
+    <string name="sk_any">Mana-mana</string>
+    <string name="sk_resolution_sub">Saiz skrin telefon dalam gambar. Kawasan skrin mengekalkan bentuk ini semasa anda mengubah saiznya.</string>
+    <string name="sk_width">Lebar</string>
+    <string name="sk_height">Tinggi</string>
+    <string name="sk_use">Guna</string>
+    <string name="sk_add_png">Tambah PNG baharu</string>
+    <string name="sk_style">Bar, warna dan sudut</string>
+    <string name="sk_more">Lagi</string>
+    <string name="sk_find_screen">Cari skrin secara automatik</string>
+    <string name="sk_found">Skrin ditemui. Seret sudutnya untuk penalaan halus.</string>
+    <string name="sk_not_found">Skrin tidak ditemui. Seret kawasan biru ke atasnya.</string>
+    <string name="sk_add_key">Tambah kekunci perkakasan</string>
+    <string name="sk_add_key_sub">Pilih kekunci, kemudian seret kotak kuning ke butang itu dalam gambar. Menyentuhnya dalam VM akan menekan kekunci.</string>
+    <string name="sk_remove_key">Alih keluar kekunci yang dipilih</string>
+    <string name="sk_reset_screen">Tetapkan semula kawasan skrin</string>
+    <string name="sk_remove_png">Alih keluar PNG</string>
+    <string name="sk_hint">Seret kawasan skrin biru atau kekunci kuning untuk menggerakkannya, atau titik sudut untuk mengubah saiz.</string>
+    <string name="sk_empty">Tambah imej PNG telefon untuk mencipta kulit peranti</string>
+    <string name="sk_bar_hidden">Kulit ini mempunyai kekunci sendiri, jadi bar pada skrin disembunyikan semasa kulit dipaparkan.</string>
+    <string name="boot_minimize">Minimumkan skrin but (ketik pil untuk menunjukkannya semula)</string>
+    <string name="vs_resolution_custom">Tersuai</string>
+    <string name="as_new_home">Skrin utama baharu</string>
+    <string name="as_new_home_sub">Pustaka grid dengan bar bawah (gaya 0.0.0.3). Matikan untuk senarai klasik. Berkuat kuasa selepas aplikasi dimulakan semula.</string>
+    <string name="vs_thermal">Pemintasan suhu</string>
+    <string name="vs_thermal_sub">Mati: thermal_zone17 tetamu sentiasa dibaca 30 °C, supaya perisian tegar yang mengunci skrin apabila panas (tindanan terlebih panas Xiaomi) terus berfungsi. Hidup: penderia telefon sendiri dibaca. Nilai yang ditetapkan daripada menu mesin sentiasa diutamakan. Berkuat kuasa pada permulaan seterusnya.</string>
+    <string name="thermal_menu">Penderia suhu</string>
+    <string name="thermal_title">Penderia suhu</string>
+    <string name="thermal_mode">Mod: %1$s</string>
+    <string name="thermal_mode_cool">tetap 30 °C</string>
+    <string name="thermal_mode_host">penderia telefon</string>
+    <string name="thermal_guest_now">Tetamu membaca: %1$s</string>
+    <string name="thermal_host_now">Telefon membaca: %1$s</string>
+    <string name="thermal_value">Suhu (°C)</string>
+    <string name="thermal_hint">Berkuat kuasa serta-merta, juga semasa mesin berjalan.</string>
+    <string name="thermal_invalid">Masukkan nilai dari -40 hingga 150.</string>
+    <string name="thermal_apply">Guna</string>
+    <string name="thermal_reset">Guna lalai</string>
+    <string name="m_vnc">Mulakan pelayan VNC</string>
+    <string name="m_vnc_stop">Hentikan pelayan VNC</string>
+    <string name="m_vnc_started">VNC: %1$s, kata laluan %2$s</string>
+    <string name="m_record">Rakam skrin</string>
+    <string name="m_record_stop">Henti rakaman</string>
+    <string name="vs_native32">Pelaksanaan 32-bit perkakasan</string>
+    <string name="vs_native32_sub">Pelaksanaan terus pada CPU (AArch32 EL0) tanpa penterjemah; peningkatan prestasi yang besar.</string>
+    <string name="vs_native32_unsupported">CPU peranti anda tidak menyokong 32-bit perkakasan (AArch32 EL0); terjemahan QEMU digunakan.</string>
+    <string name="m_terminal">Terminal</string>
+    <string name="vmos_add_title">Tambah mesin maya</string>
+    <string name="vmos_tab_roms">ROM dipasang</string>
+    <string name="vmos_preset_title">Pratetap prestasi</string>
+    <string name="vmos_preset_perf">Prestasi</string>
+    <string name="vmos_preset_balanced">Seimbang</string>
+    <string name="vmos_preset_lite">Ringan / RAM rendah</string>
+    <string name="lib_title">Pustaka perisian tegar</string>
+    <string name="lib_empty">Belum ada perisian tegar: import fail perisian tegar untuk mencipta mesin pertama.</string>
+    <string name="new_machine">Mesin baharu</string>
+    <string name="reset_data">Tetapkan semula data</string>
+    <string name="reset_title">Tetapkan semula “%1$s”?</string>
+    <string name="reset_text">Apl, akaun dan tetapan dalam sistem ini akan dipadam, seperti selepas tetapan semula kilang. Perisian tegar dan folder kad memori kongsi kekal.</string>
+    <string name="reset_running">Matikan dahulu sistem yang sedang berjalan.</string>
+    <string name="vs_nav_compact">Bar padat</string>
+    <string name="vs_nav_compact_sub">Butang lebih kecil, lebih banyak ruang untuk skrin.</string>
+    <string name="nav_dpad">Bola jejak</string>
+    <string name="m_reset_menu_pos">Tetapkan semula butang menu</string>
+    <string name="as_led">Lampu pemberitahuan</string>
+    <string name="as_led_sub">Tunjukkan LED telefon tetamu di atas skrinnya</string>
+    <string name="vs_guest_nav">Dayakan bar navigasi / bar tugas</string>
+    <string name="vs_guest_nav_sub">Membenarkan tetamu melukis bar navigasinya sendiri, atau bar tugas binaan desktop Android (menetapkan qemu.hw.mainkeys=0). Hidupkan semasa import hanya untuk binaan desktop, matikan untuk semua imej lain. Berkuat kuasa pada but penuh seterusnya.</string>
+    <string name="th_group_plain">Tema biasa</string>
+    <string name="th_group_skins">Tema kulit peranti (oleh @regectt)</string>
+    <string name="th_group_custom">Tema tersuai</string>
+    <string name="th_custom_empty">Belum ada tema tersuai. Ketik “Tema baharu” untuk mencipta satu, atau import fail .aetheme. Tema biasa dan kulit peranti tidak boleh diubah: duplikasi satu untuk menyuntingnya.</string>
+    <string name="th_expand">Kembangkan senarai</string>
+    <string name="th_collapse">Runtuhkan senarai</string>
+    <string name="vs_art_boot_image">Guna imej but ART (Android 14+)</string>
+    <string name="vs_art_boot_image_sub">Mati: tetamu berjalan tanpa imej but. Permulaan lebih perlahan, tetapi tiada apa-apa tentang imej yang boleh gagal. Hidup: emulator menyediakan imej but untuk masa jalan ini (dibina sekali pada permulaan seterusnya, yang mengambil sedikit masa).</string>
+    <string name="vs_no_watchdog">Lumpuhkan watchdog sistem (Android 14+)</string>
+    <string name="vs_no_watchdog_sub">Untuk but yang lebih perlahan daripada had watchdog Android selama 60 s, yang mematikan system_server berulang kali. Menampal services.jar perisian tegar supaya thread watchdog tamat serta-merta; kebuntuan sistem sebenar tidak lagi dipulihkan melalui mula semula. Kod jar yang telah dikompil lebih awal diabaikan, yang boleh menjadikan but pertama lebih perlahan. Mematikannya memulihkan jar asal. Berkuat kuasa pada but penuh seterusnya.</string>
+    <string name="folder_new">Folder baharu</string>
+    <string name="folder_new_dots">Folder baharu…</string>
+    <string name="folder_rename">Namakan semula folder</string>
+    <string name="folder_delete">Padam folder (ROM dikekalkan)</string>
+    <string name="folder_move">Alih ke folder</string>
+    <string name="folder_none">Tidak dalam folder</string>
+    <string name="folder_default_name">Folder</string>
+    <string name="folder_empty">Kosong — lepaskan ROM di sini</string>
+    <string name="folder_open">Buka folder</string>
+    <string name="folder_close">Tutup folder</string>
+    <string name="phantom_title">Pembunuh proses hantu</string>
+    <string name="phantom_msg">Peranti anda tidak mendayakan pilihan “Lumpuhkan sekatan proses anak” dalam Pilihan Pembangun. Ini bermakna zygote akan dimatikan semasa permulaan emulator, menyebabkan emulator tidak dapat but. Oleh itu, SANGAT DISYORKAN untuk mendayakannya.</string>
+    <string name="phantom_open_dev">Buka Pilihan Pembangun</string>
+    <string name="phantom_ignore">Abaikan</string>
+    <string name="phantom_never">Jangan ingatkan lagi</string>
+    <string name="vs_netdebug">Penyahpepijat HTTP</string>
+    <string name="vs_netdebug_sub">Merekodkan permintaan HTTP dan HTTPS tetamu dan boleh menjawab atau mengubahnya (menu › Penyahpepijat HTTP). Meletakkan CA penyahpepijatan ke dalam stor kepercayaan tetamu. Berkuat kuasa pada permulaan penuh seterusnya.</string>
+    <string name="m_netdebug">Penyahpepijat HTTP</string>
+    <string name="vs_skip_perm_wait">Langkau menunggu pengawal kebenaran (Android 10-13)</string>
+    <string name="vs_skip_perm_wait_sub">Untuk perisian tegar x86 pada telefon ARM, apabila aplikasi pengawal kebenaran terlalu perlahan untuk menjawab dalam 60 s dan system_server ditamatkan (\"Error granting/upgrading runtime permissions\"). Menampal services.jar perisian tegar supaya but tidak menunggu pemberian kebenaran masa jalan lalai; aplikasi pasang siap kemudian tidak mendapat kebenaran tersebut semasa but. dex2oat dihalang daripada mengompil semula jar yang ditampal. Mematikannya memulihkan jar asal. Berkuat kuasa pada but penuh seterusnya.</string>
+    <string name="catalog_download_checking">Menyemak pautan…</string>
+    <string name="catalog_download_title">Memuat turun ROM</string>
+    <string name="catalog_download_failed">Muat turun gagal: %1$s</string>
+    <string name="al_title">Pelancar Activity</string>
+    <string name="m_activities">Pelancar Activity</string>
+    <string name="al_search_packages">Cari pakej</string>
+    <string name="al_search_activities">Cari Activity</string>
+    <string name="al_no_packages">Tiada pakej ditemui</string>
+    <string name="al_no_activities">Tiada Activity ditemui</string>
+    <string name="al_not_exported">tidak dieksport</string>
+    <string name="al_starting">Memulakan %1$s…</string>
+    <string name="catalog_share_rom">Kongsi pautan muat turun %1$s</string>
+    <string name="m_battery_old_note">Versi Android ini membaca bateri hanya semasa ia dimulakan. Tahap dan keadaan pengecasan yang anda tetapkan disimpan dan digunakan pada pelancaran VM seterusnya.</string>
+    <string name="vs_no_dex2oat">Nyahaktifkan dex2oat (Android 5.0+)</string>
+    <string name="vs_no_dex2oat_sub">Aplikasi dan kod sistem tidak pernah dikompil dalam sistem tetamu: setiap jalanan dex2oat terus gagal. Amaran: ini boleh menyebabkan ranap, kelicauan dan tingkah laku tidak diingini yang lain (aplikasi berjalan lebih perlahan, sesetengah firmware tidak dapat but tanpa kompilasi). Dinyahaktifkan secara lalai. Berkuat kuasa pada pelancaran penuh seterusnya.</string>
+    <string name="m_multitask">Penukaran tugas</string>
+    <string name="nav_show">Tunjukkan bar butang Android</string>
+    <string name="vs_refresh">Kadar muat semula skrin</string>
+    <string name="vs_refresh_host">Peranti ini</string>
+    <string name="vs_refresh_custom">Tersuai</string>
+    <string name="vs_refresh_custom_hint">Kadar (10–1000)</string>
+    <string name="vs_refresh_sub">Kadar yang dilaporkan tetamu dan digunakan untuk melukis. Berkuat kuasa pada but penuh mesin maya seterusnya.</string>
+    <string name="vs_refresh_cap">Skrin telefon anda mencapai paling banyak %1$d Hz. Tetamu akan melaporkan %2$d Hz, tetapi hanya boleh melukis pada %1$d Hz.</string>
+    <string name="vs_refresh_needs_gpu">SwiftShader melukis pada CPU dan tidak dapat mengejar. Hidupkan „GPU telefon” untuk menukarnya; jika tidak, tetamu kekal pada 60 Hz.</string>
+    <string name="vs_storage">Storan</string>
+    <string name="vs_storage_auto">Cakera telefon</string>
+    <string name="vs_storage_sub">Saiz yang dilihat tetamu. Ruang kosong sentiasa ruang kosong sebenar telefon, dan digunakan = saiz − kosong, jadi tetamu tidak pernah diberitahu bahawa ia boleh menyimpan lebih daripada kapasiti telefon. Berkuat kuasa selepas mula semula penuh mesin maya.</string>
+    <string name="vs_storage_type">Jenis storan</string>
+    <string name="vs_storage_type_auto">Lalai</string>
+    <string name="vs_storage_type_sub">Sama ada tetamu melihat eMMC atau UFS (sifat dan nod blok dalam /sys).</string>
+    <string name="vs_soc">Cip (SoC) yang dilaporkan kepada tetamu</string>
+    <string name="vs_soc_sub">Ditulis ke /proc/cpuinfo dan /sys/devices/soc0, serta sifat ro.board.platform (semua versi Android) dan ro.soc.model / ro.soc.manufacturer (Android 12+). Bilangan teras dan frekuensi CPU mengikutinya. Berkuat kuasa selepas mula semula penuh mesin maya.</string>
+    <string name="vs_soc_default">Lalai (%1$s)</string>
+    <string name="vs_soc_host">Lalai</string>
+    <string name="vs_soc_custom">Tersuai</string>
+    <string name="vs_soc_preset">Set sedia</string>
+    <string name="vs_soc_preset_title">Pilih cip</string>
+    <string name="vs_soc_search">Cari (nama, model, GPU)</string>
+    <string name="vs_soc_none">Tiada cip yang sepadan.</string>
+    <string name="vs_soc_close">Tutup</string>
+    <string name="vs_soc_change">Pilih cip lain…</string>
+    <string name="vs_soc_default_sub">Cip tersendiri tablet Project Tango</string>
+    <string name="vs_soc_gpu_off">GPU telefon dimatikan, jadi tetamu melukis melalui SwiftShader dan melihat SwiftShader sebagai GPU-nya, apa pun cip yang dipilih.</string>
+    <string name="vs_soc_gpu_hint">Hanya digunakan apabila GPU telefon dihidupkan. Kosong = GPU sebenar telefon. Berfungsi pada semua enjin; hanya dua nama berubah, bukan keupayaan GPU.</string>
+    <string name="vs_soc_armv8">Teras ARMv8</string>
+    <string name="vs_soc_armv8_sub">Mati: teras ARMv7 (susun atur 32-bit /proc/cpuinfo). Hidup: teras ARMv8 (AArch64 untuk firmware 64-bit, keserasian ARMv7 untuk 32-bit).</string>
+    <string name="vs_soc_cores">Teras CPU</string>
+    <string name="vs_soc_cores_sub">Satu baris setiap kumpulan teras, teras kecil dahulu: count, implementer, variant, part, revision, MHz maks., MHz min. (hex dengan 0x atau perpuluhan).</string>
+    <string name="vs_soc_cores_bad">Tidak disimpan: setiap baris memerlukan count, implementer, variant, part, revision dan MHz maks. (hingga 4 baris, 16 teras).</string>
+    <string name="vs_soc_features_hint">Kosong = bendera biasa untuk jenis teras itu.</string>
+    <string name="sk_reset_led">Set semula kedudukan LED</string>
+    <string name="sk_led">LED</string>
+    <string name="nav_hide">Sembunyikan bar butang Android</string>
+    <string name="vs_gl_trace">Rakam panggilan GL (untuk laporan pepijat)</string>
+    <string name="vs_gl_trace_sub">Menyimpan 16,000 panggilan jambatan GPU terakhir dalam memori bersama ralat GL dan status setiap lukisan, lalu menambahkannya pada eksport log sebagai gl-trace.txt. Melambatkan lukisan sedikit, jadi biasanya biarkan mati. Buka skrin yang dilukis salah kemudian eksport log. Berkuat kuasa pada but seterusnya.</string>
+    <string name="vs_folder_share">Perkongsian folder</string>
+    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Sifat but tambahan</string>
+    <string name="vs_boot_props_sub">Satu key=value setiap baris, dihantar kepada guest semasa but seperti bootloader telefon (MIUI memilih nama, wilayah, wallpaper dan aplikasi prasang daripada mereka). Salin daripada telefon sebenar dengan getprop, cth ro.boot.hwc, ro.boot.hwversion dan ro.boot.product.hardware.sku. Digunakan pada but seterusnya.</string>
+    <string name="vs_wifi_network_n">Rangkaian %1$d</string>
+    <string name="vs_wifi_extra_dup">Nama ini sudah digunakan oleh rangkaian lain</string>
+    <string name="vs_wifi_extra_remove">Buang</string>
+    <string name="vs_wifi_count">Bilangan rangkaian</string>
+    <string name="vs_wifi_count_sub">+ menambah rangkaian di hujung, − membuang yang terakhir</string>
+    <string name="vs_wifi_security">Keselamatan</string>
+    <string name="vs_wifi_sec_none">Tiada (terbuka)</string>
+    <string name="vs_wifi_secure_sub">8–63 aksara</string>
+    <string name="vs_wifi_password_need">Gunakan 8–63 aksara</string>
+    <string name="vs_wifi_auto">Sambung secara automatik</string>
+    <string name="vs_wifi_auto_sub">Menyertai rangkaian pertama semasa but. Dimatikan: VM bermula tanpa Wi-Fi (tanpa internet) sehingga anda menyertai salah satu dalam Setetannya. Perubahan rangkaian berkuat kuasa semasa VM berjalan.</string>
+    <string name="vs_wifi_speed">Had kelajuan</string>
+    <string name="vs_wifi_speed_hint">cth 50</string>
+    <string name="vs_wifi_speed_none">Tanpa had</string>
+    <string name="vs_wifi_speed_set">Kelajuan pautan %1$s</string>
+    <string name="vs_wifi_speed_error">Masukkan nombor (hingga 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">Ini kemas kini A/B (payload.bin). Untuk membina semula imej %1$s lama apl memerlukan firmware penuh asal VM ini diimport (zip OTA atau payload.bin-nya). Ia hanya dibaca dan memerlukan ruang kosong semasa kemas kini.</string>
+    <string name="vs_ota_pick_base">Pilih firmware asas…</string>
+    <string name="vs_ota_base_chosen">Firmware asas dipilih (ketik untuk tukar)</string>
+    <string name="vs_wifi_band">Jalur frekuensi</string>
+    <string name="vs_wifi_standard">Piawaian Wi-Fi</string>
+    <string name="ota_auto_title">Kemas kini sistem</string>
+    <string name="ota_auto_preparing">Menyemak pakej kemas kini…</string>
+    <string name="ota_auto_working">Memasang kemas kini… %1$s</string>
+    <string name="ota_auto_failed_title">Kemas kini tidak dapat dipasang</string>
+    <string name="ota_auto_failed">%1$s\n\nSistem dibiarkan seperti sedia kala.</string>
+    <string name="ota_auto_boot">Mulakan sistem</string>
+    <string name="ota_auto_recovery">Buka recovery</string>
+    <string name="th_brand_other">Jenama lain</string>
+    <string name="sk_dpi">Ketumpatan (dpi)</string>
+    <string name="sk_dpi_sub">Kosong = automatik: telefon sebenar yang menjadi nama skin ini, jika tidak anggaran daripada saiz.</string>
+    <string name="sk_dpi_auto">Kosong = automatik (%1$d dpi untuk saiz ini).</string>
+    <string name="sk_cutout">Potongan kamera</string>
+    <string name="sk_cutout_none">Tiada</string>
+    <string name="sk_cutout_notch">Takuk (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Lubang tengah (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Lubang kiri (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Takuk titisan</string>
+    <string name="sk_overlay_pick">Imej tindihan…</string>
+    <string name="sk_overlay_remove">Buang tindihan</string>
+    <string name="sk_overlay_note">PNG dengan kawasan lutsinar, diregangkan di atas skrin sistem skin ini dan dilukis selepas potongan. Hanya lukisan: sistem masih melihat seluruh skrin.</string>
+    <string name="nav_dock">Dok bar butang terapung</string>
+    <string name="vs_sec_emulation">Emulasi</string>
+    <string name="vs_sec_memory">Memori</string>
+    <string name="vs_sec_os_behavior">Tingkah laku OS</string>
+    <string name="vs_sec_hardware">Perkakasan</string>
+    <string name="vs_sec_os_image">Imej OS</string>
+    <string name="vs_sec_input">Input</string>
+    <string name="vs_sec_debug">Nyahbug</string>
+    <string name="vs_vpn">Apl VPN</string>
+    <string name="vs_vpn_sub">Membenarkan apl VPN di dalam sistem mencipta terowongnya sendiri. Semasa terowong aktif, TCP, UDP dan DNS (IPv4 dan IPv6) melaluinya. Dimatikan semasa debugger HTTP dihidupkan. Digunakan pada permulaan penuh seterusnya.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Automatik</string>
+
+    <string name="setting_btn_export">Eksport…</string>
+
+    <string name="setting_btn_import">Import…</string>
+
+    <string name="setting_btn_browse">Layari…</string>
+
+    <string name="setting_btn_reset">Set semula…</string>
+
+    <string name="vm_export_sub">Simpan VM ini sebagai fail ‎.aessvm‎ yang boleh anda sandarkan atau pindahkan ke peranti lain. Anda tentukan sama ada mahu sertakan sistem, tetapan VM dan data pengguna.</string>
+
+    <string name="vm_import_settings_sub">Muatkan tetapan VM daripada fail ‎.aessvm‎ ke VM ini. Firmware dan data VM ini tidak berubah.</string>
+
+    <string name="vmf_browse_sub">Layari fail di dalam VM ini. Salin ke peranti anda, tambah fail daripada peranti, dan buat, namakan semula atau padam fail dan folder.</string>
+
+    <string name="vm_reset_sub">Padam kekal aplikasi tetamu, akaun, tetapan dan data dalaman (‎/data‎ dan ‎/cache‎). Firmware, tetapan VM dan folder kad SD dikongsi kekal. Matikan VM dahulu.</string>
+
+    <string name="vmf_import_host">Import fail daripada peranti</string>
+
+    <string name="vmf_importing">Mengimport fail…</string>
+
+    <string name="vmf_import_destination">Fail disalin ke dalam VM di ‎/data/local/tmp‎. Hentikan semua VM yang berjalan dahulu.</string>
+
+    <string name="vmf_import_done">%1$d fail diimport.</string>
+
+    <string name="vs_skin">Skin skrin</string>
+
+    <string name="vs_skin_default">Skin lalai: %1$s</string>
+
+    <string name="vs_skin_size">Skrin tetamu lalai: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Resolusi skin (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Resolusi skin (skin ini tidak menyatakan)</string>
+
+    <string name="th_vm_title">Skin untuk VM ini</string>
+
+    <string name="th_vm_sub">Pilih skin peranti untuk VM ini sahaja, atau biarkan skin lalai. Skin menetapkan skrin tetamu kepada resolusi telefon atau tablet yang dipaparkan.</string>
+
+    <string name="th_vm_default">Skin lalai</string>
+
+    <string name="th_vm_default_sub">Kini: %1$s (dipilih dalam tetapan aplikasi)</string>
+
+    <string name="th_default_hint">Ini skin lalai setiap VM; VM boleh memakai skin sendiri dalam tetapannya. Setiap skin menyatakan saiz skrin tetamu peranti sebenar yang dipaparkan.</string>
+
+    <string name="vi_mouse">Tetikus</string>
+
+    <string name="vi_mouse_sub">Pad sentuh yang ditiru menggantikan skrin sentuh: skrin menjadi pad tetikus. Berkuat kuasa pada but penuh seterusnya.</string>
+
+    <string name="vi_keyboard_sub">Papan kekunci perkakasan yang ditiru dan butang papan kekunci (atau kekunci yang dilukis skin). Sentuhan dan tetikus kekal seperti sedia ada. Berkuat kuasa pada but penuh seterusnya.</string>
+
+    <string name="sk_key_mode">Tukar mod paparan</string>
+
+    <string name="sk_key_mode_short">Mod</string>
+
+    <string name="sk_key_spen">Suis S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Butang sisi S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Butang pen</string>
+
+    <string name="sk_keys_keyboard">Kekunci papan kekunci</string>
+
+    <string name="sk_keys_keypad">Kekunci pad nombor</string>
+
+    <string name="sk_keys_gamepad">Kekunci gamepad (Xperia Play)</string>
+
+    <string name="sk_keys_back">Kembali</string>
+
+    <string name="sk_mode_n">Mod %1$d</string>
+
+    <string name="sk_mode_add">Tambah mod paparan kedua</string>
+
+    <string name="sk_mode_remove">Buang mod paparan kedua</string>
+
+    <string name="sk_pad_sub">Pilih kekunci, kemudian seret kotak kuning ke atasnya dalam gambar. Ia berfungsi selagi kaedah input itu dihidupkan dalam tetapan mesin; tetingkap terapungnya tidak dibuka.</string>
+
+    <string name="sk_help">Bantuan</string>
+
+    <string name="sk_help_next">Seterusnya</string>
+
+    <string name="sk_help_done">Selesai</string>
+
+    <string name="sk_help_skip">Langkau</string>
+
+    <string name="sk_help_page">%1$d daripada %2$d</string>
+
+    <string name="sk_help_1_t">1. Tambah gambar telefon</string>
+
+    <string name="sk_help_2_t">2. Laraskan skrin</string>
+
+    <string name="sk_help_3_t">3. Resolusi dan ketumpatan</string>
+
+    <string name="sk_help_4_t">4. Kekunci pada gambar</string>
+
+    <string name="sk_help_5_t">5. LED, potongan dan gaya</string>
+
+    <string name="sk_help_6_t">6. Mod paparan kedua (pilihan)</string>
+
+    <string name="sk_help_1">Ketik "Tambah PNG baharu" (bawah kanan) dan pilih gambar telefon. PNG dengan skrin lutsinar paling sesuai. Aplikasi cuba mencari skrin sendiri.</string>
+
+    <string name="sk_help_2">Kawasan biru ialah tempat skrin tetamu dipaparkan. Seret untuk mengalihkannya, seret titik putih di sudut untuk mengubah saiz. "Cari skrin automatik" dalam menu ⋮ mencuba lagi.</string>
+
+    <string name="sk_help_3">Ketik "Pilih resolusi" (kiri bawah) dan tetapkan saiz skrin serta dpi yang ada pada telefon dalam gambar. Kawasan biru mengekalkan bentuk itu semasa saiz diubah. Biarkan dpi kosong untuk nilai automatik.</string>
+
+    <string name="fb_title_save">Simpan ke folder</string>
+
+    <string name="fb_file_name">Nama fail</string>
+
+    <string name="fb_replace_title">Ganti fail?</string>
+
+    <string name="fb_replace_text">%1$s sudah ada dalam folder ini. Ganti?</string>
+
+    <string name="fb_replace">Ganti</string>
+
+    <string name="fb_not_writable">Folder ini tidak boleh ditulis. Pilih yang lain.</string>
+
+    <string name="fb_search_truncated">Menunjukkan %1$d padanan pertama. Taip lebih banyak nama untuk menyempitkan carian.</string>
+
+    <string name="m_install_app">Pasang aplikasi daripada telefon…</string>
+
+    <string name="m_install_app_sub">Salin APK aplikasi yang sudah dipasang pada telefon ini ke sistem dan pasang.</string>
+
+    <string name="m_install_app_title">Pilih aplikasi daripada telefon ini</string>
+
+    <string name="m_install_app_search">Cari aplikasi</string>
+
+    <string name="m_install_app_empty">Tiada aplikasi ditemui</string>
+
+    <string name="m_install_app_done">%1$s dipasang</string>
+
+    <string name="m_install_app_start">Memasang %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK aplikasi ini tidak boleh dibaca</string>
+
+    <string name="m_install_obb">Menyalin data permainan…</string>
+
+    <string name="m_install_bundle_empty">Tiada APK boleh pasang dalam fail ini</string>
+
+    <string name="m_install_bundle_needs_api21">Fail ini terbahagi kepada beberapa APK dan memerlukan Android 5.0 atau lebih baharu</string>
+
+    <string name="m_install_abi_hint">Pustaka asli aplikasi (%1$s) tidak sepadan dengan sistem ini, jadi ia mungkin tidak berjalan.</string>
+
+    <string name="catalog_search">Cari ROM</string>
+
+    <string name="catalog_search_hint">Nama, versi, pengarang, keterangan</string>
+
+    <string name="catalog_search_close">Tutup carian</string>
+
+    <string name="catalog_search_clear">Kosongkan carian</string>
+
+    <string name="catalog_search_empty">Tiada ROM sepadan dengan carian anda.</string>
+
+    <string name="vmf_add_from_device">Tambah fail daripada peranti</string>
+
+    <string name="vmf_replace_from_device">Ganti daripada peranti</string>
+
+    <string name="vmf_replace_confirm_title">Ganti fail?</string>
+
+    <string name="vmf_replace_confirm">Ganti «%1$s» dalam VM dengan «%2$s» daripada peranti? Kandungan lama akan hilang.</string>
+
+    <string name="vmf_result_added">Ditambah: %1$d. Nama yang diambil diberi nombor.</string>
+
+    <string name="vmf_result_replaced">«%1$s» diganti.</string>
+
+    <string name="vmf_working_add">Menambah…</string>
+
+    <string name="vmf_working_replace">Mengganti…</string>
+
+    <string name="sk_help_6">"Tambah mod paparan kedua" dalam menu ⋮ memberi skin rupa lain, contohnya papan kekunci yang dikeluarkan atau peranti boleh lipat yang terbuka. Tukar antara Mod 1 dan Mod 2 dengan cip untuk mengedit setiap satu, dan tambah kekunci "Tukar mod paparan" pada setiap satu supaya VM boleh menukarnya. Ketik Simpan apabila selesai. Bantuan ini sentiasa di belakang ? di atas.</string>
+
+    <string name="vmf_replace_not_file">Hanya fail biasa boleh diganti.</string>
+
+    <string name="vi_xperia_play_sub">Mendaftar suis slider Xperia Play dalam tetamu dan menambah butang dalam bar navigasi yang mengeluarkan dan memasukkan pad nombor. Semasa ia keluar, gamepad terapung menghantar kekuncinya kepada tetamu dan firmware melihat slider terbuka (keyguard dilangkau). Pad sentuh analog tidak ditiru. Untuk R800 sahaja; perlu mula semula VM sepenuhnya.</string>
+
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d hasil</item>
+        <item quantity="other">%d hasil</item>
+    </plurals>
+
+    <string name="sk_help_4">Dari menu ⋮ pilih "Tambah kekunci perkakasan": Back, Home, papan kekunci, pad nombor, gamepad atau suis S-Pen. Kotak kuning muncul di bawah skrin: seret ke butang dalam gambar dan ubah saiznya. Menyentuh tempat itu dalam VM menekan kekunci, dan tetingkap terapungnya tidak dipaparkan. Ketik kotak untuk memilih, kemudian "Buang kekunci dipilih".</string>
+
+    <string name="sk_help_5">Seret titik LED merah ke tempat lampu pemberitahuan telefon. Ikon peleret (bawah kanan) membuka warna, sudut skrin, potongan kamera dan gambar tindihan.</string>
+
+    <string name="vi_xperia_play">Slider dan gamepad Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Keluarkan gamepad Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Perender Vulkan</string>
+    <string name="vs_vulkan_sub">Memberi tetamu Android 7.0+ 64-bit pemacu Vulkan 1.0 yang berjalan pada GPU telefon. Eksperimen: belum diuji pada telefon sebenar. Berkuat kuasa pada permulaan seterusnya.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Sehingga 32 unit UTF-16, atau 96 bait UTF-8 untuk sesetengah nama Unicode</string>
+    <string name="m_sms_sender_hint">Masukkan nombor telefon atau nama penghantar. Nama yang melebihi had modem terus masuk ke peti masuk tetamu.</string>
+    <string name="m_sms_inbox_saved">SMS ditambah ke peti masuk tetamu</string>
+    <string name="vs_sd">Kad SD</string>
+    <string name="vs_sd_off">Mati (folder kongsi sahaja)</string>
+    <string name="vs_sd_dir">Folder hos</string>
+    <string name="vs_sd_img">Imej cakera (.img)</string>
+    <string name="vs_sd_sub">Kad memori sebesar pilihan anda, disokong oleh folder pada telefon (lalai AEmuPlus-SD dalam storan telefon). Ruang kosong tidak pernah melebihi apa yang sebenarnya ada pada telefon, dan digunakan = saiz − kosong: dengan telefon penuh 254 daripada 256 GB, kad 16 GB menunjukkan 14 daripada 16 GB digunakan. Berkuat kuasa selepas mula semula penuh VM.</string>
+    <string name="vs_sd_dir_label">Folder pada telefon</string>
+    <string name="vs_sd_size">Saiz kad</string>
+    <string name="vs_sd_custom">Suai</string>
+    <string name="vs_sd_custom_hint">Saiz suai (GB)</string>
+    <string name="vs_sd_brand">Jenama kad</string>
+    <string name="vs_sd_brand_sub">Pengeluar yang dilaporkan oleh kad (ID pengeluar, ID OEM dan nama produk dalam /sys).</string>
+    <string name="vs_sd_kind">Jenis kad</string>
+    <string name="vs_sd_kind_auto">Mengikut saiz</string>
+    <string name="vs_sd_kind_sub">SD, SDHC atau SDXC. Mengikut saiz: SD sehingga 2 GB, SDHC sehingga 32 GB, SDXC di atasnya.</string>
+    <string name="vs_camera_custom">Spesifikasi kamera suai</string>
+    <string name="vs_camera_custom_sub">Mati: semua yang ditawarkan oleh kamera telefon diteruskan. Hidup: tetapkan setiap kamera di bawah. Nilai di bawah nilai telefon dilaporkan dan memberi kurang; nilai di atasnya dilaporkan seperti ditetapkan dan memberi yang paling banyak yang mampu dilakukan telefon. Kosong = milik telefon sendiri.</string>
+    <string name="vs_camera_none">Tiada kamera hos ditemui (atau kebenaran kamera belum diberikan)</string>
+    <string name="vs_camera_rear">Belakang</string>
+    <string name="vs_camera_front">Depan</string>
+    <string name="vs_camera_summary">Foto sehingga %1$s MP (%2$s), pratonton %3$s, video %4$s, %5$d fps, zum sehingga %6$.1f×</string>
+    <string name="vs_camera_photo">Saiz foto (sehingga)</string>
+    <string name="vs_camera_preview">Saiz pratonton</string>
+    <string name="vs_camera_video">Saiz video</string>
+    <string name="vs_camera_fps">Kadar bingkai (sehingga)</string>
+    <string name="vs_camera_zoom">Zum (sehingga)</string>
+    <string name="vs_camera_host_auto">Hos (auto)</string>
+    <string name="vs_camera_same_preview">Seperti pratonton</string>
+    <string name="vs_camera_host_value">Hos: %1$s</string>
+    <string name="vs_camera_modules">Modul kamera</string>
+    <string name="vs_camera_lens">Kamera %1$d · %2$s (kanta hos %3$s)</string>
+    <string name="vs_camera_gives">(telefon memberi %1$s)</string>
+    <string name="vs_camera_custom_value">Suai</string>
+    <string name="vs_camera_host_details">Kamera telefon</string>
+    <string name="vs_camera_d_res">Resolusi %1$s MP · resolusi maks. %2$s MP</string>
+    <string name="vs_camera_d_aperture">Apertur f/%1$s</string>
+    <string name="vs_camera_d_focal">Panjang fokus %1$s mm (setara 35 mm %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Penderia %1$s × %2$s mm, pepenjuru %3$s mm, piksel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Sudut pandangan %1$s° (D), %2$s° (H) · faktor pangkasan %3$s×</string>
+    <string name="vs_camera_d_focus">Mod fokus: %1$s</string>
+    <string name="vs_camera_d_zoom">Zum sehingga %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Penapis warna %1$s · orientasi %2$d° · denyar %3$s</string>
+    <string name="vs_camera_d_video">Video sehingga %1$s</string>
+    <string name="vs_camera_d_level">Tahap Camera2: %1$s</string>
+    <string name="vs_camera_d_formats">Diteruskan kepada tetamu: %1$s</string>
+    <string name="vs_camera_d_formats_host">Hanya pada telefon (belum diteruskan): %1$s</string>
+    <string name="vs_camera_yes">ya</string>
+    <string name="vs_camera_no">tidak</string>
+    <string name="vs_camera_aperture">Apertur (nombor f)</string>
+    <string name="vs_camera_focal">Panjang fokus (mm)</string>
+    <string name="vs_camera_sensor_w">Lebar penderia (mm)</string>
+    <string name="vs_camera_iso_min">ISO, terendah</string>
+    <string name="vs_camera_iso_max">ISO, tertinggi</string>
+    <string name="vs_camera_cfa">Penapis warna</string>
+    <string name="vs_camera_orientation">Orientasi penderia</string>
+    <string name="vs_camera_flash">Denyar</string>
+    <string name="vs_camera_level">Tahap perkakasan Camera2 yang dilaporkan</string>
+    <string name="vs_camera_level_auto">Apa yang dihormati kamera ini (terhad)</string>
+    <string name="vs_camera_focus_modes">Mod fokus</string>
+    <string name="vs_fingerprint">Penderia cap jari</string>
+    <string name="vs_fingerprint_sub">Mengemulasi penderia cap jari dalam tetamu untuk apl BiometricPrompt dan FingerprintManager.</string>
+    <string name="m_fingerprint">Penderia cap jari</string>
+    <string name="m_fingerprint_hint">Simulasikan sentuhan pada penderia cap jari untuk pengesahan biometrik dalam apl tetamu.</string>
+    <string name="m_fingerprint_id">ID jari</string>
+    <string name="m_fingerprint_match">Sentuh (Padan)</string>
+    <string name="m_fingerprint_reject">Sentuh (Tolak)</string>
+    <string name="m_fingerprint_enroll">Daftar jari</string>
+    <string name="m_fingerprint_remove">Kosongkan cap jari</string>
+    <string name="m_fingerprint_match_sent">Sentuhan padan dihantar untuk jari %1$d</string>
+    <string name="m_fingerprint_reject_sent">Peristiwa sentuhan tidak dikenali dihantar</string>
+    <string name="m_fingerprint_enrolled">Jari %1$d didaftarkan</string>
+    <string name="m_fingerprint_removed">Jari %1$d dikosongkan</string>
+    <string name="vs_scale_1x">Penskalaan piksel 1×</string>
+    <string name="vs_scale_1x_sub">Paparkan VM pada saiz pikselnya yang dikonfigurasi (piksel fizikal 1:1) tanpa meregang, mengecil hanya jika tetingkap lebih kecil. Diabaikan semasa kulit peranti aktif.</string>
+    <string name="m_fold_screen">Skrin boleh lipat</string>
+    <string name="m_fold_title">Postur skrin boleh lipat</string>
+    <string name="m_fold_unfolded">Dibuka (rata)</string>
+    <string name="m_fold_half">Separuh terbuka (Flex)</string>
+    <string name="m_fold_closed">Dilipat (tertutup)</string>
+    <string name="m_fold_simulated">Postur boleh lipat: %1$s</string>
+    <string name="sk_hide_led">Sembunyikan LED</string>
+    <string name="sk_show_led">Tunjukkan LED</string>
+    <string name="vs_sec_all">Semua</string>
+    <string name="vs_expand">Kembangkan menu</string>
+    <string name="vs_contract">Runtuhkan menu</string>
+    <string name="vs_resize">Seret untuk mengubah saiz tetingkap</string>
+    <string name="vs_columns">Lajur</string>
+    <string name="vs_col_auto">Auto</string>
+    <string name="vs_col_n">%1$d lajur</string>
+    <string name="m_gps">Pengurus GPS</string>
+    <string name="vs_gps">GPS teremulasi</string>
+    <string name="vs_gps_sub">Memberi tetamu penerima GPS dan menambah pengurus GPS ke menu ⋮: taip koordinat, pilih titik pada peta atau biarkan kedudukan bergerak, semasa VM berjalan. Apl mendapat lokasi GPS sebenar dengan satelit dan NMEA, bukan lokasi olok-olok. Jika ia melaporkan tiada GPS, hidupkan Lokasi dalam tetamu. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Penerima GPS tetamu disambungkan.</string>
+    <string name="gps_guest_waiting">Menunggu penerima GPS tetamu (ia bersambung selepas tetamu dibut).</string>
+    <string name="gps_now">Tetamu berada di %1$s</string>
+    <string name="gps_lat">Latitud</string>
+    <string name="gps_lon">Longitud</string>
+    <string name="gps_alt">Altitud (m)</string>
+    <string name="gps_acc">Ketepatan (m)</string>
+    <string name="gps_apply">Tetapkan kedudukan</string>
+    <string name="gps_map">Pilih pada peta</string>
+    <string name="gps_paste">Tampal</string>
+    <string name="gps_paste_bad">Papan keratan tiada koordinat. Gunakan “lat, lon”, darjah-minit-saat atau pautan peta.</string>
+    <string name="gps_places">Tempat</string>
+    <string name="gps_signal">Isyarat GPS</string>
+    <string name="gps_signal_sub">Mati: tetamu tidak mendapat lokasi, seperti dalam terowong atau bawah tanah.</string>
+    <string name="gps_move">Bergerak</string>
+    <string name="gps_heading">Arah (°, 0 = utara)</string>
+    <string name="gps_start">Mula</string>
+    <string name="gps_stop">Henti</string>
+    <string name="gps_moving">Bergerak: arah %1$d°, %2$s km/j</string>
+    <string name="gps_pace_walk">Berjalan</string>
+    <string name="gps_pace_run">Berlari</string>
+    <string name="gps_pace_bike">Basikal</string>
+    <string name="gps_pace_city">Bandar</string>
+    <string name="gps_pace_highway">Lebuh raya</string>
+    <string name="gps_pace_train">Kereta api</string>
+    <string name="gps_err_range">Latitud mestilah −90…90, longitud −180…180, ketepatan 0…5000 m, altitud nombor atau kosong.</string>
+    <string name="gps_err_heading">Arah ialah nombor dari 0 hingga 360.</string>
+    <string name="gps_log">Aktiviti</string>
+    <string name="gps_log_empty">Belum ada apa-apa.</string>
+    <string name="gps_copy">Salin</string>
+    <string name="gps_clear">Kosongkan</string>
+    <string name="gps_log_typed">kedudukan ditaip</string>
+    <string name="gps_log_map">dipilih pada peta</string>
+    <string name="gps_map_title">Pilih lokasi</string>
+    <string name="gps_map_hint">Ketik peta untuk meletakkan pin. Biru: tempat tetamu berada.</string>
+    <string name="gps_map_picked">Pin di %1$s</string>
+    <string name="gps_map_use">Gunakan lokasi ini</string>
+    <string name="gps_map_online">Peta jalan</string>
+    <string name="gps_map_attr_online">© penyumbang OpenStreetMap. Jubin dicache pada telefon; garis besar berfungsi luar talian.</string>
+    <string name="gps_map_attr_offline">Garis besar luar talian: Natural Earth (domain awam). Hidupkan peta jalan untuk butiran.</string>
+    <string name="m_nfc">Pengurus NFC</string>
+    <string name="vs_nfc">NFC teremulasi</string>
+    <string name="vs_nfc_sub">Memberi tetamu penyesuai NFC dan menambah pengurus NFC ke menu ⋮: suapkan tag maya atau pembaca telefon sendiri. Android 4.4–13. Berkuat kuasa pada but penuh seterusnya.</string>
+    <string name="nfc_mode_emulated">Teremulasi</string>
+    <string name="nfc_mode_host">NFC telefon</string>
+    <string name="nfc_mode_emulated_hint">Cipta tag maya, letakkan di hadapan tetamu dan perhatikan apa yang tetamu lakukan dengannya.</string>
+    <string name="nfc_mode_host_hint">Dekatkan tag sebenar pada belakang telefon; tetamu membaca, menulis dan berkomunikasi dengan tag itu.</string>
+    <string name="nfc_guest_linked">Perkhidmatan NFC tetamu disambungkan.</string>
+    <string name="nfc_guest_waiting">Menunggu perkhidmatan NFC tetamu (ia bermula bersama sistem).</string>
+    <string name="nfc_guest_adapter">NFC dihidupkan dalam tetamu</string>
+    <string name="nfc_host_none">Telefon ini tiada pembaca NFC.</string>
+    <string name="nfc_host_off">NFC dimatikan pada telefon.</string>
+    <string name="nfc_host_on">NFC telefon dihidupkan: tag dibaca semasa tetingkap ini dibuka.</string>
+    <string name="nfc_open_settings">Buka tetapan NFC</string>
+    <string name="nfc_allow_writes">Benarkan tetamu menulis pada tag telefon</string>
+    <string name="nfc_allow_writes_sub">Mati secara lalai: apl tetamu boleh menulis ganti kad sebenar. Menjadikan tag baca sahaja tidak pernah dibenarkan.</string>
+    <string name="nfc_tag_type">Tag</string>
+    <string name="nfc_kind_ntag">NTAG215 (Jenis 2)</string>
+    <string name="nfc_kind_type4">Jenis 4</string>
+    <string name="nfc_kind_isodep">Kad ISO-DEP</string>
+    <string name="nfc_kind_blank">Kosong</string>
+    <string name="nfc_c_text">Teks</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">Jenis MIME</string>
+    <string name="nfc_c_payload">Muatan</string>
+    <string name="nfc_c_hex">NDEF mentah (hex)</string>
+    <string name="nfc_aar">Rekod apl Android (pakej)</string>
+    <string name="nfc_aar_hint">Pilihan: Android membuka apl ini apabila tag dibaca</string>
+    <string name="nfc_script">Skrip APDU</string>
+    <string name="nfc_script_hint">awalan arahan = balasan, hex, satu setiap baris; * menjawab semua yang lain</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">Biarkan kosong untuk yang rawak</string>
+    <string name="nfc_err_hex">Hex itu bukan mesej NDEF yang sah.</string>
+    <string name="nfc_err_uid">UID mestilah %1$d bait hex.</string>
+    <string name="nfc_tap">Ketik</string>
+    <string name="nfc_hold">Tahan</string>
+    <string name="nfc_remove">Alih keluar tag</string>
+    <string name="nfc_beam_out">Beam: minta tetamu menghantar</string>
+    <string name="nfc_beam_in">Beam: hantar kepada tetamu</string>
+    <string name="nfc_in_range">Dalam jangkauan: %1$s, UID %2$s</string>
+    <string name="nfc_log">Aktiviti</string>
+    <string name="nfc_log_empty">Belum ada apa-apa. Output tetamu (apa yang ditulis, dihantar atau ditanya kepada tag) muncul di sini.</string>
+    <string name="nfc_copy">Salin</string>
+    <string name="nfc_clear">Kosongkan</string>
+</resources>

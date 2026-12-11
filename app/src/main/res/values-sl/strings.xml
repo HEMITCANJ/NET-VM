@@ -1,0 +1,1030 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_vm">Zagnan sistem</string>
+    <string name="vm_running">%1$s deluje</string>
+    <string name="vm_running_hint">Dotaknite se, da se vrnete na zaslon sistema</string>
+    <string name="lib_subtitle">Klasična vdelana programska oprema Androida na sodobnem telefonu</string>
+    <string name="help">Podprte datoteke</string>
+    <string name="add_firmware">Dodaj vdelano programsko opremo</string>
+    <string name="settings">Nastavitve</string>
+    <string name="delete_title">Izbrišem »%1$s«?</string>
+    <string name="delete_text">Sistem in vsi podatki v njem bodo izbrisani (%1$s). Podatki skupne mape pomnilniške kartice bodo ohranjeni.</string>
+    <string name="delete">Izbriši</string>
+    <string name="cancel">Prekliči</string>
+    <string name="name">Ime</string>
+    <string name="save">Shrani</string>
+    <string name="storage_title">Skupna mapa za sisteme</string>
+    <string name="storage_text">Dovolite dostop do vseh datotek: pomnilniška kartica vsakega sistema bo nato v mapi AEmulator v notranjem pomnilniku – priročno za APK-je, glasbo in fotografije.</string>
+    <string name="allow">Dovoli</string>
+    <string name="empty_title">Še ni sistemov</string>
+    <string name="empty_text">Dodajte vdelano programsko opremo ARM za Android 1.0–17: recovery ZIP, arhiv Odin (.tar.md5), system.img ali tovarniško sliko.</string>
+    <string name="empty_help">Katere datoteke delujejo?</string>
+    <string name="import_failed">Uvoz ni uspel</string>
+    <string name="import_running">Uvoz vdelane programske opreme</string>
+    <string name="import_done">Vdelana programska oprema dodana</string>
+    <string name="import_start">Zagon</string>
+    <string name="import_ready">Končano</string>
+    <string name="ok">Razumem</string>
+    <string name="last_boot">Zadnji zagon: %1$d s</string>
+    <string name="start">Zaženi</string>
+    <string name="rename">Preimenuj</string>
+    <string name="help_title">Podprta vdelana programska oprema</string>
+    <string name="help_text">• Android 2.2–4.4: 32-bitna vdelana programska oprema ARM, deluje prek QEMU (starejše od 2.2: poskusno).\n• Android 5.0–17: vdelana programska oprema arm64 in GSI, delujeta izvorno v telefonu.\n\nOblike:\n• recovery ZIP za CWM/TWRP (MIUI, CyanogenMod, portacije, večina ROM-ov po meri);\n• Samsung: Odin .tar / .tar.md5 ali ZIP z AP_*.tar.md5;\n• tovarniške slike Google (.tgz / .zip);\n• system.img (ext4, sparse, YAFFS2), varnostna kopija TWRP system.ext4.win;\n• OTA s system.new.dat(.br) + system.transfer.list;\n• Tudi: 7z, RAR, LG .kdz, Sony .ftf, Huawei UPDATE.APP, Qualcomm EDL, payload.bin, super.img, EROFS, Android-x86 ISO.\n\nNajbolje je, če arhiv vsebuje boot.img: vrstni red zagona storitev se prevzame iz njega.</string>
+    <string name="vs_screen">Zaslon gostujočega sistema</string>
+    <string name="vs_fixed_2x">Pogon Desire HD uporablja fiksni zaslon 480×800 pri 240 dpi.</string>
+    <string name="vs_screen_hint">Nižja ločljivost naredi sistem hitrejši.</string>
+    <string name="vs_perf">Zmogljivost</string>
+    <string name="vs_gpu">GPE telefona</string>
+    <string name="vs_gpu_sub">Strojno pospešena grafika prek mostu GL. Izklopite, če se slika pokvari ali se sistem ne zažene.</string>
+    <string name="vs_hwui">Strojno pospeševanje aplikacij (hwui)</string>
+    <string name="vs_hwui_sub">Bolj gladko, a pri nekaterih vdelanih programih se lahko pojavijo artefakti.</string>
+    <string name="vs_jit">Dalvik JIT</string>
+    <string name="vs_jit_sub">Hitreje; brez njega je nestabilna vdelana programska oprema zanesljivejša.</string>
+    <string name="vs_legacy">Nadomestni pogon 2.x</string>
+    <string name="vs_legacy_sub">Starejši pogon Desire HD: samo GLES 1.x, zaslon 480×800. Uporabite ga, če glavni pogon odpove.</string>
+    <string name="vs_lowram">Način nizkega pomnilnika</string>
+    <string name="vs_lowram_sub">ro.config.low_ram – sistem varčuje s pomnilnikom.</string>
+    <string name="vs_memory_mode">Upravljanje pomnilnika</string>
+    <string name="vs_memory_light">Lahko</string>
+    <string name="vs_memory_medium">Srednje</string>
+    <string name="vs_memory_aggressive">Agresivno</string>
+    <string name="vs_memory_light_sub">Aplikacije v ozadju se ustavijo šele, ko samemu telefonu skoraj zmanjka pomnilnika. Najmanj ponovnih zagonov; porabi največ pomnilnika. Začne veljati po popolnem ponovnem zagonu navideznega stroja.</string>
+    <string name="vs_memory_medium_sub">Uravnoteženo: ohrani zmerno število aplikacij v ozadju, preostale pa ustavi, ko je prostega pomnilnika malo. Začne veljati po popolnem ponovnem zagonu navideznega stroja.</string>
+    <string name="vs_memory_aggressive_sub">Ohrani malo aplikacij v ozadju in pogosto preverja, zato se pomnilnik sprosti zgodaj. Porabi najmanj pomnilnika, a se aplikacije pogosteje znova zaženejo. Začne veljati po popolnem ponovnem zagonu navideznega stroja.</string>
+    <string name="vs_proxy">Sodobni posrednik TLS</string>
+    <string name="vs_proxy_sub">Starim brskalnikom in aplikacijam omogoči odpiranje današnjih spletnih mest HTTPS.</string>
+    <string name="vs_controls">Upravljanje</string>
+    <string name="vs_nav">Vrstica gumbov Androida</string>
+    <string name="vs_nav_sub">Vklopi navigacijsko vrstico na ravni aplikacije. Če to možnost izklopite, se vklopi navigacijska vrstica vdelane programske opreme. Izklop povzroča težave v Androidu 2.3 in starejših.</string>
+    <string name="vs_awake">Ohrani zaslon vklopljen</string>
+    <string name="vs_awake_sub">Dokler je sistem odprt.</string>
+    <string name="vs_single">Enojni dotik</string>
+    <string name="vs_single_sub">Za starejšo vdelano programsko opremo, ki ne podpira večdotika.</string>
+    <string name="vm_booting_short">Zagon · %1$d s</string>
+    <string name="menu">Meni</string>
+    <string name="log">Dnevnik</string>
+    <string name="vol_up">Glasnost +</string>
+    <string name="vol_down">Glasnost −</string>
+    <string name="power">Gumb za vklop</string>
+    <string name="shutdown">Izklopi sistem</string>
+    <string name="back">Nazaj</string>
+    <string name="home">Domov</string>
+    <string name="recents">Nedavno</string>
+    <string name="failed_start">Zagon ni uspel</string>
+    <string name="close">Zapri</string>
+    <string name="retry">Poskusi znova</string>
+    <string name="st_preparing">Priprava</string>
+    <string name="st_booting">Zagon sistema · %1$d s</string>
+    <string name="st_stopping">Izklapljanje</string>
+    <string name="first_boot_hint">Opomba: prvi zagon traja dlje, ker sistem optimizira aplikacije in izvaja dejanja prvega zagona.</string>
+    <string name="host">Gostitelj</string>
+    <string name="guest_log">Gost (logcat)</string>
+    <string name="as_appearance">Videz</string>
+    <string name="as_language">Jezik</string>
+    <string name="as_lang_system">Privzeto glede na sistem</string>
+    <string name="as_theme">Tema</string>
+    <string name="as_theme_system">Sistemska</string>
+    <string name="as_theme_light">Svetla</string>
+    <string name="as_theme_dark">Temna</string>
+    <string name="as_accent">Barva poudarka</string>
+    <string name="as_accent_sub">Izberite poljubno barvo in preoblikujte videz celotne aplikacije</string>
+    <string name="as_accent_default">Sončni zahod (privzeto)</string>
+    <string name="as_accent_pick">Izberi barvo</string>
+    <string name="as_accent_reset">Ponastavi</string>
+    <string name="as_accent_apply">Uporabi</string>
+    <string name="as_accent_hex">Hex</string>
+    <string name="as_accent_hue">Odtenek</string>
+    <string name="as_accent_sat">Nasičenost</string>
+    <string name="as_accent_val">Svetlost</string>
+    <string name="as_dynamic">Dinamične barve</string>
+    <string name="as_dynamic_sub">Barve iz vašega ozadja (Android 12+)</string>
+    <string name="as_defaults">Privzete vrednosti za nove sisteme</string>
+    <string name="as_defaults_sub">Uporabijo se za vso vdelano programsko opremo, ki jo uvozite odslej</string>
+    <string name="as_links">Projekt</string>
+    <string name="as_site">Spletno mesto</string>
+    <string name="as_channel">Kanal na Telegramu</string>
+    <string name="as_author">Avtor</string>
+    <string name="as_orig">Izvirni avtor</string>
+    <string name="as_orig_sub">Ustvarjalec emulatorjev Desire HD in One M7, iz katerih je zrasel ta projekt</string>
+    <string name="as_github">Izvorna koda na GitHubu</string>
+    <string name="as_version">Različica %1$s</string>
+    <string name="as_about">AEmulator Plus zaganja klasično vdelano programsko opremo Androida na sodobnih telefonih. Brezplačno in odprtokodno.</string>
+    <string name="log_copy">Kopiraj</string>
+    <string name="log_export">Izvozi .log</string>
+    <string name="log_copied">Kopirano v odložišče</string>
+    <string name="log_exported">Dnevnik shranjen</string>
+    <string name="log_export_failed">Dnevnika ni bilo mogoče shraniti</string>
+    <string name="vs_width">Širina</string>
+    <string name="vs_height">Višina</string>
+    <string name="vs_dpi">DPI</string>
+    <string name="vs_ram">RAM gostujočega sistema</string>
+    <string name="vs_ram_auto">Samodejno</string>
+    <string name="vs_ram_host">Gostitelj / maks.</string>
+    <string name="vs_ram_custom">Po meri</string>
+    <string name="vs_ram_custom_hint">Količina</string>
+    <string name="vs_network">Sporočeno omrežje</string>
+    <string name="vs_network_sub">Kaj prikazuje vrstica stanja: od 2G do LTE. Privzeto je 2G, ker vsa vdelana programska oprema ne zmore 3G ali novejšega</string>
+    <string name="m_network">Omrežje</string>
+    <string name="vs_radio_title">Radio</string>
+    <string name="vs_radio">Emuliraj radijski modul</string>
+    <string name="vs_radio_sub">Telefonija, IMEI in signal. Izklopljeno: vdelana programska oprema se obnaša kot tablični računalnik z Wi-Fi</string>
+    <string name="vs_random">Naključno</string>
+    <string name="vs_device_id">Identiteta naprave</string>
+    <string name="vs_serial">Serijska številka</string>
+    <string name="vs_kernel">Različica jedra</string>
+    <string name="vs_kernel_sub">Prikazano v /proc/version in uname -r (npr. 3.0.31-custom ali cela vrstica »Linux version ...«). Uporabi se ob naslednjem zagonu. Prazno = privzeto</string>
+    <string name="vs_kernel_build">Podrobnosti gradnje jedra</string>
+    <string name="vs_kernel_build_sub">Sestavljeno v /proc/version in uname -r. Uporabi se ob naslednjem zagonu. Prazno = privzeto. Prezre se, če je zgornja različica jedra cela vrstica »Linux version ...«</string>
+    <string name="vs_kernel_branch">Veja (pripona izdaje)</string>
+    <string name="vs_kernel_commit">ID commita (-g&lt;id&gt;)</string>
+    <string name="vs_kernel_user">Uporabnik gradnje</string>
+    <string name="vs_kernel_host">Gostitelj gradnje</string>
+    <string name="vs_kernel_compiler">Prevajalnik</string>
+    <string name="vs_kernel_number">Št. gradnje</string>
+    <string name="vs_kernel_flags">Zastavice gradnje</string>
+    <string name="vs_kernel_date">Datum gradnje</string>
+    <string name="vs_kernel_preview">Rezultat:</string>
+    <string name="vs_baseband">Različica basebanda</string>
+    <string name="vs_baseband_sub">Sporočena kot gsm.version.baseband in prek modema. Uporabi se ob naslednjem zagonu. Prazno = privzeto</string>
+    <string name="vs_serial_sub">Sporočena kot ro.serialno in ro.boot.serialno (črke in števke, do 32). Uporabi se ob naslednjem zagonu. Prazno = privzeto</string>
+    <string name="vs_advanced">Napredno</string>
+    <string name="vs_qemu_args">Dodatne možnosti qemu</string>
+    <string name="vs_qemu_args_sub">Primer: -d unimp DHD_TBFLUSH=2 (NAME=value postane spremenljivka okolja)</string>
+    <string name="vs_strace">Sledenje sistemskim klicem storitev</string>
+    <string name="vs_strace_sub">Imena storitev, ločena z vejicami, npr. mediaserver,zygote. Te storitve upočasni in sled zapiše v njihove dnevnike. Uporabi se ob naslednjem zagonu.</string>
+    <string name="vs_wifi">Omrežje Wi-Fi</string>
+    <string name="vs_wifi_sub">Internet gostitelja prikaže navideznemu stroju kot povezano omrežje Wi-Fi namesto Etherneta. Android 1.0–17 (8–17: poskusno). Uporabi se ob naslednjem zagonu.</string>
+    <string name="vs_wifi_ssid">Ime omrežja (SSID)</string>
+    <string name="vs_wifi_ssid_sub">Do 32 bajtov</string>
+    <string name="vs_wifi_ssid_error">Ime omrežja ne sme biti prazno</string>
+    <string name="vs_wifi_password">Geslo</string>
+    <string name="vs_wifi_password_sub">Pustite prazno za odprto omrežje. WPA2 zahteva 8–63 znakov.</string>
+    <string name="vs_wifi_password_error">Uporabite 8–63 znakov ali pustite prazno za odprto omrežje</string>
+    <string name="vs_wifi_show">Pokaži</string>
+    <string name="vs_wifi_hide">Skrij</string>
+    <string name="vs_hardware">ro.hardware</string>
+    <string name="vs_hardware_default">Privzeto glede na vdelano programsko opremo</string>
+    <string name="vs_hardware_pick">Izberi</string>
+    <string name="vs_hardware_sub">Vrednost ro.hardware, ki se ob zagonu posreduje gostu. Sistem po njej išče knjižnice HAL (gralloc.&lt;value&gt;.so, lights.&lt;value&gt;.so…), zato jo spreminjajte le, če veste, kaj vdelana programska oprema pričakuje. Začne veljati po popolnem ponovnem zagonu navideznega stroja.</string>
+    <string name="m_power_menu">Meni za izklop</string>
+    <string name="m_keyboard">Pokaži/skrij tipkovnico</string>
+    <string name="m_paste">Prilepi besedilo iz odložišča</string>
+    <string name="m_sms">Lažni SMS</string>
+    <string name="m_battery">Baterija</string>
+    <string name="m_screenshot">Posnetek zaslona</string>
+    <string name="m_settings">Odpri nastavitve Androida</string>
+    <string name="m_reboot">Znova zaženi</string>
+    <string name="m_clip_empty">Odložišče je prazno</string>
+    <string name="m_screenshot_saved">Shranjeno: %1$s</string>
+    <string name="m_save_logs">Shrani dnevnike v Prenose</string>
+    <string name="m_save_logs_start">Shranjevanje dnevnikov …</string>
+    <string name="m_save_logs_ok">Dnevniki shranjeni: %1$s</string>
+    <string name="m_save_logs_fail">Dnevnikov ni bilo mogoče shraniti: %1$s</string>
+    <string name="m_failed">Ni uspelo</string>
+    <string name="m_sms_sent">SMS dostavljen v prejeto</string>
+    <string name="m_sms_from">Od</string>
+    <string name="m_sms_body">Sporočilo</string>
+    <string name="m_send">Pošlji</string>
+    <string name="m_charging">Polnjenje</string>
+    <string name="m_host_battery">Uporabi baterijo gostitelja</string>
+    <string name="m_apply">Uporabi</string>
+    <string name="m_reset">Ponastavi</string>
+    <string name="m_call">Lažni dohodni klic</string>
+    <string name="m_call_ring">Pokliči</string>
+    <string name="fw_folder_title">Vdelana programska oprema v mapi</string>
+    <string name="fw_folder_import">Uvozi</string>
+    <string name="m_reboot_recovery">Znova zaženi v recovery</string>
+    <string name="m_reboot_system">Znova zaženi v sistem</string>
+    <string name="vs_recovery">Recovery</string>
+    <string name="vs_recovery_none">Ni nameščeno</string>
+    <string name="vs_recovery_sub">V recovery se znova zaženete iz menija ⋮. Originalni recovery lahko zamenja recovery.img iz TWRP, OrangeFox ali CWM.</string>
+    <string name="vs_recovery_install">Namesti …</string>
+    <string name="vs_recovery_failed">To ni slika recoveryja</string>
+    <string name="vs_ota">OTA</string>
+    <string name="vs_ota_install">Namesti delta OTA sliko na to sistemsko sliko</string>
+    <string name="vs_ota_sub">Prirastna posodobitvena datoteka ZIP. Njeni metapodatki se pred kakršno koli spremembo primerjajo z datoteko build.prop tega sistema.</string>
+    <string name="vs_ota_button">Namesti …</string>
+    <string name="vs_ota_checking">Preverjanje OTA …</string>
+    <string name="vs_ota_confirm_title">Namestim to OTA?</string>
+    <string name="vs_ota_confirm">Ta sistem:\n%1$s\n\nbo posodobljen na:\n%2$s\n\n/system in zagonski ramdisk navideznega stroja bosta popravljena, predpomnilnik dalvik pa izbrisan; aplikacije in podatki ostanejo. Če se karkoli ne ujema, se nič ne spremeni.</string>
+    <string name="vs_ota_partial">Opozorilo: ta sistem ima samo thumbprint gradnje, ne celotnega fingerprinta. Primerjane so bile samo različica Androida, ID gradnje, inkrementalna številka, vrsta gradnje in podpisni ključi; proizvajalca, izdelka in modela ni bilo mogoče preveriti. Vseeno nadaljujem?</string>
+    <string name="vs_ota_confirm_ok">Namesti</string>
+    <string name="vs_ota_working">Nameščanje OTA … %1$s</string>
+    <string name="vs_ota_done">Posodobljeno na %1$s (%2$d datotek popravljenih, %3$d dodanih, %4$d odstranjenih).</string>
+    <string name="vs_ota_failed">OTA ni bilo mogoče namestiti: %1$s</string>
+    <string name="m_adb">ADB prek omrežja</string>
+    <string name="m_shell">Lupina ADB</string>
+    <string name="m_shell_hint">Korenska lupina vdelane programske opreme. Vnesite ukaz (npr. ls /sdcard, getprop, pm list packages).</string>
+    <string name="m_shell_input">Ukaz</string>
+    <string name="m_shell_clear">Počisti</string>
+    <string name="m_shell_ctrlc">Ctrl+C</string>
+    <string name="m_adb_enable">Omogoči</string>
+    <string name="m_adb_hint">Vsakdo v tem omrežju Wi-Fi dobi korensko lupino vdelane programske opreme. V javnih omrežjih jo izklopite.</string>
+    <string name="add_import">Uvozi datoteko vdelane programske opreme</string>
+    <string name="add_import_sub">ZIP, TAR/MD5, IMG, varnostne kopije TWRP in CWM</string>
+    <string name="add_container">Nov vsebnik</string>
+    <string name="add_container_sub">Še ena kopija vdelane programske opreme, ki jo imate: lastne aplikacije, podatki, kartica in nastavitve</string>
+    <string name="container_chip">Vsebnik</string>
+    <string name="container_copy_data">Kopiraj tudi aplikacije in podatke</string>
+    <string name="container_hint">Vsebnik je popolna ločena kopija vdelane programske opreme, vključno z /system: flashanje ali spreminjanje enega nikoli ne vpliva na drugega. /data se začne prazen, razen če ga kopirate.</string>
+    <string name="container_create">Ustvari</string>
+    <string name="section_systems">Sistemi</string>
+    <string name="section_containers">Vsebniki</string>
+    <string name="container_of">Temelji na: %1$s</string>
+    <string name="vs_fulldex">Popolno prevajanje aplikacij</string>
+    <string name="vs_fulldex_sub">ART prevede aplikacije v strojno kodo: prvi zagon in nameščanje trajata veliko dlje, aplikacije delujejo hitreje</string>
+    <string name="m_install_apk">Namesti APK …</string>
+    <string name="m_install_apk_start">Nameščanje …</string>
+    <string name="m_device">Stanje naprave</string>
+    <string name="m_airplane">Način letala</string>
+    <string name="m_stay_awake">Ohrani zaslon vklopljen</string>
+    <string name="as_updates">Posodobitve</string>
+    <string name="as_auto_updates">Samodejno preverjaj posodobitve</string>
+    <string name="as_auto_updates_sub">Ob zagonu aplikacije preveri nove izdaje na GitHubu</string>
+    <string name="as_check_updates">Preveri posodobitve</string>
+    <string name="as_check_updates_sub">Trenutna različica: %1$s</string>
+    <string name="update_available_title">Posodobitev je na voljo</string>
+    <string name="update_available_msg">Na voljo je nova različica %1$s. Ali jo želite posodobiti?</string>
+    <string name="update_latest">Imate najnovejšo različico (%1$s)</string>
+    <string name="update_checking">Preverjanje posodobitev …</string>
+    <string name="update_btn">Posodobi</string>
+    <string name="update_later">Pozneje</string>
+    <string name="update_downloading">Prenašanje posodobitve …</string>
+    <string name="update_install">Namesti</string>
+    <string name="update_error">Posodobitev ni bilo mogoče preveriti: %1$s</string>
+    <string name="update_download_error">Prenos ni uspel: %1$s</string>
+    <string name="update_open_github">Poglej na GitHubu</string>
+    <string name="vs_camera">Kamera gostitelja (poskusno)</string>
+    <string name="vs_camera_sub">ROM-i HAL1: predogled in fotografije 640×480, zadnja/sprednja kamera. Zahteva dovoljenje in popoln ponovni zagon navideznega stroja. Kamera se zapre, ko AEmulator Plus preide v ozadje; ponovno odprite aplikacijo kamere v gostu. Video se snema v ločljivosti 640×480.</string>
+    <string name="vs_microphone">Mikrofon gostitelja (poskusno)</string>
+    <string name="vs_microphone_sub">Aplikacije v gostu snemajo z mikrofona telefona (snemalnik glasu, zapiski). Zahteva dovoljenje in popoln ponovni zagon navideznega stroja. Snemanje se ustavi, ko AEmulator Plus preide v ozadje; ponovno odprite aplikacijo snemalnika. Samo ROM-i 4.x.</string>
+    <string name="microphone_permission_denied">Dovoljenje za mikrofon zavrnjeno. Aplikacije v gostu bodo snemale tišino; dovolite dostop v nastavitvah aplikacij Androida in za ponoven poskus popolnoma znova zaženite navidezni stroj.</string>
+    <string name="vs_sim_title">Kartice SIM</string>
+    <string name="vs_sim_present">Kartica SIM vstavljena</string>
+    <string name="vs_sim2_present">Druga kartica SIM vstavljena</string>
+    <string name="vs_sim_present_sub">Izklopljeno: reža je prazna in vdelana programska oprema prikaže »Ni kartice SIM«. Uporabi se ob naslednjem zagonu.</string>
+    <string name="vs_sim_preset">Operater</string>
+    <string name="vs_sim_preset_sub">Pravo omrežje ali vnesite spodnje kode. ✓ = ta vdelana programska oprema ima zanj nastavitve mobilnih podatkov (APN)</string>
+    <string name="vs_sim_default">Privzeto glede na vdelano programsko opremo</string>
+    <string name="vs_sim_name">Ime operaterja</string>
+    <string name="vs_sim_code_error">MCC ima 3 števke, MNC 2 ali 3</string>
+    <string name="vs_sim_no_apn">Ta vdelana programska oprema nima nastavitev mobilnih podatkov (APN) za tega operaterja, zato se mobilni podatki morda ne bodo povezali. Klici, SMS-i in Wi-Fi niso prizadeti.</string>
+    <string name="vs_sim_number">Telefonska številka</string>
+    <string name="vs_sim_number_sub">Prikazano v Nastavitve › O telefonu › Stanje</string>
+    <string name="vs_dual_sim">Dvojni SIM</string>
+    <string name="vs_dual_sim_sub">Druga lažna kartica SIM. Deluje samo na vdelani programski opremi, ki podpira dve kartici SIM (veliko naprav Samsung in MediaTek). Uporabi se ob naslednjem zagonu.</string>
+    <string name="vs_wifi_signal">Moč signala</string>
+    <string name="vs_wifi_signal_sub">Število črtic, ki jih prikazuje ikona Wi-Fi</string>
+    <string name="camera_permission_denied">Dovoljenje za kamero zavrnjeno. ROM se bo zagnal brez dostopa do kamere gostitelja; dovolite dostop v nastavitvah aplikacij Androida in za ponoven poskus popolnoma znova zaženite navidezni stroj.</string>
+    <string name="vs_skip_setup">Preskoči čarovnika za nastavitev</string>
+    <string name="vs_skip_setup_sub">Ob naslednjem popolnem zagonu označi nastavitev kot dokončano in onemogoči prepoznane aplikacije čarovnika. Izklop ne razveljavi že dokončane nastavitve. Podpora proizvajalcev se lahko razlikuje.</string>
+    <string name="catalog_title">Katalog ROM-ov</string>
+    <string name="catalog_open">Odpri katalog ROM-ov</string>
+    <string name="catalog_roms">ROM-i</string>
+    <string name="catalog_source">Vir kataloga</string>
+    <string name="catalog_url">URL rom.list</string>
+    <string name="catalog_url_hint">URL HTTP ali HTTPS. Priporočen je HTTPS.</string>
+    <string name="catalog_reset_source">Obnovi privzeti URL</string>
+    <string name="catalog_refresh">Osveži</string>
+    <string name="catalog_retry">Poskusi znova</string>
+    <string name="catalog_section_source">Odpri vir razdelka</string>
+    <string name="catalog_download_rom">Prenesi %1$s</string>
+    <string name="catalog_back_sections">Nazaj na razdelke</string>
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="two">%1$d ROM-a</item>
+        <item quantity="few">%1$d ROM-i</item>
+        <item quantity="other">%1$d ROM-ov</item>
+    </plurals>
+    <string name="catalog_reported">Stanj združljivosti ROM-ov aplikacija ne preverja.</string>
+    <string name="catalog_no_roms">Trenutno ni ROM-ov.</string>
+    <string name="catalog_no_url">URL za prenos ROM-a trenutno ni na voljo.</string>
+    <string name="catalog_status_unknown">Neznano</string>
+    <string name="catalog_status_no_boot">Se ne zažene</string>
+    <string name="catalog_status_issues">Zažene se, a s težavami</string>
+    <string name="catalog_status_works">Deluje</string>
+    <string name="catalog_load_failed">Kataloga ni bilo mogoče naložiti: %1$s</string>
+    <string name="catalog_warnings">Neveljavni ali nepopolni podatki kataloga v vrsticah: %1$s</string>
+    <string name="browser_unavailable">Za odpiranje te povezave ni na voljo nobenega brskalnika.</string>
+    <string name="m_minimize">Minimiraj</string>
+    <string name="open_vm">Odpri</string>
+    <string name="vm_restarting">Vnovični zagon navideznega stroja …</string>
+    <string name="vm_restart_failed">Emulatorja ni bilo mogoče znova zagnati. Zaprite ta zaslon in znova odprite vdelano programsko opremo.</string>
+    <string name="vmfail_recovery_exited">Recovery se je ustavil sam od sebe (%1$s). Njegov dnevnik je shranjen v run/recovery-last.log; odprite dnevnik in ga preberite, poskusite recovery znova ali zaženite sistem.</string>
+    <string name="vm_recovery_retry">Poskusi recovery znova</string>
+    <string name="vm_boot_system">Zaženi sistem</string>
+    <string name="as_license_notices">Licence in obvestila o spremembah</string>
+    <string name="vm_storage_busy">Pomnilnik navideznega stroja je zaseden. Počakajte, da se ponastavitev podatkov konča, nato poskusite znova.</string>
+    <string name="lpm_start">Zaženi v načinu samo polnjenja</string>
+    <string name="vm_reset_data">Ponastavi podatke navideznega stroja</string>
+    <string name="vm_reset_warning">Najprej izklopite navidezni stroj. Trajno izbrišem aplikacije, račune, nastavitve in notranje podatke gosta (/data in /cache)? Varnostna kopija se ne ustvari. Vdelana programska oprema, nastavitve navideznega stroja, recovery in skupna mapa kartice SD ostanejo.</string>
+    <string name="vm_reset_done">Podatki navideznega stroja so bili trajno ponastavljeni. Varnostna kopija ni bila ustvarjena.</string>
+    <string name="vm_reset_failed">Ponastavitve ni mogoče dokončati. Popolnoma izklopite vse navidezne stroje in preverite datoteke slik. Če se je brisanje že začelo, so bili nekateri podatki morda že trajno izbrisani.</string>
+    <string name="vm_export">Izvozi navidezni stroj (.aessvm)</string>
+    <string name="vm_export_info">Najprej ustavite vse navidezne stroje. Izberite, kaj vključiti. Datoteke na skupni kartici SD niso vključene.</string>
+    <string name="vm_export_data">Vključi podatkovno particijo</string>
+    <string name="vm_export_data_info">Vključuje aplikacije gosta, račune in zasebne datoteke. Ta arhiv delite samo z ljudmi, ki jim zaupate.</string>
+    <string name="vm_export_working">Izvoz navideznega stroja … Pustite ta zaslon odprt.</string>
+    <string name="vm_export_done">Navidezni stroj izvožen. Za obnovitev datoteke .aessvm uporabite Uvozi vdelano programsko opremo.</string>
+    <string name="vm_export_failed">Izvoz ni uspel. Popolnoma izklopite vse navidezne stroje ter preverite prostor in dostop do cilja. Če je ostala nepopolna datoteka, jo pred novim poskusom izbrišite.</string>
+    <string name="vs_motion">Senzorji gibanja gostitelja</string>
+    <string name="vs_motion_sub">Posreduj razpoložljive senzorje pospeška, žiroskop in magnetno polje (Android 2.2–7.1). Ko je izklopljeno, Zasukaj zaslon namesto tega simulira težnost; samodejno vrtenje v gostujočem Androidu mora biti vklopljeno. Poskusno; začne veljati po popolnem ponovnem zagonu navideznega stroja. Začasno ustavljeno, medtem ko je zaslon navideznega stroja skrit.</string>
+    <string name="vs_no_sensors">Onemogoči vse senzorje</string>
+    <string name="vs_no_sensors_sub">Zaženi gosta brez senzorjev, za vdelano programsko opremo, katere storitev senzorjev se med emulacijo sesuje. Privzeto vklopljeno za gradnje Android Wear SDK na API 24+, kjer je to potrebno za zagon. Začne veljati ob naslednjem popolnem zagonu.</string>
+    <string name="vs_gyro_lock">Zakleni orientacijo žiroskopa</string>
+    <string name="vs_gyro_lock_sub">0° / 180° pripne senzorje gibanja gostitelja na fiksno orientacijo: težnost ostane na mestu, žiroskop kaže nič, zato se gost nikoli samodejno ne zasuka. Brez žiroskopa žiroskop gostu popolnoma skrije (uporabite, če se žiroskop nepravilno obnaša); merilnik pospeška in magnetometer ostaneta resnična. Začne veljati po popolnem ponovnem zagonu navideznega stroja.</string>
+    <string name="vs_gyro_disabled">Onemogočeno</string>
+    <string name="vs_gyro_0">0°</string>
+    <string name="vs_gyro_180">180°</string>
+    <string name="vs_gyro_none">Brez žiroskopa</string>
+    <string name="vs_host_resolution">Uporabi ločljivost gostitelja</string>
+    <string name="vs_resolution_host">Gostitelj</string>
+    <string name="vs_host_resolution_sub">Po popolnem ponovnem zagonu navideznega stroja uporabi fizično velikost in gostoto zaslona gostitelja. Kontrolniki emulatorja prekrivajo gosta. Pregrada izreza je v nastavitvah aplikacije. Visoke ločljivosti zahtevajo več RAM-a in časa za izris. Starejši pogon 2.x obdrži fiksno ločljivost.</string>
+    <string name="as_cutout_barrier">Pregrada izreza za zaslon navideznega stroja</string>
+    <string name="as_cutout_barrier_sub">Zaslon navideznega stroja ostane stran od zaslonskega izreza ali kamere. Izklop omogoči celozaslonski prikaz tudi za njim. Uporabi se ob ponovnem odprtju navideznega stroja.</string>
+    <string name="as_navbar_style">Slog navigacijske vrstice</string>
+    <string name="as_navbar_original">Izvirni</string>
+    <string name="as_navbar_sunset">Sončni zahod</string>
+    <string name="as_navbar_holo">Holo</string>
+    <string name="m_rotate_failed">Gostujoči Android ni mogel zasukati zaslona. Preverite dnevnike navideznega stroja.</string>
+    <string name="vs_disable_google">Onemogoči aplikacije Google</string>
+    <string name="vs_disable_google_sub">Po popolnem ponovnem zagonu onemogoči zaznane aplikacije Google, Trgovino Play, storitve Play in komponente računa Google. Ohrani zaganjalnike, tipkovnice, WebView in kritične sistemske komponente. Čarovnik za nastavitev se nadzira ločeno. Aplikacije, ki potrebujejo storitve Google, morda ne bodo več delovale. Izklop obnovi samo aplikacije, ki jih je onemogočila ta možnost; APK-ji in podatki aplikacij se ne izbrišejo.</string>
+    <string name="m_rotate_screen">Zasukaj zaslon</string>
+    <string name="m_rotate_simulated">Sukanje telefona simulirano. V gostujočem Androidu vklopite samodejno vrtenje.</string>
+    <string name="vm_export_system_boot">Sistem in zagon</string>
+    <string name="vm_export_system">Sistem</string>
+    <string name="vm_export_system_info">Izvozi vdelano programsko opremo skupaj z vsemi razpoložljivimi zagonskimi datotekami. Brez tega arhiv ne more ustvariti novega navideznega stroja.</string>
+    <string name="vm_export_config">Nastavitve</string>
+    <string name="vm_export_config_info">Vključi nastavitve navideznega stroja za obnovitev ali Uvozi nastavitve. Identiteta ROM-a se ohrani, tudi če nastavitve izpustite.</string>
+    <string name="vm_import_settings">Uvozi nastavitve</string>
+    <string name="vm_import_settings_done">Nastavitve naložene. Pritisnite Shrani, da jih uporabite. Sistem, zagon in podatki se ne spremenijo.</string>
+    <string name="vm_import_settings_warning_title">Drug ali nepreverjen ROM</string>
+    <string name="vm_import_settings_warning">Arhiv: %1$s\nTa navidezni stroj: %2$s\n\nNaprava/ROM se razlikuje ali njene identitete ni mogoče preveriti. Te nastavitve morda ne ustrezajo temu navideznemu stroju. Vseeno uvozim nastavitve? Particije se ne uvozijo.</string>
+    <string name="vm_import_failed">Uvoz ni uspel: %1$s</string>
+    <string name="vm_import_boot">Uvozi zagonsko particijo</string>
+    <string name="vm_import_boot_working">Branje zagonske particije … Pred uvozom ustavite vse navidezne stroje.</string>
+    <string name="vm_import_boot_done">Zagonska particija uvožena. Načrt zagona je osvežen; sistem in podatki se ne spremenijo.</string>
+    <string name="vm_import_oem">Uvozi particijo OEM</string>
+    <string name="vm_import_oem_working">Branje particije OEM … Pred uvozom ustavite vse navidezne stroje.</string>
+    <string name="vm_import_oem_done">Particija OEM uvožena in priklopljena v /oem. Sistem in podatki se ne spremenijo.</string>
+    <string name="vm_import_csc">Uvozi CSC (Samsung)</string>
+    <string name="vm_import_csc_replace">Zamenjaj CSC (Samsung)</string>
+    <string name="vm_import_csc_working">Branje paketa CSC … Pred uvozom ustavite vse navidezne stroje.</string>
+    <string name="vm_import_csc_done">CSC je nameščen v /system/csc (aplikacije operaterja v paketu se ne namestijo). Znova zaženite navidezni stroj, da začne veljati.</string>
+    <string name="as_tablet_navbar_rotation">Zasukaj navigacijsko vrstico tabličnega računalnika</string>
+    <string name="as_tablet_navbar_rotation_sub">Sledi zasukanju okna tabličnega računalnika. Izklopljeno ohrani kontrolnike na naravnem spodnjem robu naprave. Ne sledi gibanju, če je samodejno vrtenje gostitelja izklopljeno. Gostitelj gostujočega zaslona nikoli ne zasuka ali razteguje.</string>
+    <string name="soc_warning_title">Združljivost nabora vezij ni preverjena</string>
+    <string name="soc_unknown">Neznan nabor vezij</string>
+    <string name="soc_warning_ok">Razumem</string>
+    <string name="soc_warning">Sporočen nabor vezij: %1$s\n\nZdružljivost vašega nabora vezij ni preverjena. Če se navidezni stroj ne zažene, pred prijavo poskusite v nastavitvah navideznega stroja izklopiti JIT in/ali most GPE. Sama napaka pri zagonu na nepreverjenem naboru vezij ne dokazuje napake emulatorja.\n\nZaznavanje nabora vezij je lahko nepopolno, zlasti v starejših različicah Androida. Prepoznavanje Snapdragona, Dimensityja ali Google Tensorja ne zagotavlja, da se bo zagnal vsak ROM. Če težavo vseeno prijavite, navedite nabor vezij, podrobnosti o ROM-u in dnevnike navideznega stroja.</string>
+    <string name="update_size">Velikost: %1$s</string>
+    <string name="update_ready_title">Pripravljeno za namestitev</string>
+    <string name="update_ready_msg">Datoteka posodobitve (%1$s) je prenesena. Dotaknite se »Namesti«, da posodobite aplikacijo.</string>
+    <string name="update_none_title">Ni posodobitev</string>
+    <string name="update_latest_github">Najnovejša različica na GitHubu: %1$s</string>
+    <string name="update_error_title">Napaka</string>
+    <string name="update_download_failed_generic">Napaka pri prenosu</string>
+    <string name="update_network_error">Omrežna napaka</string>
+    <string name="vm_export_note">Enkratna opomba (neobvezno)</string>
+    <string name="vm_export_note_info">Prikazana, dokler se Android ne zažene in deluje 10 sekund.</string>
+    <string name="vm_rom_note">Opomba o ROM-u</string>
+    <string name="vs_host_battery">Uporabi stanje baterije gostitelja</string>
+    <string name="vs_host_battery_sub">Stanje baterije navideznega stroja nastavi na raven napolnjenosti in stanje polnjenja vaše naprave.</string>
+    <string name="lib3d_container">Vsebnik</string>
+    <string name="lib3d_show_back">Pokaži hrbtno stran</string>
+    <string name="lib3d_show_front">Pokaži zaslon</string>
+    <string name="lib3d_tap_hint">Dotaknite se telefona, da ga obrnete</string>
+    <string name="as_library_3d">3D knjižnica vdelane programske opreme</string>
+    <string name="as_library_3d_sub">Uvožene vdelane programske opreme in vsebnike prikaži kot 3D telefone, po katerih podrsavate, namesto seznama kartic. Privzeto izklopljeno.</string>
+
+    <string name="th_title">Tema zaslona navideznega stroja</string>
+    <string name="th_sub">Tipke navigacijske vrstice, barve in okvir okoli zaslona gosta v slogu določene dobe Androida ali po vaši zasnovi.</string>
+    <string name="th_note">Teme spreminjajo samo aplikacijo okoli navideznega stroja; vdelana programska oprema se nikoli ne spremeni. Spremembe začnejo veljati, ko znova odprete zaslon navideznega stroja.</string>
+    <string name="th_copy_of">%1$s (kopija)</string>
+    <string name="th_duplicate">Podvoji in uredi</string>
+    <string name="th_edit">Uredi</string>
+    <string name="th_export">Deli kot datoteko</string>
+    <string name="th_new">Nova tema</string>
+    <string name="th_new_name">Moja tema</string>
+    <string name="th_import">Uvozi …</string>
+    <string name="th_exported">Tema shranjena</string>
+    <string name="th_imported">Tema uvožena in izbrana</string>
+    <string name="th_failed">Tega ni bilo mogoče izvesti: %1$s</string>
+    <string name="th_editor">Urejevalnik tem</string>
+    <string name="th_glyphs">Oblike tipk</string>
+    <string name="th_icon_size">Velikost tipk</string>
+    <string name="th_colours">Barve</string>
+    <string name="th_bar">Vrstica</string>
+    <string name="th_icons">Tipke</string>
+    <string name="th_pressed">Pritisnjeno</string>
+    <string name="th_frame">Okvir</string>
+    <string name="th_glow">Sij ob pritisku</string>
+    <string name="th_glow_sub">Mehka svetloba za pritisnjeno tipko (Honeycomb, Holo, Lollipop) namesto zapolnjenega polja</string>
+    <string name="th_halo">Svetniški sij okoli tipk</string>
+    <string name="th_halo_sub">Rahel sij sistemskih vrstic Androida 3.x in 4.x</string>
+    <string name="th_rounded_bar">Plavajoča zaobljena vrstica</string>
+    <string name="th_rounded_bar_sub">Izklopljeno: ravna vrstica od roba do roba, kot pri pravih telefonih</string>
+    <string name="th_frame_section">Okvir in zaslon</string>
+    <string name="th_corner">Vogali zaslona: %1$d dp</string>
+    <string name="th_pick_picture">Slika ozadja …</string>
+    <string name="th_remove_picture">Odstrani sliko</string>
+    <string name="th_corner_note">Pri vklopljenem mostu GPE nekateri telefoni ne zaobljijo vogalov zaslona gosta.</string>
+    <string name="sk_pick_resolution">Izberi ločljivost</string>
+    <string name="sk_any">Poljubno</string>
+    <string name="sk_resolution_sub">Velikost zaslona telefona na sliki. Območje zaslona ohrani to razmerje, ko mu spreminjate velikost.</string>
+    <string name="sk_width">Širina</string>
+    <string name="sk_height">Višina</string>
+    <string name="sk_use">Uporabi</string>
+    <string name="sk_add_png">Dodaj novo PNG</string>
+    <string name="sk_style">Vrstica, barve in vogali</string>
+    <string name="sk_more">Več</string>
+    <string name="sk_find_screen">Samodejno poišči zaslon</string>
+    <string name="sk_found">Zaslon najden. Povlecite vogale za natančno nastavitev.</string>
+    <string name="sk_not_found">Zaslona ni bilo mogoče najti. Povlecite modro območje nanj.</string>
+    <string name="sk_add_key">Dodaj strojni gumb</string>
+    <string name="sk_add_key_sub">Izberite gumb, nato povlecite rumeno polje na ta gumb na sliki. Dotik nanj v navideznem stroju pritisne gumb.</string>
+    <string name="sk_remove_key">Odstrani izbrani gumb</string>
+    <string name="sk_reset_screen">Ponastavi območje zaslona</string>
+    <string name="sk_remove_png">Odstrani PNG</string>
+    <string name="sk_hint">Povlecite modro območje zaslona ali rumeni gumb, da ga premaknete, kotno piko pa, da spremenite velikost.</string>
+    <string name="sk_empty">Dodajte sliko PNG telefona in ustvarite preobleko naprave</string>
+    <string name="sk_bar_hidden">Ta preobleka ima lastne gumbe, zato je vrstica na zaslonu skrita, dokler je preobleka prikazana.</string>
+    <string name="boot_minimize">Pomanjšaj zagonski zaslon (dotaknite tabletko, da ga spet prikažete)</string>
+    <string name="vs_resolution_custom">Po meri</string>
+    <string name="as_new_home">Nov domači zaslon</string>
+    <string name="as_new_home_sub">Knjižnica v mreži s spodnjo vrstico (slog 0.0.0.3). Izklopite za klasičen seznam. Začne veljati po ponovnem zagonu aplikacije.</string>
+    <string name="vs_thermal">Posredovanje temperature</string>
+    <string name="vs_thermal_sub">Izklopljeno: thermal_zone17 gosta vedno kaže 30 °C, zato vdelana programska oprema, ki ob vročini zaklene zaslon (Xiaomijev prikaz pregretja), še naprej deluje. Vklopljeno: bere se senzor samega telefona. Vrednost, nastavljena iz menija stroja, ima vedno prednost. Začne veljati ob naslednjem zagonu.</string>
+    <string name="thermal_menu">Temperaturni senzor</string>
+    <string name="thermal_title">Temperaturni senzor</string>
+    <string name="thermal_mode">Način: %1$s</string>
+    <string name="thermal_mode_cool">stalnih 30 °C</string>
+    <string name="thermal_mode_host">senzor telefona</string>
+    <string name="thermal_guest_now">Gost bere: %1$s</string>
+    <string name="thermal_host_now">Telefon bere: %1$s</string>
+    <string name="thermal_value">Temperatura (°C)</string>
+    <string name="thermal_hint">Začne veljati takoj, tudi ko stroj teče.</string>
+    <string name="thermal_invalid">Vnesite vrednost od -40 do 150.</string>
+    <string name="thermal_apply">Uporabi</string>
+    <string name="thermal_reset">Uporabi privzeto</string>
+    <string name="m_vnc">Zaženi strežnik VNC</string>
+    <string name="m_vnc_stop">Ustavi strežnik VNC</string>
+    <string name="m_vnc_started">VNC: %1$s, geslo %2$s</string>
+    <string name="m_record">Posnemi zaslon</string>
+    <string name="m_record_stop">Ustavi snemanje</string>
+    <string name="vs_native32">Strojno 32-bitno izvajanje</string>
+    <string name="vs_native32_sub">Neposredno izvajanje na procesorju (AArch32 EL0) brez prevajalnikov; velik skok zmogljivosti.</string>
+    <string name="vs_native32_unsupported">Procesor vaše naprave ne podpira strojnega 32-bitnega izvajanja (AArch32 EL0); uporabljeno je prevajanje QEMU.</string>
+    <string name="m_terminal">Terminal</string>
+    <string name="vmos_add_title">Dodaj navidezni stroj</string>
+    <string name="vmos_tab_roms">Nameščeni ROM-i</string>
+    <string name="vmos_preset_title">Prednastavitev zmogljivosti</string>
+    <string name="vmos_preset_perf">Zmogljivost</string>
+    <string name="vmos_preset_balanced">Uravnoteženo</string>
+    <string name="vmos_preset_lite">Lahko / malo RAM-a</string>
+    <string name="lib_title">Knjižnica vdelane programske opreme</string>
+    <string name="lib_empty">Vdelane programske opreme še ni: uvozite datoteko in ustvarite prvi stroj.</string>
+    <string name="new_machine">Nov stroj</string>
+    <string name="reset_data">Ponastavi podatke</string>
+    <string name="reset_title">Ponastaviti »%1$s«?</string>
+    <string name="reset_text">Aplikacije, računi in nastavitve v tem sistemu bodo izbrisani, kot po ponastavitvi na tovarniške nastavitve. Vdelana programska oprema in skupna mapa pomnilniške kartice ostaneta.</string>
+    <string name="reset_running">Najprej zaustavite zagnani sistem.</string>
+    <string name="vs_nav_compact">Strnjena vrstica</string>
+    <string name="vs_nav_compact_sub">Manjši gumbi, več prostora za zaslon.</string>
+    <string name="nav_dpad">Sledilna kroglica</string>
+    <string name="m_reset_menu_pos">Ponastavi gumb menija</string>
+    <string name="as_led">Lučka obvestil</string>
+    <string name="as_led_sub">Prikaži LED gostujočega telefona nad zaslonom</string>
+    <string name="vs_guest_nav">Omogoči navigacijsko vrstico / opravilno vrstico</string>
+    <string name="vs_guest_nav_sub">Gostu omogoči, da nariše lastno navigacijsko vrstico ali opravilno vrstico namiznih različic Androida (nastavi qemu.hw.mainkeys=0). Ob uvozu vklopite samo za namizne različice, pri vseh drugih slikah naj ostane izklopljeno. Začne veljati ob naslednjem popolnem zagonu.</string>
+    <string name="th_group_plain">Preproste teme</string>
+    <string name="th_group_skins">Teme z videzom naprav (avtor @regectt)</string>
+    <string name="th_group_custom">Teme po meri</string>
+    <string name="th_custom_empty">Še ni tem po meri. Tapnite »Nova tema«, da jo ustvarite, ali uvozite datoteko .aetheme. Preprostih tem in videzov naprav ni mogoče spreminjati: podvojite eno, da jo uredite.</string>
+    <string name="th_expand">Razširi seznam</string>
+    <string name="th_collapse">Strni seznam</string>
+    <string name="vs_art_boot_image">Uporabi zagonsko sliko ART (Android 14+)</string>
+    <string name="vs_art_boot_image_sub">Izklopljeno: gost deluje brez zagonske slike. Zagon je počasnejši, vendar se s sliko ne more nič zalomiti. Vklopljeno: emulator pripravi zagonsko sliko za to izvajalno okolje (ustvari se enkrat ob naslednjem zagonu, kar traja nekaj časa).</string>
+    <string name="vs_no_watchdog">Onemogoči sistemski watchdog (Android 14+)</string>
+    <string name="vs_no_watchdog_sub">Za zagon, ki je počasnejši od Androidove 60-sekundne omejitve watchdoga, zaradi katere se system_server v zanki ustavlja. Popravi datoteko services.jar vdelane programske opreme, tako da se nit watchdoga takoj konča; pravo zaklenitev sistema potem ponovni zagon ne odpravi več. Vnaprej prevedena koda datoteke jar se prezre, zaradi česar je lahko prvi zagon počasnejši. Z izklopom se obnovi izvirna datoteka jar. Začne veljati ob naslednjem popolnem zagonu.</string>
+    <string name="folder_new">Nova mapa</string>
+    <string name="folder_new_dots">Nova mapa …</string>
+    <string name="folder_rename">Preimenuj mapo</string>
+    <string name="folder_delete">Izbriši mapo (ROM-i se ohranijo)</string>
+    <string name="folder_move">Premakni v mapo</string>
+    <string name="folder_none">Ni v mapi</string>
+    <string name="folder_default_name">Mapa</string>
+    <string name="folder_empty">Prazno – spustite ROM-e sem</string>
+    <string name="folder_open">Odpri mapo</string>
+    <string name="folder_close">Zapri mapo</string>
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="two">%1$d ROM-a</item>
+        <item quantity="few">%1$d ROM-i</item>
+        <item quantity="other">%1$d ROM-ov</item>
+    </plurals>
+    <string name="phantom_title">Ubijalec fantomskih procesov</string>
+    <string name="phantom_msg">V napravi ni vklopljena možnost »Onemogoči omejitve podrejenih procesov« v možnostih za razvijalce. To pomeni, da se bo zygote med zagonom emulatorja ustavil, zato se emulator ne more zagnati. Zato vam njen vklop ZELO PRIPOROČAMO.</string>
+    <string name="phantom_open_dev">Odpri možnosti za razvijalce</string>
+    <string name="phantom_ignore">Prezri</string>
+    <string name="phantom_never">Ne opominjaj več</string>
+    <string name="vs_netdebug">Razhroščevalnik HTTP</string>
+    <string name="vs_netdebug_sub">Beleži zahteve HTTP in HTTPS gosta ter nanje lahko odgovarja ali jih spreminja (meni › Razhroščevalnik HTTP). V shrambo zaupanja gosta doda razhroščevalni CA. Velja ob naslednjem popolnem zagonu.</string>
+    <string name="m_netdebug">Razhroščevalnik HTTP</string>
+    <string name="vs_skip_perm_wait">Preskoči čakanje na nadzornik dovoljenj (Android 10–13)</string>
+    <string name="vs_skip_perm_wait_sub">Za vdelano programsko opremo x86 na telefonu ARM, kjer je aplikacija nadzornika dovoljenj prepočasna, da bi odgovorila v 60 s, in se system_server konča (»Error granting/upgrading runtime permissions«). Popravi services.jar vdelane programske opreme, da zagon ne čaka na privzeta dovoljenja med izvajanjem; vnaprej nameščene aplikacije teh dovoljenj ob zagonu nato ne dobijo. dex2oat se prepreči, da bi popravljeni jar znova prevedel. Z izklopom se obnovi izvirni jar. Velja ob naslednjem popolnem zagonu.</string>
+    <string name="catalog_download_checking">Preverjanje povezave …</string>
+    <string name="catalog_download_title">Prenašanje ROM-a</string>
+    <string name="catalog_download_failed">Prenos ni uspel: %1$s</string>
+    <string name="al_title">Zaganjalnik Activity</string>
+    <string name="m_activities">Zaganjalnik Activity</string>
+    <string name="al_search_packages">Iskanje paketov</string>
+    <string name="al_search_activities">Iskanje Activity</string>
+    <string name="al_no_packages">Paketov ni bilo najdenih</string>
+    <string name="al_no_activities">Activity-jev ni bilo najdenih</string>
+    <string name="al_not_exported">ni izvožen</string>
+    <string name="al_starting">Zaganjanje %1$s…</string>
+    <string name="catalog_share_rom">Deli povezavo za prenos %1$s</string>
+    <string name="m_battery_old_note">Ta različica Androida baterijo prebere le med zagonom. Raven in stanje polnjenja, ki ju nastavite, se shranita in uporabita ob naslednjem zagonu VM.</string>
+    <string name="vs_no_dex2oat">Onemogoči dex2oat (Android 5.0+)</string>
+    <string name="vs_no_dex2oat_sub">Aplikacije in sistemska koda se v gostujočem sistemu nikoli ne kompilirajo: vsak zagon dex2oata takoj spodleti. Opozorilo: to lahko povzroči sesutja, napake in drugo nepredvidljivo vedenje (aplikacije delujejo počasneje, nekatere firmware se brez kompiliranja ne zaženejo). Privzeto onemogočeno. Uveljavi se ob naslednjem popolnem zagonu.</string>
+    <string name="m_multitask">Preklapljanje med nalogami</string>
+    <string name="nav_show">Pokaži vrstico gumbov Androida</string>
+    <string name="vs_refresh">Osvežitvena frekvenca zaslona</string>
+    <string name="vs_refresh_host">Ta naprava</string>
+    <string name="vs_refresh_custom">Lastna</string>
+    <string name="vs_refresh_custom_hint">Frekvenca (10–1000)</string>
+    <string name="vs_refresh_sub">Frekvenca, ki jo gost poroča in na kateri izrisuje. Velja ob naslednjem polnem zagonu virtualnega stroja.</string>
+    <string name="vs_refresh_cap">Zaslon vašega telefona zmore največ %1$d Hz. Gost bo poročal %2$d Hz, a lahko izrisuje le pri %1$d Hz.</string>
+    <string name="vs_refresh_needs_gpu">SwiftShader riše na CPU in ne zmore dohajati. Če želite spremeniti, vklopite »GPU telefona«; sicer gost ostane pri 60 Hz.</string>
+    <string name="vs_storage">Shramba</string>
+    <string name="vs_storage_auto">Disk telefona</string>
+    <string name="vs_storage_sub">Velikost, ki jo gost poroča. Prostor je vedno resničen prostor telefona, zasedeno = velikost − prosto, zato gostu nikoli ne sporočimo, da lahko shrani več, kot telefon zmore. Velja po polnem ponovnem zagonu virtualnega stroja.</string>
+    <string name="vs_storage_type">Vrsta shrambe</string>
+    <string name="vs_storage_type_auto">Privzeto</string>
+    <string name="vs_storage_type_sub">Ali gost vidi eMMC ali UFS (lastnosti in blokovna vozlišča v /sys).</string>
+    <string name="vs_soc">Čip (SoC), ki ga gost vidi</string>
+    <string name="vs_soc_sub">Zapiše se v /proc/cpuinfo in /sys/devices/soc0 ter v lastnosti ro.board.platform (vse različice Androida) in ro.soc.model / ro.soc.manufacturer (Android 12+). Število jeder in frekvence CPU mu sledijo. Velja po polnem ponovnem zagonu virtualnega stroja.</string>
+    <string name="vs_soc_default">Privzeto (%1$s)</string>
+    <string name="vs_soc_host">Privzeto</string>
+    <string name="vs_soc_custom">Lastno</string>
+    <string name="vs_soc_preset">Pripravljen nabor</string>
+    <string name="vs_soc_preset_title">Izberite čip</string>
+    <string name="vs_soc_search">Iskanje (ime, model, GPU)</string>
+    <string name="vs_soc_none">Noben čip se ne ujema.</string>
+    <string name="vs_soc_close">Zapri</string>
+    <string name="vs_soc_change">Izberi drug čip…</string>
+    <string name="vs_soc_default_sub">Lastni čip tabličnega računalnika Project Tango</string>
+    <string name="vs_soc_gpu_off">GPU telefona je izklopljen, zato gost riše prek SwiftShaderja in vidi SwiftShader kot svoj GPU, ne glede na izbrani čip.</string>
+    <string name="vs_soc_gpu_hint">Uporabi se le, ko je GPU telefona vklopljen. Prazno = resnični GPU telefona. Deluje na vseh pogonih; spremenita se le dve imeni, ne zmožnosti GPU.</string>
+    <string name="vs_soc_armv8">Jezgre ARMv8</string>
+    <string name="vs_soc_armv8_sub">Izklop.: jezgre ARMv7 (32-bitna razporeditev /proc/cpuinfo). Vklop.: jezgre ARMv8 (AArch64 za 64-bitno strojno programje, združljivost z ARMv7 za 32-bitno).</string>
+    <string name="vs_soc_cores">Jezgre CPU</string>
+    <string name="vs_soc_cores_sub">Ena vrstica na skupino jezgre, mala jezgra prva: count, implementer, variant, part, revision, najv. MHz, najn. MHz (hex s 0x ali decimalno).</string>
+    <string name="vs_soc_cores_bad">Ni shranjeno: vsaka vrstica potrebuje count, implementer, variant, part, revision in najv. MHz (do 4 vrstic, 16 jezgre).</string>
+    <string name="vs_soc_features_hint">Prazno = običajne zastavice za to vrsto jezgre.</string>
+    <string name="sk_reset_led">Ponastavi položaj LED</string>
+    <string name="sk_led">LED</string>
+    <string name="nav_hide">Skrij vrstico gumbov Androida</string>
+    <string name="vs_gl_trace">Snemaj klice GL (za poročila o napakah)</string>
+    <string name="vs_gl_trace_sub">V pomnilniku hrani zadnjih 16 000 klicev mostu GPU z napako GL in stanjem vsakega izrisa ter jih doda v izvoz dnevnika kot gl-trace.txt. Rahlo upočasni izrisovanje, zato naj bo običajno izklopljeno. Odprite zaslon, ki se riše napačno, nato izvozite dnevnike. Velja ob naslednjem zagonu.</string>
+    <string name="vs_folder_share">Skupna raba mape</string>
+    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">Dodatne lastnosti ob zagonu</string>
+    <string name="vs_boot_props_sub">En key=value v vrstici, posreduje se sistemu ob zagonu kot pri bootloaderju telefona (MIUI po njih izbere ime, regijo, ozadja in vnaprej nameščene aplikacije). Kopirajte jih s pravega telefona z getprop, npr. ro.boot.hwc, ro.boot.hwversion in ro.boot.product.hardware.sku. Uporabi se ob naslednjem zagonu.</string>
+    <string name="vs_wifi_network_n">Omrežje %1$d</string>
+    <string name="vs_wifi_extra_dup">To ime že uporablja drugo omrežje</string>
+    <string name="vs_wifi_extra_remove">Odstrani</string>
+    <string name="vs_wifi_count">Število omrežij</string>
+    <string name="vs_wifi_count_sub">+ doda omrežje na konec, − odstrani zadnjega</string>
+    <string name="vs_wifi_security">Varnost</string>
+    <string name="vs_wifi_sec_none">Nobeno (odprto)</string>
+    <string name="vs_wifi_secure_sub">8–63 znakov</string>
+    <string name="vs_wifi_password_need">Uporabite 8–63 znakov</string>
+    <string name="vs_wifi_auto">Samodejno poveži</string>
+    <string name="vs_wifi_auto_sub">Ob zagonu se poveže s prvim omrežjem. Izklopljeno: VM se zažene brez Wi-Fi (brez interneta), dokler se ne povežete z enim v njegovih nastavitvah. Spremembe omrežij veljajo med delovanjem VM.</string>
+    <string name="vs_wifi_speed">Omejitev hitrosti</string>
+    <string name="vs_wifi_speed_hint">npr. 50</string>
+    <string name="vs_wifi_speed_none">Brez omejitve</string>
+    <string name="vs_wifi_speed_set">Hitrost povezave %1$s</string>
+    <string name="vs_wifi_speed_error">Vnesite število (do 2000 Gbps)</string>
+    <string name="vs_ota_needs_base">To je posodobitev A/B (payload.bin). Za obnovitev stare slike %1$s aplikacija potrebuje celotno vdelano programsko opremo, iz katere je bil ta VM uvožen (njegov OTA zip ali payload.bin). Samo se bere in med posodobitvijo potrebuje prosti prostor.</string>
+    <string name="vs_ota_pick_base">Izberi osnovno vdelano programsko opremo…</string>
+    <string name="vs_ota_base_chosen">Osnovna programska oprema izbrana (dotaknite se za spremembo)</string>
+    <string name="vs_wifi_band">Frekvenčni pas</string>
+    <string name="vs_wifi_standard">Standard Wi-Fi</string>
+    <string name="ota_auto_title">Posodobitev sistema</string>
+    <string name="ota_auto_preparing">Preverjanje paketa posodobitve…</string>
+    <string name="ota_auto_working">Nameščanje posodobitve… %1$s</string>
+    <string name="ota_auto_failed_title">Posodobitve ni bilo mogoče namestiti</string>
+    <string name="ota_auto_failed">%1$s\n\nSistem je ostal nespremenjen.</string>
+    <string name="ota_auto_boot">Zaženi sistem</string>
+    <string name="ota_auto_recovery">Odpri recovery</string>
+    <string name="th_brand_other">Druge znamke</string>
+    <string name="sk_dpi">Gostota (dpi)</string>
+    <string name="sk_dpi_sub">Prazno = samodejno: pravi telefon, po katerem je ta skin poimenovan, sicer ocena iz velikosti.</string>
+    <string name="sk_dpi_auto">Prazno = samodejno (%1$d dpi za to velikost).</string>
+    <string name="sk_cutout">Izrez za kamero</string>
+    <string name="sk_cutout_none">Nobeno</string>
+    <string name="sk_cutout_notch">Zareza (iPhone X)</string>
+    <string name="sk_cutout_punch_center">Luknja v sredini (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">Luknja levo (Galaxy S10)</string>
+    <string name="sk_cutout_drop">Kapljičasta zareza</string>
+    <string name="sk_overlay_pick">Slika prekrivanja…</string>
+    <string name="sk_overlay_remove">Odstrani prekrivanje</string>
+    <string name="sk_overlay_note">PNG s prosojnimi območji, raztegnjen čez zaslon sistema tega skina in narisan po izrezu. Samo risba: sistem še vedno vidi cel zaslon.</string>
+    <string name="nav_dock">Zasidra plavajočo vrstico gumbov</string>
+    <string name="vs_sec_emulation">Emulacija</string>
+    <string name="vs_sec_memory">Pomnilnik</string>
+    <string name="vs_sec_os_behavior">Vedenje OS</string>
+    <string name="vs_sec_hardware">Strojna oprema</string>
+    <string name="vs_sec_os_image">Slika OS</string>
+    <string name="vs_sec_input">Vnos</string>
+    <string name="vs_sec_debug">Razhroščevanje</string>
+    <string name="vs_vpn">Aplikacije VPN</string>
+    <string name="vs_vpn_sub">Dovoli aplikaciji VPN znotraj sistema, da ustvari svoj tunel. Dokler je tunel aktiven, TCP, UDP in DNS (IPv4 in IPv6) gredo skozenj. Izklopljeno, dokler je vklopljen HTTP-razhroščevalnik. Uporabi se ob naslednjem polnem zagonu.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">Samodejno</string>
+
+    <string name="setting_btn_export">Izvozi…</string>
+
+    <string name="setting_btn_import">Uvozi…</string>
+
+    <string name="setting_btn_browse">Prebrskaj…</string>
+
+    <string name="setting_btn_reset">Ponastavi…</string>
+
+    <string name="vm_export_sub">Shranite to VM kot datoteko ‎.aessvm‎, ki jo lahko varnostno kopirate ali prestavite na drugo napravo. Odločite se, ali boste vključili sistem, nastavitve VM in uporabniške podatke.</string>
+
+    <string name="vm_import_settings_sub">Naloži nastavitve VM iz datoteke ‎.aessvm‎ v ta VM. Strojna programska oprema in podatki te VM se ne spremenijo.</string>
+
+    <string name="vmf_browse_sub">Prebrskaj datoteke v tej VM. Kopiraj jih na svojo napravo, dodaj datoteke iz naprave ter ustvari, preimenuj ali izbriši datoteke in mape.</string>
+
+    <string name="vm_reset_sub">Trajno izbriše gostove aplikacije, račune, nastavitve in notranje podatke (‎/data‎ in ‎/cache‎). Strojna programska oprema, nastavitve VM in skupna mapa kartice SD ostanejo. Najprej izklopite VM.</string>
+
+    <string name="vmf_import_host">Uvozi datoteke iz naprave</string>
+
+    <string name="vmf_importing">Uvažanje datotek…</string>
+
+    <string name="vmf_import_destination">Datoteke se kopirajo v VM na ‎/data/local/tmp‎. Najprej ustavite vse delujoče VM.</string>
+
+    <string name="vmf_import_done">Uvoženih datotek: %1$d.</string>
+
+    <string name="vs_skin">Videz zaslona</string>
+
+    <string name="vs_skin_default">Privzeti videz: %1$s</string>
+
+    <string name="vs_skin_size">Privzeti gostov zaslon: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">Ločljivost videza (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">Ločljivost videza (ta videz ne navaja nobene)</string>
+
+    <string name="th_vm_title">Videz za to VM</string>
+
+    <string name="th_vm_sub">Izberite videz naprave samo za to VM ali pustite privzetega. Videz nastavi gostov zaslon na ločljivost telefona ali tablice, ki jo prikazuje.</string>
+
+    <string name="th_vm_default">Privzeti videz</string>
+
+    <string name="th_vm_default_sub">Zdaj: %1$s (izbrano v nastavitvah aplikacije)</string>
+
+    <string name="th_default_hint">To je privzeti videz vsake VM; VM lahko v svojih nastavitvah nosi svoj videz. Vsak videz navaja velikost gostovega zaslona prave naprave, ki jo prikazuje.</string>
+
+    <string name="vi_mouse">Miška</string>
+
+    <string name="vi_mouse_sub">Emulirana sledilna ploščica nadomesti zaslon na dotik: zaslon postane podloga za miško. Velja ob naslednjem polnem zagonu.</string>
+
+    <string name="vi_keyboard_sub">Emulirana strojna tipkovnica in gumb tipkovnice (ali tipke, ki jih riše videz). Dotik in miška ostaneta kakršna sta. Velja ob naslednjem polnem zagonu.</string>
+
+    <string name="sk_key_mode">Preklopi način prikaza</string>
+
+    <string name="sk_key_mode_short">Način</string>
+
+    <string name="sk_key_spen">Stikalo S-Pen</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">Stranski gumb S-Pen</string>
+
+    <string name="sk_key_spen_button_short">Gumb pisala</string>
+
+    <string name="sk_keys_keyboard">Tipke tipkovnice</string>
+
+    <string name="sk_keys_keypad">Tipke številčne tipkovnice</string>
+
+    <string name="sk_keys_gamepad">Tipke igralnega ploščka (Xperia Play)</string>
+
+    <string name="sk_keys_back">Nazaj</string>
+
+    <string name="sk_mode_n">Način %1$d</string>
+
+    <string name="sk_mode_add">Dodaj drugi način prikaza</string>
+
+    <string name="sk_mode_remove">Odstrani drugi način prikaza</string>
+
+    <string name="sk_pad_sub">Izberite tipko in povlecite rumeni okvir nanjo na sliki. Deluje, dokler je ta način vnosa vklopljen v nastavitvah stroja; njeno plavajoče okno se ne odpre.</string>
+
+    <string name="sk_help">Pomoč</string>
+
+    <string name="sk_help_next">Naprej</string>
+
+    <string name="sk_help_done">Končano</string>
+
+    <string name="sk_help_skip">Preskoči</string>
+
+    <string name="sk_help_page">%1$d od %2$d</string>
+
+    <string name="sk_help_1_t">1. Dodaj sliko telefona</string>
+
+    <string name="sk_help_2_t">2. Prilagodi zaslon</string>
+
+    <string name="sk_help_3_t">3. Ločljivost in gostota</string>
+
+    <string name="sk_help_4_t">4. Tipke na sliki</string>
+
+    <string name="sk_help_5_t">5. LED, izrez in slog</string>
+
+    <string name="sk_help_6_t">6. Drugi način prikaza (neobvezno)</string>
+
+    <string name="sk_help_1">Dotaknite se »Dodaj nov PNG« (spodaj desno) in izberite sliko telefona. Najbolje deluje PNG s prozornim zaslonom. Aplikacija sama poskuša najti zaslon.</string>
+
+    <string name="sk_help_2">Modro območje prikazuje gostov zaslon. Povlecite ga za premik, povlecite belo piko v kotu za spremembo velikosti. »Najdi zaslon samodejno« v meniju ⋮ poskusi znova.</string>
+
+    <string name="sk_help_3">Dotaknite se »Izberi ločljivost« (spodaj levo) in nastavite velikost zaslona ter dpi, ki jih je imel telefon na sliki. Modro območje obdrži to obliko pri spreminjanju velikosti. Za samodejno vrednost pustite dpi prazno.</string>
+
+    <string name="fb_title_save">Shrani v mapo</string>
+
+    <string name="fb_file_name">Ime datoteke</string>
+
+    <string name="fb_replace_title">Zamenjati datoteko?</string>
+
+    <string name="fb_replace_text">%1$s že obstaja v tej mapi. Zamenjati?</string>
+
+    <string name="fb_replace">Zamenjaj</string>
+
+    <string name="fb_not_writable">V to mapo ni mogoče pisati. Izberite drugo.</string>
+
+    <string name="fb_search_truncated">Prikazanih je prvih %1$d ujemajočih se zadetkov. Vnesite več imena, da zožite iskanje.</string>
+
+    <string name="m_install_app">Namesti aplikacijo s telefona…</string>
+
+    <string name="m_install_app_sub">Kopirajte APK aplikacije, že nameščene na tem telefonu, v sistem in jo namestite.</string>
+
+    <string name="m_install_app_title">Izberite aplikacijo s tega telefona</string>
+
+    <string name="m_install_app_search">Iskanje aplikacij</string>
+
+    <string name="m_install_app_empty">Ni najdenih aplikacij</string>
+
+    <string name="m_install_app_done">%1$s nameščeno</string>
+
+    <string name="m_install_app_start">Nameščanje %1$s…</string>
+
+    <string name="m_install_app_no_apk">APK te aplikacije ni mogoče prebrati</string>
+
+    <string name="m_install_obb">Kopiranje podatkov igre…</string>
+
+    <string name="m_install_bundle_empty">V tej datoteki ni APK-ja za namestitev</string>
+
+    <string name="m_install_bundle_needs_api21">Ta datoteka je razdeljena v več APK in zahteva Android 5.0 ali novejši</string>
+
+    <string name="m_install_abi_hint">Izvorne knjižnice aplikacije (%1$s) se ne ujemajo s tem sistemom, zato morda ne bo delovala.</string>
+
+    <string name="catalog_search">Iskanje ROM-ov</string>
+
+    <string name="catalog_search_hint">Ime, različica, avtor, opis</string>
+
+    <string name="catalog_search_close">Zapri iskanje</string>
+
+    <string name="catalog_search_clear">Počisti iskanje</string>
+
+    <string name="catalog_search_empty">Nobena ROM se ne ujema z iskanjem.</string>
+
+    <string name="vmf_add_from_device">Dodaj datoteko iz naprave</string>
+
+    <string name="vmf_replace_from_device">Zamenjaj iz naprave</string>
+
+    <string name="vmf_replace_confirm_title">Zamenjati datoteko?</string>
+
+    <string name="vmf_replace_confirm">Zamenjati «%1$s» v VM z «%2$s» iz naprave? Stara vsebina se izgubi.</string>
+
+    <string name="vmf_result_added">Dodano: %1$d. Zasedeno ime je dobilo številko.</string>
+
+    <string name="vmf_result_replaced">Zamenjano: «%1$s».</string>
+
+    <string name="vmf_working_add">Dodajanje…</string>
+
+    <string name="vmf_working_replace">Zamenjava…</string>
+
+    <string name="sk_help_6">»Dodaj drugi način prikaza« v meniju ⋮ da videzu drug videz, na primer izvlečeno tipkovnico ali odprto zložljivo napravo. Preklapljajte med 1. in 2. načinom s čipi, da uredite vsakega, in vsakemu dodajte tipko »Preklopi način prikaza«, da lahko VM preklaplja. Ko končate, se dotaknite Shrani. Ta pomoč je vedno za ? zgoraj.</string>
+
+    <string name="vmf_replace_not_file">Zamenjati je mogoče le običajno datoteko.</string>
+
+    <string name="vi_xperia_play_sub">Registrira stikalo drsnika Xperia Play v gostu in doda gumb v navigacijsko vrstico, ki izvleče in potisne številčno tipkovnico. Dokler je izvlečena, plavajoči igralni plošček pošilja svoje tipke gostu in strojna programska oprema vidi drsnik odprt (zaklep se obide). Analognih sledilnih ploščic ne emulira. Samo za R800; zahteva poln zagon VM.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d zadetek</item>
+        <item quantity="other">%d zadetkov</item>
+    </plurals>
+
+    <string name="sk_help_4">V meniju ⋮ izberite »Dodaj strojno tipko«: Back, Home, tipkovnico, številčno tipkovnico, igralni plošček ali stikalo S-Pen. Pod zaslonom se pojavi rumen okvir: povlecite ga na gumb na sliki in spremenite velikost. Dotik tega mesta v VM pritisne tipko in njeno plavajoče okno se ne prikaže. Dotaknite se okvira, da ga izberete, nato »Odstrani izbrano tipko«.</string>
+
+    <string name="sk_help_5">Povlecite rdečo LED piko tja, kjer je lučka za obvestila telefona. Ikona drsnikov (spodaj desno) odpre barve, vogale zaslona, izrez kamere in sliko prekrivanja.</string>
+
+    <string name="vi_xperia_play">Drsnik in igralni plošček Xperia Play</string>
+
+    <string name="vi_xperia_play_toggle">Izvleci igralni plošček Xperia Play</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Upodabljalnik Vulkan</string>
+    <string name="vs_vulkan_sub">64-bitnim gostom Android 7.0+ omogoči gonilnik Vulkan 1.0, ki teče na GPE telefona. Eksperimentalno: še ni preizkušeno na pravem telefonu. Začne veljati ob naslednjem zagonu.</string>
+    <string name="vs_wifi_emulated_ssid_sub">Do 32 enot UTF-16 ali 96 bajtov UTF-8 pri nekaterih imenih Unicode</string>
+    <string name="m_sms_sender_hint">Vnesite telefonsko številko ali ime pošiljatelja. Imena, ki presegajo omejitve modema, gredo neposredno v prejeto pošto gosta.</string>
+    <string name="m_sms_inbox_saved">SMS dodan v prejeto pošto gosta</string>
+    <string name="vs_sd">Kartica SD</string>
+    <string name="vs_sd_off">Izklopljeno (samo skupna mapa)</string>
+    <string name="vs_sd_dir">Mapa gostitelja</string>
+    <string name="vs_sd_img">Slika diska (.img)</string>
+    <string name="vs_sd_sub">Pomnilniška kartica izbrane velikosti, ki jo podpira mapa v telefonu (privzeto AEmuPlus-SD v pomnilniku telefona). Prostega prostora nikoli ni več, kot ga telefon res ima, zasedeno = velikost − prosto: če je telefon poln 254 od 256 GB, kartica 16 GB kaže 14 od 16 GB zasedeno. Velja po popolnem ponovnem zagonu navideznega stroja.</string>
+    <string name="vs_sd_dir_label">Mapa v telefonu</string>
+    <string name="vs_sd_size">Velikost kartice</string>
+    <string name="vs_sd_custom">Po meri</string>
+    <string name="vs_sd_custom_hint">Velikost po meri (GB)</string>
+    <string name="vs_sd_brand">Znamka kartice</string>
+    <string name="vs_sd_brand_sub">Proizvajalec, ki ga sporoča kartica (ID proizvajalca, ID OEM in ime izdelka v /sys).</string>
+    <string name="vs_sd_kind">Vrsta kartice</string>
+    <string name="vs_sd_kind_auto">Po velikosti</string>
+    <string name="vs_sd_kind_sub">SD, SDHC ali SDXC. Po velikosti: SD do 2 GB, SDHC do 32 GB, SDXC nad tem.</string>
+    <string name="vs_camera_custom">Specifikacije kamere po meri</string>
+    <string name="vs_camera_custom_sub">Izklopljeno: vse, kar ponujajo kamere telefona, se prenese. Vklopljeno: nastavite vsako kamero spodaj. Vrednost pod vrednostjo telefona se sporoči in da manj; vrednost nad njo se sporoči, kot je nastavljena, in da največ, kar telefon zmore. Prazno = lastna vrednost telefona.</string>
+    <string name="vs_camera_none">Kamera gostitelja ni najdena (ali dovoljenje za kamero še ni odobreno)</string>
+    <string name="vs_camera_rear">Zadnja</string>
+    <string name="vs_camera_front">Sprednja</string>
+    <string name="vs_camera_summary">Fotografije do %1$s MP (%2$s), predogled %3$s, video %4$s, %5$d sl/s, povečava do %6$.1f×</string>
+    <string name="vs_camera_photo">Velikost fotografije (do)</string>
+    <string name="vs_camera_preview">Velikost predogleda</string>
+    <string name="vs_camera_video">Velikost videa</string>
+    <string name="vs_camera_fps">Hitrost sličic (do)</string>
+    <string name="vs_camera_zoom">Povečava (do)</string>
+    <string name="vs_camera_host_auto">Gostitelj (samodejno)</string>
+    <string name="vs_camera_same_preview">Kot predogled</string>
+    <string name="vs_camera_host_value">Gostitelj: %1$s</string>
+    <string name="vs_camera_modules">Moduli kamere</string>
+    <string name="vs_camera_lens">Kamera %1$d · %2$s (objektiv gostitelja %3$s)</string>
+    <string name="vs_camera_gives">(telefon daje %1$s)</string>
+    <string name="vs_camera_custom_value">Po meri</string>
+    <string name="vs_camera_host_details">Kamera telefona</string>
+    <string name="vs_camera_d_res">Ločljivost %1$s MP · najv. ločljivost %2$s MP</string>
+    <string name="vs_camera_d_aperture">Zaslonka f/%1$s</string>
+    <string name="vs_camera_d_focal">Goriščna razdalja %1$s mm (ekvivalent 35 mm: %2$s mm)</string>
+    <string name="vs_camera_d_sensor">Senzor %1$s × %2$s mm, diagonala %3$s mm, piksel ~%4$s µm</string>
+    <string name="vs_camera_d_view">Zorni kot %1$s° (D), %2$s° (H) · faktor obrezovanja %3$s×</string>
+    <string name="vs_camera_d_focus">Načini ostrenja: %1$s</string>
+    <string name="vs_camera_d_zoom">Povečava do %1$s×</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">Barvni filter %1$s · usmerjenost %2$d° · bliskavica %3$s</string>
+    <string name="vs_camera_d_video">Video do %1$s</string>
+    <string name="vs_camera_d_level">Raven Camera2: %1$s</string>
+    <string name="vs_camera_d_formats">Posredovano gostu: %1$s</string>
+    <string name="vs_camera_d_formats_host">Samo v telefonu (še ni posredovano): %1$s</string>
+    <string name="vs_camera_yes">da</string>
+    <string name="vs_camera_no">ne</string>
+    <string name="vs_camera_aperture">Zaslonka (število f)</string>
+    <string name="vs_camera_focal">Goriščna razdalja (mm)</string>
+    <string name="vs_camera_sensor_w">Širina senzorja (mm)</string>
+    <string name="vs_camera_iso_min">ISO, najnižji</string>
+    <string name="vs_camera_iso_max">ISO, najvišji</string>
+    <string name="vs_camera_cfa">Barvni filter</string>
+    <string name="vs_camera_orientation">Usmerjenost senzorja</string>
+    <string name="vs_camera_flash">Bliskavica</string>
+    <string name="vs_camera_level">Sporočena strojna raven Camera2</string>
+    <string name="vs_camera_level_auto">Kar ta kamera upošteva (omejeno)</string>
+    <string name="vs_camera_focus_modes">Načini ostrenja</string>
+    <string name="vs_fingerprint">Bralnik prstnih odtisov</string>
+    <string name="vs_fingerprint_sub">V gostu emulira bralnik prstnih odtisov za aplikacije BiometricPrompt in FingerprintManager.</string>
+    <string name="m_fingerprint">Bralnik prstnih odtisov</string>
+    <string name="m_fingerprint_hint">Simulirajte dotik bralnika prstnih odtisov za biometrično overjanje v aplikacijah gosta.</string>
+    <string name="m_fingerprint_id">ID prsta</string>
+    <string name="m_fingerprint_match">Dotik (ujemanje)</string>
+    <string name="m_fingerprint_reject">Dotik (zavrnitev)</string>
+    <string name="m_fingerprint_enroll">Vpiši prst</string>
+    <string name="m_fingerprint_remove">Počisti prstne odtise</string>
+    <string name="m_fingerprint_match_sent">Poslan dotik z ujemanjem za prst %1$d</string>
+    <string name="m_fingerprint_reject_sent">Poslan dogodek neprepoznanega dotika</string>
+    <string name="m_fingerprint_enrolled">Vpisan prst %1$d</string>
+    <string name="m_fingerprint_removed">Počiščen prst %1$d</string>
+    <string name="vs_scale_1x">Merilo slikovnih pik 1×</string>
+    <string name="vs_scale_1x_sub">Prikaže navidezni stroj v nastavljeni velikosti slikovnih pik (fizične slikovne pike 1:1) brez raztegovanja, pomanjša le, če je okno manjše. Prezrto, dokler je aktivno ohišje naprave.</string>
+    <string name="m_fold_screen">Zložljivi zaslon</string>
+    <string name="m_fold_title">Drža zložljivega zaslona</string>
+    <string name="m_fold_unfolded">Razprto (ploščato)</string>
+    <string name="m_fold_half">Napol odprto (Flex)</string>
+    <string name="m_fold_closed">Zloženo (zaprto)</string>
+    <string name="m_fold_simulated">Drža zložljivega zaslona: %1$s</string>
+    <string name="sk_hide_led">Skrij LED</string>
+    <string name="sk_show_led">Pokaži LED</string>
+    <string name="vs_sec_all">Vse</string>
+    <string name="vs_expand">Razširi meni</string>
+    <string name="vs_contract">Skrči meni</string>
+    <string name="vs_resize">Povlecite za spremembo velikosti okna</string>
+    <string name="vs_columns">Stolpci</string>
+    <string name="vs_col_auto">Samodejno</string>
+    <string name="vs_col_n">%1$d stolp.</string>
+    <string name="m_gps">Upravitelj GPS</string>
+    <string name="vs_gps">Emulirani GPS</string>
+    <string name="vs_gps_sub">Gostu da sprejemnik GPS in v meni ⋮ doda upravitelja GPS: vnesite koordinate, izberite točko na zemljevidu ali pustite, da se položaj premika, medtem ko navidezni stroj teče. Aplikacije dobijo pravi GPS-fiks s sateliti in NMEA, ne lažne lokacije. Če sporočijo, da GPS-a ni, v gostu vklopite lokacijo. Android 1.0–17.</string>
+    <string name="gps_guest_linked">Sprejemnik GPS gosta je povezan.</string>
+    <string name="gps_guest_waiting">Čakanje na sprejemnik GPS gosta (poveže se, ko se gost zažene).</string>
+    <string name="gps_now">Gost je na %1$s</string>
+    <string name="gps_lat">Zemljepisna širina</string>
+    <string name="gps_lon">Zemljepisna dolžina</string>
+    <string name="gps_alt">Nadmorska višina (m)</string>
+    <string name="gps_acc">Natančnost (m)</string>
+    <string name="gps_apply">Nastavi položaj</string>
+    <string name="gps_map">Izberi na zemljevidu</string>
+    <string name="gps_paste">Prilepi</string>
+    <string name="gps_paste_bad">V odložišču ni koordinat. Uporabite »šir., dolž.«, stopinje-minute-sekunde ali povezavo do zemljevida.</string>
+    <string name="gps_places">Kraji</string>
+    <string name="gps_signal">Signal GPS</string>
+    <string name="gps_signal_sub">Izklopljeno: gost ne dobi fiksov, kot v predoru ali kleti.</string>
+    <string name="gps_move">Premikanje</string>
+    <string name="gps_heading">Smer (°, 0 = sever)</string>
+    <string name="gps_start">Začni</string>
+    <string name="gps_stop">Ustavi</string>
+    <string name="gps_moving">Premikanje: smer %1$d°, %2$s km/h</string>
+    <string name="gps_pace_walk">Hoja</string>
+    <string name="gps_pace_run">Tek</string>
+    <string name="gps_pace_bike">Kolo</string>
+    <string name="gps_pace_city">Mesto</string>
+    <string name="gps_pace_highway">Avtocesta</string>
+    <string name="gps_pace_train">Vlak</string>
+    <string name="gps_err_range">Zemljepisna širina mora biti −90…90, dolžina −180…180, natančnost 0…5000 m, nadmorska višina število ali prazno.</string>
+    <string name="gps_err_heading">Smer je število od 0 do 360.</string>
+    <string name="gps_log">Dejavnost</string>
+    <string name="gps_log_empty">Zaenkrat nič.</string>
+    <string name="gps_copy">Kopiraj</string>
+    <string name="gps_clear">Počisti</string>
+    <string name="gps_log_typed">položaj vnesen</string>
+    <string name="gps_log_map">izbrano na zemljevidu</string>
+    <string name="gps_map_title">Izberite lokacijo</string>
+    <string name="gps_map_hint">Tapnite zemljevid, da postavite žebljiček. Modro: kje je gost.</string>
+    <string name="gps_map_picked">Žebljiček pri %1$s</string>
+    <string name="gps_map_use">Uporabi to lokacijo</string>
+    <string name="gps_map_online">Cestni zemljevid</string>
+    <string name="gps_map_attr_online">© sodelavci OpenStreetMap. Ploščice se hranijo v predpomnilniku telefona; obrisi delujejo brez povezave.</string>
+    <string name="gps_map_attr_offline">Obrisi brez povezave: Natural Earth (javna last). Vklopite cestni zemljevid za podrobnosti.</string>
+    <string name="m_nfc">Upravitelj NFC</string>
+    <string name="vs_nfc">Emulirani NFC</string>
+    <string name="vs_nfc_sub">Gostu da vmesnik NFC in v meni ⋮ doda upravitelja NFC: dovajajte mu virtualne značke ali bralnik telefona. Android 4.4–13. Velja ob naslednjem popolnem zagonu.</string>
+    <string name="nfc_mode_emulated">Emulirano</string>
+    <string name="nfc_mode_host">NFC telefona</string>
+    <string name="nfc_mode_emulated_hint">Sestavite virtualno značko, jo postavite pred gosta in opazujte, kaj gost počne z njo.</string>
+    <string name="nfc_mode_host_hint">Pridržite pravo značko ob zadnji strani telefona; gost bere, piše in komunicira s to značko.</string>
+    <string name="nfc_guest_linked">Storitev NFC gosta je povezana.</string>
+    <string name="nfc_guest_waiting">Čakanje na storitev NFC gosta (zažene se s sistemom).</string>
+    <string name="nfc_guest_adapter">NFC vklopljen v gostu</string>
+    <string name="nfc_host_none">Ta telefon nima bralnika NFC.</string>
+    <string name="nfc_host_off">NFC je v telefonu izklopljen.</string>
+    <string name="nfc_host_on">NFC telefona je vklopljen: značke se berejo, dokler je to okno odprto.</string>
+    <string name="nfc_open_settings">Odpri nastavitve NFC</string>
+    <string name="nfc_allow_writes">Dovoli gostu pisanje na značke telefona</string>
+    <string name="nfc_allow_writes_sub">Privzeto izklopljeno: aplikacija gosta bi lahko prepisala pravo kartico. Označitev značke samo za branje ni nikoli dovoljena.</string>
+    <string name="nfc_tag_type">Značka</string>
+    <string name="nfc_kind_ntag">NTAG215 (tip 2)</string>
+    <string name="nfc_kind_type4">Tip 4</string>
+    <string name="nfc_kind_isodep">Kartica ISO-DEP</string>
+    <string name="nfc_kind_blank">Prazna</string>
+    <string name="nfc_c_text">Besedilo</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">Vrsta MIME</string>
+    <string name="nfc_c_payload">Vsebina</string>
+    <string name="nfc_c_hex">Surovi NDEF (šestnajstiško)</string>
+    <string name="nfc_aar">Zapis aplikacije Android (paket)</string>
+    <string name="nfc_aar_hint">Izbirno: Android odpre to aplikacijo, ko se značka prebere</string>
+    <string name="nfc_script">Skript APDU</string>
+    <string name="nfc_script_hint">predpona ukaza = odgovor, šestnajstiško, eno v vrstici; * odgovori na vse ostalo</string>
+    <string name="nfc_uid">UID (šestnajstiško)</string>
+    <string name="nfc_uid_hint">Pustite prazno za naključnega</string>
+    <string name="nfc_err_hex">Šestnajstiški zapis ni veljavno sporočilo NDEF.</string>
+    <string name="nfc_err_uid">UID mora biti %1$d bajtov v šestnajstiški obliki.</string>
+    <string name="nfc_tap">Dotik</string>
+    <string name="nfc_hold">Pridrži</string>
+    <string name="nfc_remove">Odstrani značko</string>
+    <string name="nfc_beam_out">Beam: prosi gosta, naj pošlje</string>
+    <string name="nfc_beam_in">Beam: pošlji gostu</string>
+    <string name="nfc_in_range">V dosegu: %1$s, UID %2$s</string>
+    <string name="nfc_log">Dejavnost</string>
+    <string name="nfc_log_empty">Zaenkrat nič. Tukaj se prikaže izhod gosta (kaj piše, pošilja ali sprašuje značko).</string>
+    <string name="nfc_copy">Kopiraj</string>
+    <string name="nfc_clear">Počisti</string>
+</resources>

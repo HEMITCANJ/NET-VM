@@ -1,0 +1,1026 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_vm">გაშვებული სისტემა</string>
+    <string name="vm_running">%1$s გაშვებულია</string>
+    <string name="vm_running_hint">შეეხეთ სისტემის ეკრანზე დასაბრუნებლად</string>
+    <string name="lib_subtitle">კლასიკური Android-ის ფირმვერი თანამედროვე ტელეფონზე</string>
+    <string name="help">მხარდაჭერილი ფაილები</string>
+    <string name="add_firmware">ფირმვერის დამატება</string>
+    <string name="settings">პარამეტრები</string>
+    <string name="delete_title">წაიშალოს „%1$s“?</string>
+    <string name="delete_text">სისტემა და მასში არსებული ყველა მონაცემი წაიშლება (%1$s). მეხსიერების საერთო ბარათის საქაღალდის მონაცემები დარჩება.</string>
+    <string name="delete">წაშლა</string>
+    <string name="cancel">გაუქმება</string>
+    <string name="name">სახელი</string>
+    <string name="save">შენახვა</string>
+    <string name="storage_title">სისტემების საერთო საქაღალდე</string>
+    <string name="storage_text">ყველა ფაილზე წვდომის დაშვება: მაშინ თითოეული სისტემის მეხსიერების ბარათი იქნება შიდა მეხსიერების AEmulator საქაღალდეში — მოსახერხებელია APK-ების, მუსიკისა და ფოტოებისთვის.</string>
+    <string name="allow">დაშვება</string>
+    <string name="empty_title">სისტემები ჯერ არ არის</string>
+    <string name="empty_text">დაამატეთ ARM ფირმვერი Android 1.0–17-ისთვის: recovery ZIP, Odin არქივი (.tar.md5), system.img ან ქარხნული გამოსახულება.</string>
+    <string name="empty_help">რომელი ფაილები გამოდგება?</string>
+    <string name="import_failed">იმპორტი ვერ შესრულდა</string>
+    <string name="import_running">ფირმვერის იმპორტი</string>
+    <string name="import_done">ფირმვერი დაემატა</string>
+    <string name="import_start">იწყება</string>
+    <string name="import_ready">მზადაა</string>
+    <string name="ok">გასაგებია</string>
+    <string name="last_boot">ბოლო ჩატვირთვა: %1$d წმ</string>
+    <string name="start">დაწყება</string>
+    <string name="rename">გადარქმევა</string>
+    <string name="help_title">მხარდაჭერილი ფირმვერი</string>
+    <string name="help_text">• Android 2.2–4.4: 32-ბიტიანი ARM ფირმვერი, მუშაობს QEMU-ს საშუალებით (2.2-მდე ვერსიები: ექსპერიმენტული).\n• Android 5.0–17: arm64 ფირმვერი და GSI-ები, მუშაობს უშუალოდ ტელეფონზე.\n\nფორმატები:\n• CWM/TWRP recovery ZIP (MIUI, CyanogenMod, პორტები, უმეტესი მორგებული ROM-ი);\n• Samsung: Odin .tar / .tar.md5 ან ZIP, რომელშიც არის AP_*.tar.md5;\n• Google-ის ქარხნული გამოსახულებები (.tgz / .zip);\n• system.img (ext4, sparse, YAFFS2), TWRP-ის სარეზერვო ასლი system.ext4.win;\n• OTA system.new.dat(.br) + system.transfer.list ფაილებით;\n• ასევე: 7z, RAR, LG .kdz, Sony .ftf, Huawei UPDATE.APP, Qualcomm EDL, payload.bin, super.img, EROFS, Android-x86 ISO.\n\nსაუკეთესოა, თუ არქივში არის boot.img: სერვისების გაშვების რიგი მისგან აიღება.</string>
+    <string name="vs_screen">სტუმრის ეკრანი</string>
+    <string name="vs_fixed_2x">Desire HD-ის ძრავა იყენებს ფიქსირებულ 480×800 ეკრანს 240 dpi-ზე.</string>
+    <string name="vs_screen_hint">უფრო დაბალი გაფართოება სისტემას აჩქარებს.</string>
+    <string name="vs_perf">წარმადობა</string>
+    <string name="vs_gpu">ტელეფონის GPU</string>
+    <string name="vs_gpu_sub">აპარატურულად აჩქარებული გრაფიკა GL ხიდის საშუალებით. გამორთეთ, თუ გამოსახულება გაფუჭდა ან სისტემა არ იტვირთება.</string>
+    <string name="vs_hwui">აპების აპარატურული აჩქარება (hwui)</string>
+    <string name="vs_hwui_sub">უფრო გლუვია, მაგრამ ზოგიერთ ფირმვერზე შეიძლება გამოჩნდეს არტეფაქტები.</string>
+    <string name="vs_jit">Dalvik JIT</string>
+    <string name="vs_jit_sub">უფრო სწრაფია; მის გარეშე არასტაბილური ფირმვერი უფრო საიმედოდ მუშაობს.</string>
+    <string name="vs_legacy">სარეზერვო 2.x ძრავა</string>
+    <string name="vs_legacy_sub">Desire HD-ის ძველი ძრავა: მხოლოდ GLES 1.x, 480×800 ეკრანი. გამოიყენეთ, თუ ძირითადი ძრავა ვერ მუშაობს.</string>
+    <string name="vs_lowram">მცირე მეხსიერების რეჟიმი</string>
+    <string name="vs_lowram_sub">ro.config.low_ram — სისტემა მეხსიერებას ზოგავს.</string>
+    <string name="vs_memory_mode">მეხსიერების მართვა</string>
+    <string name="vs_memory_light">მსუბუქი</string>
+    <string name="vs_memory_medium">საშუალო</string>
+    <string name="vs_memory_aggressive">აგრესიული</string>
+    <string name="vs_memory_light_sub">ფონური აპები ჩერდება მხოლოდ მაშინ, როცა თავად ტელეფონს მეხსიერება თითქმის ამოეწურა. ყველაზე ცოტა გადატვირთვა; ყველაზე მეტ მეხსიერებას იყენებს. ძალაში შედის ვირტუალური მანქანის სრული გადატვირთვის შემდეგ.</string>
+    <string name="vs_memory_medium_sub">დაბალანსებული: ფონში ინახავს აპების ზომიერ რაოდენობას და დანარჩენს აჩერებს, როცა თავისუფალი მეხსიერება მცირდება. ძალაში შედის ვირტუალური მანქანის სრული გადატვირთვის შემდეგ.</string>
+    <string name="vs_memory_aggressive_sub">ფონში ცოტა აპს ინახავს და ხშირად ამოწმებს, ამიტომ მეხსიერება ადრე თავისუფლდება. ყველაზე ცოტა მეხსიერებას იყენებს, მაგრამ აპები უფრო ხშირად გადაიტვირთება. ძალაში შედის ვირტუალური მანქანის სრული გადატვირთვის შემდეგ.</string>
+    <string name="vs_proxy">თანამედროვე TLS პროქსი</string>
+    <string name="vs_proxy_sub">ძველ ბრაუზერებსა და აპებს საშუალებას აძლევს, გახსნან დღევანდელი HTTPS საიტები.</string>
+    <string name="vs_controls">მართვა</string>
+    <string name="vs_nav">Android-ის ღილაკების პანელი</string>
+    <string name="vs_nav_sub">ჩართავს აპლიკაციის დონის სანავიგაციო პანელს. ამ ოპციის გამორთვა ჩართავს ფირმვერის სანავიგაციო პანელს. Android 2.3-სა და უფრო ძველ ვერსიებზე გამორთვა პრობლემებს იწვევს.</string>
+    <string name="vs_awake">ეკრანის ჩართულად დატოვება</string>
+    <string name="vs_awake_sub">სანამ სისტემა ღიაა.</string>
+    <string name="vs_single">ერთი შეხება</string>
+    <string name="vs_single_sub">ძველი ფირმვერისთვის, რომელსაც მულტიტაჩის მხარდაჭერა არ აქვს.</string>
+    <string name="vm_booting_short">იტვირთება · %1$d წმ</string>
+    <string name="menu">მენიუ</string>
+    <string name="log">ჟურნალი</string>
+    <string name="vol_up">ხმა +</string>
+    <string name="vol_down">ხმა −</string>
+    <string name="power">ჩართვის ღილაკი</string>
+    <string name="shutdown">სისტემის გამორთვა</string>
+    <string name="back">უკან</string>
+    <string name="home">მთავარი</string>
+    <string name="recents">ბოლო აპები</string>
+    <string name="failed_start">გაშვება ვერ მოხერხდა</string>
+    <string name="close">დახურვა</string>
+    <string name="retry">თავიდან ცდა</string>
+    <string name="st_preparing">მზადდება</string>
+    <string name="st_booting">სისტემა იტვირთება · %1$d წმ</string>
+    <string name="st_stopping">ითიშება</string>
+    <string name="first_boot_hint">გაითვალისწინეთ, რომ პირველი ჩატვირთვა უფრო დიდხანს გრძელდება, რადგან სისტემა აპებს ოპტიმიზებს და პირველი ჩატვირთვის მოქმედებებს ასრულებს.</string>
+    <string name="host">ჰოსტი</string>
+    <string name="guest_log">სტუმარი (logcat)</string>
+    <string name="as_appearance">გარეგნობა</string>
+    <string name="as_language">ენა</string>
+    <string name="as_lang_system">სისტემის ნაგულისხმევი</string>
+    <string name="as_theme">თემა</string>
+    <string name="as_theme_system">სისტემის</string>
+    <string name="as_theme_light">ღია</string>
+    <string name="as_theme_dark">მუქი</string>
+    <string name="as_accent">აქცენტის ფერი</string>
+    <string name="as_accent_sub">აირჩიეთ ნებისმიერი ფერი მთელი აპლიკაციის სტილის შესაცვლელად</string>
+    <string name="as_accent_default">მზის ჩასვლა (ნაგულისხმევი)</string>
+    <string name="as_accent_pick">ფერის არჩევა</string>
+    <string name="as_accent_reset">დაბრუნება</string>
+    <string name="as_accent_apply">გამოყენება</string>
+    <string name="as_accent_hex">Hex</string>
+    <string name="as_accent_hue">ტონი</string>
+    <string name="as_accent_sat">გაჯერებულობა</string>
+    <string name="as_accent_val">სიკაშკაშე</string>
+    <string name="as_dynamic">დინამიკური ფერები</string>
+    <string name="as_dynamic_sub">ფერები თქვენი ფონის სურათიდან (Android 12+)</string>
+    <string name="as_defaults">ნაგულისხმევი მნიშვნელობები ახალი სისტემებისთვის</string>
+    <string name="as_defaults_sub">გამოიყენება ყველა ფირმვერზე, რომელსაც ამიერიდან დაამატებთ</string>
+    <string name="as_links">პროექტი</string>
+    <string name="as_site">ვებსაიტი</string>
+    <string name="as_channel">Telegram არხი</string>
+    <string name="as_author">ავტორი</string>
+    <string name="as_orig">ორიგინალური ავტორი</string>
+    <string name="as_orig_sub">Desire HD-ისა და One M7-ის ემულატორების შემქმნელი, რომლებისგანაც ეს პროექტი განვითარდა</string>
+    <string name="as_github">საწყისი კოდი GitHub-ზე</string>
+    <string name="as_version">ვერსია %1$s</string>
+    <string name="as_about">AEmulator Plus კლასიკურ Android-ის ფირმვერს თანამედროვე ტელეფონებზე უშვებს. უფასო და ღია კოდიანია.</string>
+    <string name="log_copy">კოპირება</string>
+    <string name="log_export">.log-ის ექსპორტი</string>
+    <string name="log_copied">დაკოპირდა გაცვლის ბუფერში</string>
+    <string name="log_exported">ჟურნალი შენახულია</string>
+    <string name="log_export_failed">ჟურნალის შენახვა ვერ მოხერხდა</string>
+    <string name="vs_width">სიგანე</string>
+    <string name="vs_height">სიმაღლე</string>
+    <string name="vs_dpi">DPI</string>
+    <string name="vs_ram">სტუმრის RAM</string>
+    <string name="vs_ram_auto">ავტომატური</string>
+    <string name="vs_ram_host">ჰოსტი / მაქს.</string>
+    <string name="vs_ram_custom">მორგებული</string>
+    <string name="vs_ram_custom_hint">რაოდენობა</string>
+    <string name="vs_network">ნაჩვენები ქსელი</string>
+    <string name="vs_network_sub">რას აჩვენებს სტატუსის პანელი: 2G-დან LTE-მდე. ნაგულისხმევია 2G, რადგან ყველა ფირმვერი არ უმკლავდება 3G-ს ან უფრო ახალს</string>
+    <string name="m_network">ქსელი</string>
+    <string name="vs_radio_title">რადიო</string>
+    <string name="vs_radio">რადიომოდულის ემულაცია</string>
+    <string name="vs_radio_sub">ტელეფონია, IMEI და სიგნალი. გამორთვისას ფირმვერი Wi-Fi პლანშეტივით იქცევა</string>
+    <string name="vs_random">შემთხვევითი</string>
+    <string name="vs_device_id">მოწყობილობის იდენტობა</string>
+    <string name="vs_serial">სერიული ნომერი</string>
+    <string name="vs_kernel">ბირთვის ვერსია</string>
+    <string name="vs_kernel_sub">ჩანს /proc/version-სა და uname -r-ში (მაგ., 3.0.31-custom ან სრული „Linux version ...“ ხაზი). გამოიყენება შემდეგი ჩატვირთვისას. ცარიელი = ნაგულისხმევი</string>
+    <string name="vs_kernel_build">ბირთვის აგების დეტალები</string>
+    <string name="vs_kernel_build_sub">შედის /proc/version-სა და uname -r-ში. გამოიყენება შემდეგი ჩატვირთვისას. ცარიელი = ნაგულისხმევი. უგულებელყოფილია, თუ ზემოთ მითითებული ბირთვის ვერსია სრული „Linux version ...“ ხაზია</string>
+    <string name="vs_kernel_branch">ბრენჩი (რელიზის სუფიქსი)</string>
+    <string name="vs_kernel_commit">Commit ID (-g&lt;id&gt;)</string>
+    <string name="vs_kernel_user">აგების მომხმარებელი</string>
+    <string name="vs_kernel_host">აგების ჰოსტი</string>
+    <string name="vs_kernel_compiler">კომპილატორი</string>
+    <string name="vs_kernel_number">აგების №</string>
+    <string name="vs_kernel_flags">აგების დროშები</string>
+    <string name="vs_kernel_date">აგების თარიღი</string>
+    <string name="vs_kernel_preview">შედეგი:</string>
+    <string name="vs_baseband">ბეისბენდის ვერსია</string>
+    <string name="vs_baseband_sub">ჩანს როგორც gsm.version.baseband და მოდემის მიერ. გამოიყენება შემდეგი ჩატვირთვისას. ცარიელი = ნაგულისხმევი</string>
+    <string name="vs_serial_sub">ჩანს როგორც ro.serialno და ro.boot.serialno (ასოები და ციფრები, 32-მდე). გამოიყენება შემდეგი ჩატვირთვისას. ცარიელი = ნაგულისხმევი</string>
+    <string name="vs_advanced">დამატებითი</string>
+    <string name="vs_qemu_args">დამატებითი qemu პარამეტრები</string>
+    <string name="vs_qemu_args_sub">მაგალითი: -d unimp DHD_TBFLUSH=2 (NAME=value გარემოს ცვლადად იქცევა)</string>
+    <string name="vs_strace">სერვისების სისტემური გამოძახებების თვალყურის დევნება</string>
+    <string name="vs_strace_sub">სერვისების სახელები მძიმეებით გამოყოფილი, მაგ. mediaserver,zygote. ამ სერვისებს ანელებს და ტრასირებას მათ ჟურნალებში წერს. გამოიყენება შემდეგი ჩატვირთვისას.</string>
+    <string name="vs_wifi">Wi-Fi ქსელი</string>
+    <string name="vs_wifi_sub">ჰოსტის ინტერნეტს VM-ს აჩვენებს როგორც დაკავშირებულ Wi-Fi ქსელს Ethernet-ის ნაცვლად. Android 1.0–17 (8–17: ექსპერიმენტული). გამოიყენება შემდეგი ჩატვირთვისას.</string>
+    <string name="vs_wifi_ssid">ქსელის სახელი (SSID)</string>
+    <string name="vs_wifi_ssid_sub">32 ბაიტამდე</string>
+    <string name="vs_wifi_ssid_error">ქსელის სახელი არ შეიძლება ცარიელი იყოს</string>
+    <string name="vs_wifi_password">პაროლი</string>
+    <string name="vs_wifi_password_sub">ღია ქსელისთვის დატოვეთ ცარიელი. WPA2-ს სჭირდება 8–63 სიმბოლო.</string>
+    <string name="vs_wifi_password_error">გამოიყენეთ 8–63 სიმბოლო ან დატოვეთ ცარიელი ღია ქსელისთვის</string>
+    <string name="vs_wifi_show">ჩვენება</string>
+    <string name="vs_wifi_hide">დამალვა</string>
+    <string name="vs_hardware">ro.hardware</string>
+    <string name="vs_hardware_default">ფირმვერის ნაგულისხმევი</string>
+    <string name="vs_hardware_pick">არჩევა</string>
+    <string name="vs_hardware_sub">ro.hardware-ის მნიშვნელობა, რომელიც სტუმარს გაშვებისას გადაეცემა. სისტემა მისით ეძებს HAL ბიბლიოთეკებს (gralloc.&lt;value&gt;.so, lights.&lt;value&gt;.so…), ამიტომ შეცვალეთ მხოლოდ თუ იცით, რას ელოდება ფირმვერი. ძალაში შედის VM-ის სრული გადატვირთვის შემდეგ.</string>
+    <string name="m_power_menu">ჩართვის მენიუ</string>
+    <string name="m_keyboard">კლავიატურის ჩვენება/დამალვა</string>
+    <string name="m_paste">ტექსტის ჩასმა გაცვლის ბუფერიდან</string>
+    <string name="m_sms">ყალბი SMS</string>
+    <string name="m_battery">ბატარეა</string>
+    <string name="m_screenshot">ეკრანის ანაბეჭდი</string>
+    <string name="m_settings">Android-ის პარამეტრების გახსნა</string>
+    <string name="m_reboot">გადატვირთვა</string>
+    <string name="m_clip_empty">გაცვლის ბუფერი ცარიელია</string>
+    <string name="m_screenshot_saved">შენახულია: %1$s</string>
+    <string name="m_save_logs">ჟურნალების შენახვა Downloads-ში</string>
+    <string name="m_save_logs_start">ჟურნალები ინახება…</string>
+    <string name="m_save_logs_ok">ჟურნალები შენახულია: %1$s</string>
+    <string name="m_save_logs_fail">ჟურნალების შენახვა ვერ მოხერხდა: %1$s</string>
+    <string name="m_failed">ვერ მოხერხდა</string>
+    <string name="m_sms_sent">SMS შემოსულებში მიწოდებულია</string>
+    <string name="m_sms_from">ვისგან</string>
+    <string name="m_sms_body">შეტყობინება</string>
+    <string name="m_send">გაგზავნა</string>
+    <string name="m_charging">იტენება</string>
+    <string name="m_host_battery">ჰოსტის ბატარეის გამოყენება</string>
+    <string name="m_apply">გამოყენება</string>
+    <string name="m_reset">დაბრუნება</string>
+    <string name="m_call">ყალბი შემომავალი ზარი</string>
+    <string name="m_call_ring">ზარი</string>
+    <string name="fw_folder_title">ფირმვერი საქაღალდეში</string>
+    <string name="fw_folder_import">იმპორტი</string>
+    <string name="m_reboot_recovery">გადატვირთვა recovery-ში</string>
+    <string name="m_reboot_system">გადატვირთვა სისტემაში</string>
+    <string name="vs_recovery">Recovery</string>
+    <string name="vs_recovery_none">არ არის დაყენებული</string>
+    <string name="vs_recovery_sub">გადატვირთეთ recovery-ში ⋮ მენიუდან. TWRP-ის, OrangeFox-ის ან CWM-ის recovery.img-მა შეიძლება ჩაანაცვლოს სტანდარტული recovery.</string>
+    <string name="vs_recovery_install">დაყენება…</string>
+    <string name="vs_recovery_failed">ეს recovery-ს გამოსახულება არ არის</string>
+    <string name="vs_ota">OTA</string>
+    <string name="vs_ota_install">დელტა OTA გამოსახულების დაყენება ამ სისტემურ გამოსახულებაზე</string>
+    <string name="vs_ota_sub">ინკრემენტული განახლების zip. მისი მეტამონაცემები მოწმდება ამ სისტემის build.prop-თან ყველაფრის შეცვლამდე.</string>
+    <string name="vs_ota_button">დაყენება…</string>
+    <string name="vs_ota_checking">OTA მოწმდება…</string>
+    <string name="vs_ota_confirm_title">დაყენდეს ეს OTA?</string>
+    <string name="vs_ota_confirm">ეს სისტემა:\n%1$s\n\nგანახლდება ვერსიამდე:\n%2$s\n\nVM-ის /system და boot ramdisk დაპატჩდება, dalvik cache გასუფთავდება; აპები და მონაცემები შენარჩუნდება. თუ რამე არ ემთხვევა, არაფერი შეიცვლება.</string>
+    <string name="vs_ota_partial">გაფრთხილება: ამ სისტემას აქვს მხოლოდ build thumbprint და არა სრული fingerprint. შედარდა მხოლოდ Android-ის ვერსია, build ID, incremental, build-ის ტიპი და ხელმოწერის გასაღებები; მწარმოებლის, პროდუქტისა და მოდელის გადამოწმება ვერ მოხერხდა. მაინც გაგრძელდეს?</string>
+    <string name="vs_ota_confirm_ok">დაყენება</string>
+    <string name="vs_ota_working">OTA ყენდება… %1$s</string>
+    <string name="vs_ota_done">განახლდა ვერსიამდე %1$s (დაპატჩდა %2$d ფაილი, დაემატა %3$d, წაიშალა %4$d).</string>
+    <string name="vs_ota_failed">OTA-ს დაყენება ვერ მოხერხდა: %1$s</string>
+    <string name="m_adb">ADB ქსელში</string>
+    <string name="m_shell">ADB shell</string>
+    <string name="m_shell_hint">ფირმვერის root shell. ჩაწერეთ ბრძანება (მაგ., ls /sdcard, getprop, pm list packages).</string>
+    <string name="m_shell_input">ბრძანება</string>
+    <string name="m_shell_clear">გასუფთავება</string>
+    <string name="m_shell_ctrlc">Ctrl+C</string>
+    <string name="m_adb_enable">ჩართვა</string>
+    <string name="m_adb_hint">ამ Wi-Fi ქსელში ყველას შეუძლია მიიღოს ფირმვერის root shell. საჯარო ქსელებში გამორთეთ.</string>
+    <string name="add_import">ფირმვერის ფაილის იმპორტი</string>
+    <string name="add_import_sub">ZIP, TAR/MD5, IMG, TWRP და CWM სარეზერვო ასლები</string>
+    <string name="add_container">ახალი კონტეინერი</string>
+    <string name="add_container_sub">თქვენთვის ხელმისაწვდომი ფირმვერის კიდევ ერთი ასლი: საკუთარი აპები, მონაცემები, ბარათი და პარამეტრები</string>
+    <string name="container_chip">კონტეინერი</string>
+    <string name="container_copy_data">აპებისა და მონაცემების დაკოპირებაც</string>
+    <string name="container_hint">კონტეინერი ფირმვერის სრული ცალკე ასლია, /system-ის ჩათვლით: ერთის გაფლეშვა ან შეცვლა მეორეზე არასოდეს მოქმედებს. /data სუფთა იწყება, თუ არ დააკოპირეთ.</string>
+    <string name="container_create">შექმნა</string>
+    <string name="section_systems">სისტემები</string>
+    <string name="section_containers">კონტეინერები</string>
+    <string name="container_of">საფუძველი: %1$s</string>
+    <string name="vs_fulldex">აპების სრული კომპილაცია</string>
+    <string name="vs_fulldex_sub">ART აპებს მანქანურ კოდში აკომპილირებს: პირველი ჩატვირთვა და დაყენება გაცილებით დიდხანს გრძელდება, აპები უფრო სწრაფად მუშაობს</string>
+    <string name="m_install_apk">APK-ის დაყენება…</string>
+    <string name="m_install_apk_start">ყენდება…</string>
+    <string name="m_device">მოწყობილობის მდგომარეობა</string>
+    <string name="m_airplane">თვითმფრინავის რეჟიმი</string>
+    <string name="m_stay_awake">ეკრანის ჩართულად დატოვება</string>
+    <string name="as_updates">განახლებები</string>
+    <string name="as_auto_updates">განახლებების ავტომატური შემოწმება</string>
+    <string name="as_auto_updates_sub">აპლიკაციის გაშვებისას GitHub-ზე ახალი რელიზების შემოწმება</string>
+    <string name="as_check_updates">განახლებების შემოწმება</string>
+    <string name="as_check_updates_sub">მიმდინარე ვერსია: %1$s</string>
+    <string name="update_available_title">განახლება ხელმისაწვდომია</string>
+    <string name="update_available_msg">ხელმისაწვდომია ახალი ვერსია %1$s. გსურთ განახლება?</string>
+    <string name="update_latest">გაქვთ უახლესი ვერსია (%1$s)</string>
+    <string name="update_checking">მოწმდება განახლებები…</string>
+    <string name="update_btn">განახლება</string>
+    <string name="update_later">მოგვიანებით</string>
+    <string name="update_downloading">განახლება ჩამოიტვირთება…</string>
+    <string name="update_install">დაყენება</string>
+    <string name="update_error">განახლებების შემოწმება ვერ მოხერხდა: %1$s</string>
+    <string name="update_download_error">ჩამოტვირთვა ვერ მოხერხდა: %1$s</string>
+    <string name="update_open_github">GitHub-ზე ნახვა</string>
+    <string name="vs_camera">ჰოსტის კამერა (ექსპერიმენტული)</string>
+    <string name="vs_camera_sub">HAL1 ROM-ები: 640×480 გადახედვა და ფოტოები, უკანა/წინა კამერა. საჭიროა ნებართვა და VM-ის სრული გადატვირთვა. კამერა იხურება, როცა AEmulator Plus ფონურ რეჟიმში გადადის; ხელახლა გახსენით სტუმრის კამერის აპი. ვიდეო იწერება 640×480-ზე.</string>
+    <string name="vs_microphone">ჰოსტის მიკროფონი (ექსპერიმენტული)</string>
+    <string name="vs_microphone_sub">სტუმრის აპები ჩაწერენ ტელეფონის მიკროფონიდან (ხმის ჩამწერი, ჩანაწერები). საჭიროა ნებართვა და VM-ის სრული გადატვირთვა. ჩაწერა წყდება, როცა AEmulator Plus ფონურ რეჟიმში გადადის; ხელახლა გახსენით სტუმრის ჩამწერი აპი. მხოლოდ 4.x ROM-ები.</string>
+    <string name="microphone_permission_denied">მიკროფონის ნებართვა უარყოფილია. სტუმრის აპები ჩაწერენ სიჩუმეს; მიანიჭეთ ნებართვა Android-ის აპის პარამეტრებში და VM სრულად გადატვირთეთ ხელახლა საცდელად.</string>
+    <string name="vs_sim_title">SIM ბარათები</string>
+    <string name="vs_sim_present">SIM ბარათი ჩადებულია</string>
+    <string name="vs_sim2_present">მეორე SIM ბარათი ჩადებულია</string>
+    <string name="vs_sim_present_sub">გამორთვისას სლოტი ცარიელია და ფირმვერი აჩვენებს „SIM ბარათი არ არის“. გამოიყენება შემდეგი ჩატვირთვისას.</string>
+    <string name="vs_sim_preset">ოპერატორი</string>
+    <string name="vs_sim_preset_sub">რეალური ქსელი, ან ჩაწერეთ ქვემოთ მოცემული კოდები. ✓ = ამ ფირმვერს მისთვის აქვს მობილური ინტერნეტის პარამეტრები (APN)</string>
+    <string name="vs_sim_default">ფირმვერის ნაგულისხმევი</string>
+    <string name="vs_sim_name">ოპერატორის სახელი</string>
+    <string name="vs_sim_code_error">MCC-ში 3 ციფრია, MNC-ში — 2 ან 3</string>
+    <string name="vs_sim_no_apn">ამ ფირმვერს ამ ოპერატორისთვის არ აქვს მობილური ინტერნეტის პარამეტრები (APN), ამიტომ მობილური ინტერნეტი შეიძლება არ დაუკავშირდეს. ზარები, SMS და Wi-Fi არ ზიანდება.</string>
+    <string name="vs_sim_number">ტელეფონის ნომერი</string>
+    <string name="vs_sim_number_sub">ჩანს პარამეტრები › ტელეფონის შესახებ › სტატუსი</string>
+    <string name="vs_dual_sim">ორი SIM</string>
+    <string name="vs_dual_sim_sub">მეორე ყალბი SIM. მუშაობს მხოლოდ ფირმვერზე, რომელიც ორ SIM-ს უჭერს მხარს (ბევრი Samsung-ისა და MediaTek-ის). გამოიყენება შემდეგი ჩატვირთვისას.</string>
+    <string name="vs_wifi_signal">სიგნალის სიძლიერე</string>
+    <string name="vs_wifi_signal_sub">Wi-Fi-ის ხატულაზე ნაჩვენები დანაყოფები</string>
+    <string name="camera_permission_denied">კამერის ნებართვა უარყოფილია. ROM ჩაიტვირთება ჰოსტის კამერაზე წვდომის გარეშე; მიანიჭეთ ნებართვა Android-ის აპის პარამეტრებში და VM სრულად გადატვირთეთ ხელახლა საცდელად.</string>
+    <string name="vs_skip_setup">საწყისი დაყენების გამოტოვება</string>
+    <string name="vs_skip_setup_sub">დაყენებას დასრულებულად მონიშნავს და ცნობილ დაყენების აპებს გამორთავს შემდეგი სრული ჩატვირთვისას. გამორთვა დასრულებულ დაყენებას არ აბრუნებს. OEM-ის მხარდაჭერა შეიძლება განსხვავდებოდეს.</string>
+    <string name="catalog_title">ROM-ების კატალოგი</string>
+    <string name="catalog_open">ROM-ების კატალოგის გახსნა</string>
+    <string name="catalog_roms">ROM-ები</string>
+    <string name="catalog_source">კატალოგის წყარო</string>
+    <string name="catalog_url">rom.list-ის URL</string>
+    <string name="catalog_url_hint">HTTP ან HTTPS URL. რეკომენდებულია HTTPS.</string>
+    <string name="catalog_reset_source">ნაგულისხმევი URL-ის აღდგენა</string>
+    <string name="catalog_refresh">განახლება</string>
+    <string name="catalog_retry">თავიდან ცდა</string>
+    <string name="catalog_section_source">განყოფილების წყაროს გახსნა</string>
+    <string name="catalog_download_rom">ჩამოტვირთვა: %1$s</string>
+    <string name="catalog_back_sections">უკან განყოფილებებზე</string>
+    <plurals name="catalog_rom_count">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+    <string name="catalog_reported">ROM-ების თავსებადობის სტატუსებს აპლიკაცია არ ამოწმებს.</string>
+    <string name="catalog_no_roms">ამჟამად ROM-ები არ არის.</string>
+    <string name="catalog_no_url">ROM-ის ჩამოტვირთვის URL ამჟამად მიუწვდომელია.</string>
+    <string name="catalog_status_unknown">უცნობია</string>
+    <string name="catalog_status_no_boot">არ იტვირთება</string>
+    <string name="catalog_status_issues">იტვირთება, მაგრამ პრობლემებით</string>
+    <string name="catalog_status_works">მუშაობს</string>
+    <string name="catalog_load_failed">კატალოგის ჩატვირთვა ვერ მოხერხდა: %1$s</string>
+    <string name="catalog_warnings">არასწორი ან არასრული მონაცემები კატალოგის შემდეგ ხაზებზე: %1$s</string>
+    <string name="browser_unavailable">ამ ბმულის გასახსნელად ბრაუზერი მიუწვდომელია.</string>
+    <string name="m_minimize">ჩაკეცვა</string>
+    <string name="boot_minimize">ჩატვირთვის ეკრანის ჩაკეცვა (ხელახლა საჩვენებლად შეეხეთ ტაბლეტს)</string>
+    <string name="open_vm">გახსნა</string>
+    <string name="vm_restarting">ვირტუალური მანქანა თავიდან იწყება…</string>
+    <string name="vm_restart_failed">ემულატორის გადატვირთვა ვერ მოხერხდა. დახურეთ ეს ეკრანი და ფირმვერი ხელახლა გახსენით.</string>
+    <string name="vmfail_recovery_exited">Recovery თავისით გაჩერდა (%1$s). მისი ჟურნალი შენახულია run/recovery-last.log-ში; გახსენით ჟურნალი წასაკითხად, სცადეთ recovery ხელახლა ან ჩატვირთეთ სისტემა.</string>
+    <string name="vm_recovery_retry">Recovery-ის ხელახლა ცდა</string>
+    <string name="vm_boot_system">სისტემის ჩატვირთვა</string>
+    <string name="as_license_notices">ლიცენზიისა და ცვლილებების შეტყობინებები</string>
+    <string name="vm_storage_busy">VM-ის მეხსიერება დაკავებულია. დაელოდეთ მონაცემების გადაყენების დასრულებას და სცადეთ ხელახლა.</string>
+    <string name="lpm_start">გაშვება მხოლოდ დატენვის რეჟიმში</string>
+    <string name="vm_reset_data">VM-ის მონაცემების გადაყენება</string>
+    <string name="vm_reset_warning">ჯერ გამორთეთ VM. სამუდამოდ წაიშალოს სტუმრის აპები, ანგარიშები, პარამეტრები და შიდა მონაცემები (/data და /cache)? სარეზერვო ასლი არ იქმნება. ფირმვერი, VM-ის პარამეტრები, recovery და SD ბარათის საერთო საქაღალდე შენარჩუნდება.</string>
+    <string name="vm_reset_done">VM-ის მონაცემები სამუდამოდ გადაყენდა. სარეზერვო ასლი არ შექმნილა.</string>
+    <string name="vm_reset_failed">გადაყენების დასრულება შეუძლებელია. სრულად გამორთეთ ყველა VM და შეამოწმეთ გამოსახულების ფაილები. თუ წაშლა დაიწყო, ზოგი მონაცემი შეიძლება უკვე სამუდამოდ იყოს წაშლილი.</string>
+    <string name="vm_export">VM-ის ექსპორტი (.aessvm)</string>
+    <string name="vm_export_info">ჯერ გააჩერეთ ყველა VM. აირჩიეთ, რა ჩაერთოს. SD ბარათის საერთო ფაილები არ ერთვება.</string>
+    <string name="vm_export_data">მონაცემების დანაყოფის ჩართვა</string>
+    <string name="vm_export_data_info">მოიცავს სტუმრის აპებს, ანგარიშებს და პირად ფაილებს. ეს არქივი გაუზიარეთ მხოლოდ ისეთ ადამიანებს, რომლებსაც ენდობით.</string>
+    <string name="vm_export_working">VM ექსპორტირდება… გთხოვთ, ეს ეკრანი ღია დატოვოთ.</string>
+    <string name="vm_export_done">VM ექსპორტირებულია. .aessvm ფაილის აღსადგენად გამოიყენეთ ფირმვერის იმპორტი.</string>
+    <string name="vm_export_failed">ექსპორტი ვერ მოხერხდა. სრულად გამორთეთ ყველა VM და შეამოწმეთ დანიშნულების ადგილის თავისუფალი სივრცე და წვდომა. თუ ნაწილობრივი ფაილი დარჩა, წაშალეთ ხელახლა ცდამდე.</string>
+    <string name="vs_motion">ჰოსტის მოძრაობის სენსორები</string>
+    <string name="vs_motion_sub">გადასცემს ხელმისაწვდომ აქსელერომეტრს, გიროსკოპსა და მაგნიტური ველის სენსორებს (Android 2.2–7.1). გამორთვისას ეკრანის შებრუნება გრავიტაციას ასიმულირებს; სტუმრის ავტომატური შებრუნება უნდა იყოს ჩართული. ექსპერიმენტულია; ძალაში შედის VM-ის სრული გადატვირთვის შემდეგ. ჩერდება, სანამ VM-ის ეკრანი დამალულია.</string>
+    <string name="vs_no_sensors">ყველა სენსორის გამორთვა</string>
+    <string name="vs_no_sensors_sub">სტუმარი ყოველგვარი სენსორის გარეშე გაიშვება — ფირმვერისთვის, რომლის სენსორების სერვისი ემულაციაზე ავარიულად ჩერდება. ნაგულისხმევად ჩართულია Android Wear SDK-ის აგებებისთვის API 24+-ზე, სადაც ჩასატვირთად საჭიროა. ძალაში შედის შემდეგი სრული ჩატვირთვისას.</string>
+    <string name="vs_gyro_lock">გიროსკოპის ორიენტაციის დაფიქსირება</string>
+    <string name="vs_gyro_lock_sub">0° / 180° ჰოსტის მოძრაობის სენსორებს ფიქსირებულ ორიენტაციაზე ამაგრებს: გრავიტაცია უცვლელი რჩება და გიროსკოპი ნულს აჩვენებს, ამიტომ სტუმარი ავტომატურად არასოდეს ბრუნდება. „გიროსკოპის გარეშე“ გიროსკოპს სტუმრისგან მთლიანად მალავს (გამოიყენეთ, თუ გიროსკოპი არასწორად მუშაობს); აქსელერომეტრი და მაგნიტომეტრი რეალური რჩება. ძალაში შედის VM-ის სრული გადატვირთვის შემდეგ.</string>
+    <string name="vs_gyro_disabled">გამორთულია</string>
+    <string name="vs_gyro_0">0°</string>
+    <string name="vs_gyro_180">180°</string>
+    <string name="vs_gyro_none">გიროსკოპის გარეშე</string>
+    <string name="vs_host_resolution">ჰოსტის გაფართოების გამოყენება</string>
+    <string name="vs_resolution_host">ჰოსტი</string>
+    <string name="vs_resolution_custom">საკუთარი</string>
+    <string name="vs_host_resolution_sub">გამოიყენეთ ჰოსტის ფიზიკური ეკრანის ზომა და სიმკვრივე VM-ის სრული გადატვირთვის შემდეგ. ემულატორის მართვის ელემენტები სტუმარს გადაეფარება. ამონაჭრის ბარიერი აპლიკაციის პარამეტრებშია. მაღალი გაფართოება მეტ RAM-სა და დახატვის დროს მოითხოვს. ძველი 2.x ძრავა ფიქსირებულ გაფართოებას ინარჩუნებს.</string>
+    <string name="as_cutout_barrier">ამონაჭრის ბარიერი VM-ის ეკრანისთვის</string>
+    <string name="as_cutout_barrier_sub">VM-ის ეკრანს ჭრილისა ან კამერის ამონაჭრისგან თავისუფალს ტოვებს. გამორთვისას სრულ ეკრანზე გაშლა მის უკანაც შეიძლება. გამოიყენება VM-ის ხელახლა გახსნისას.</string>
+    <string name="as_navbar_style">სანავიგაციო პანელის სტილი</string>
+    <string name="as_navbar_original">ორიგინალური</string>
+    <string name="as_navbar_sunset">მზის ჩასვლა</string>
+    <string name="as_navbar_holo">Holo</string>
+    <string name="m_rotate_failed">სტუმრის Android-მა ეკრანი ვერ შეატრიალა. შეამოწმეთ VM-ის ჟურნალები.</string>
+    <string name="vs_disable_google">Google-ის აპების გამორთვა</string>
+    <string name="vs_disable_google_sub">სრული გადატვირთვის შემდეგ გამორთავს აღმოჩენილ Google-ის აპებს, Play Store-ს, Play services-სა და Google ანგარიშის კომპონენტებს. ლანჩერები, კლავიატურები, WebView და სისტემის კრიტიკული კომპონენტები შენარჩუნდება. საწყისი დაყენება ცალკე იმართება. აპებმა, რომლებსაც Google-ის სერვისები სჭირდებათ, შეიძლება შეწყვიტონ მუშაობა. ამ ოპციის გამორთვა აღადგენს მხოლოდ მის მიერ გამორთულ აპებს; APK-ები და აპების მონაცემები არ იშლება.</string>
+    <string name="m_rotate_screen">ეკრანის შებრუნება</string>
+    <string name="m_rotate_simulated">ტელეფონის შებრუნება სიმულირებულია. ჩართეთ ავტომატური შებრუნება სტუმრის Android-ში.</string>
+    <string name="vm_export_system_boot">სისტემა და ჩატვირთვა</string>
+    <string name="vm_export_system">სისტემა</string>
+    <string name="vm_export_system_info">ფირმვერის და ხელმისაწვდომი ჩატვირთვის ფაილების ერთად ექსპორტი. ამის გარეშე არქივით ახალი VM-ის შექმნა შეუძლებელია.</string>
+    <string name="vm_export_config">პარამეტრები</string>
+    <string name="vm_export_config_info">VM-ის პარამეტრების ჩართვა აღდგენისთვის ან პარამეტრების იმპორტისთვის. ROM-ის იდენტობა შენარჩუნდება, პარამეტრების გამორიცხვისასაც.</string>
+    <string name="vm_import_settings">პარამეტრების იმპორტი</string>
+    <string name="vm_import_settings_done">პარამეტრები ჩაიტვირთა. გამოსაყენებლად დააჭირეთ „შენახვას“. სისტემა, ჩატვირთვა და მონაცემები უცვლელია.</string>
+    <string name="vm_import_settings_warning_title">განსხვავებული ან გადაუმოწმებელი ROM</string>
+    <string name="vm_import_settings_warning">არქივი: %1$s\nეს VM: %2$s\n\nმოწყობილობა/ROM განსხვავდება ან მისი იდენტობის გადამოწმება შეუძლებელია. ეს პარამეტრები შეიძლება ამ VM-ს არ შეეფერებოდეს. მაინც შემოვიდეს პარამეტრები? დანაყოფები არ შემოვა.</string>
+    <string name="vm_import_failed">იმპორტი ვერ შესრულდა: %1$s</string>
+    <string name="vm_import_boot">boot დანაყოფის იმპორტი</string>
+    <string name="vm_import_boot_working">boot დანაყოფი იკითხება… იმპორტამდე გააჩერეთ ყველა VM.</string>
+    <string name="vm_import_boot_done">boot დანაყოფი შემოვიდა. ჩატვირთვის გეგმა განახლდა; სისტემა და მონაცემები უცვლელია.</string>
+    <string name="vm_import_oem">OEM დანაყოფის იმპორტი</string>
+    <string name="vm_import_oem_working">OEM დანაყოფი იკითხება… იმპორტამდე გააჩერეთ ყველა VM.</string>
+    <string name="vm_import_oem_done">OEM დანაყოფი შემოვიდა და მიმაგრდა /oem-ზე. სისტემა და მონაცემები უცვლელია.</string>
+    <string name="vm_import_csc">CSC-ის იმპორტი (Samsung)</string>
+    <string name="vm_import_csc_replace">CSC-ის ჩანაცვლება (Samsung)</string>
+    <string name="vm_import_csc_working">CSC პაკეტი იკითხება… იმპორტამდე გააჩერეთ ყველა VM.</string>
+    <string name="vm_import_csc_done">CSC დაყენდა /system/csc-ში (პაკეტში ჩაშენებული ოპერატორის აპები არ ყენდება). გამოსაყენებლად გადატვირთეთ VM.</string>
+    <string name="as_tablet_navbar_rotation">პლანშეტის სანავიგაციო პანელის შებრუნება</string>
+    <string name="as_tablet_navbar_rotation_sub">მიჰყვება პლანშეტის ფანჯრის შებრუნებას. გამორთვისას მართვის ელემენტები მოწყობილობის ბუნებრივ ქვედა კიდეზე რჩება. ჰოსტის ავტომატური შებრუნების გამორთვისას მოძრაობას არ მიჰყვება. სტუმრის ეკრანს ჰოსტი არასოდეს აბრუნებს და არც ჭიმავს.</string>
+    <string name="soc_warning_title">ჩიპსეტის თავსებადობა გადაუმოწმებელია</string>
+    <string name="soc_unknown">უცნობი ჩიპსეტი</string>
+    <string name="soc_warning_ok">გასაგებია</string>
+    <string name="soc_warning">დაფიქსირებული ჩიპსეტი: %1$s\n\nთქვენი ჩიპსეტის თავსებადობა გადაუმოწმებელია. თუ VM არ იტვირთება, პრობლემის შეტყობინებამდე სცადეთ VM-ის პარამეტრებში JIT-ისა და/ან GPU ხიდის გამორთვა. ჩატვირთვის წარუმატებლობა მხოლოდ გადაუმოწმებელ ჩიპსეტზე ემულატორის შეცდომას არ ადასტურებს.\n\nჩიპსეტის ამოცნობა შეიძლება არასრული იყოს, განსაკუთრებით Android-ის ძველ ვერსიებზე. Snapdragon-ის, Dimensity-ისა თუ Google Tensor-ის ამოცნობა იმას არ ნიშნავს, რომ ყველა ROM ჩაიტვირთება. თუ მაინც აცნობებთ პრობლემას, მიუთითეთ ჩიპსეტი, ROM-ის დეტალები და VM-ის ჟურნალები.</string>
+    <string name="update_size">ზომა: %1$s</string>
+    <string name="update_ready_title">დაყენებისთვის მზადაა</string>
+    <string name="update_ready_msg">განახლების ფაილი (%1$s) ჩამოიტვირთა. აპლიკაციის განახლებისთვის შეეხეთ „დაყენებას“.</string>
+    <string name="update_none_title">განახლებები ვერ მოიძებნა</string>
+    <string name="update_latest_github">უახლესი ვერსია GitHub-ზე: %1$s</string>
+    <string name="update_error_title">შეცდომა</string>
+    <string name="update_download_failed_generic">ჩამოტვირთვის შეცდომა</string>
+    <string name="update_network_error">ქსელის შეცდომა</string>
+    <string name="vm_export_note">ერთჯერადი შენიშვნა (არასავალდებულო)</string>
+    <string name="vm_export_note_info">ნაჩვენებია, სანამ Android ჩაიტვირთება და 10 წამის განმავლობაში გაშვებული დარჩება.</string>
+    <string name="vm_rom_note">ROM-ის შენიშვნა</string>
+    <string name="vs_host_battery">ჰოსტის ბატარეის სტატუსის გამოყენება</string>
+    <string name="vs_host_battery_sub">VM-ის ბატარეის სტატუსს თქვენი მოწყობილობის ბატარეის დონესა და დატენვის მდგომარეობაზე აყენებს.</string>
+    <string name="lib3d_container">კონტეინერი</string>
+    <string name="lib3d_show_back">უკანა მხარის ჩვენება</string>
+    <string name="lib3d_show_front">ეკრანის ჩვენება</string>
+    <string name="lib3d_tap_hint">შეეხეთ ტელეფონს, რომ გადაბრუნოთ</string>
+    <string name="as_library_3d">ფირმვერის 3D ბიბლიოთეკა</string>
+    <string name="as_library_3d_sub">დამატებული ფირმვერები და კონტეინერები გამოჩნდება 3D ტელეფონებად, რომლებსაც გადაფურცლავთ, ბარათების სიის ნაცვლად. ნაგულისხმევად გამორთულია.</string>
+
+    <string name="th_title">VM-ის ეკრანის თემა</string>
+    <string name="th_sub">სანავიგაციო პანელის ღილაკები, ფერები და სტუმრის ეკრანის ჩარჩო, Android-ის რომელიმე ეპოქის ან თქვენი დიზაინის სტილში.</string>
+    <string name="th_note">თემები მხოლოდ VM-ის გარშემო აპლიკაციას ცვლის; ფირმვერი არასოდეს იცვლება. ცვლილებები ძალაში შედის VM-ის ეკრანის ხელახლა გახსნისას.</string>
+    <string name="th_copy_of">%1$s (ასლი)</string>
+    <string name="th_duplicate">დუბლირება და რედაქტირება</string>
+    <string name="th_edit">რედაქტირება</string>
+    <string name="th_export">ფაილად გაზიარება</string>
+    <string name="th_new">ახალი თემა</string>
+    <string name="th_new_name">ჩემი თემა</string>
+    <string name="th_import">იმპორტი…</string>
+    <string name="th_exported">თემა შენახულია</string>
+    <string name="th_imported">თემა შემოვიდა და არჩეულია</string>
+    <string name="th_failed">ვერ შესრულდა: %1$s</string>
+    <string name="th_editor">თემის რედაქტორი</string>
+    <string name="th_glyphs">ღილაკების ფორმები</string>
+    <string name="th_icon_size">ღილაკების ზომა</string>
+    <string name="th_colours">ფერები</string>
+    <string name="th_bar">პანელი</string>
+    <string name="th_icons">ღილაკები</string>
+    <string name="th_pressed">დაჭერილი</string>
+    <string name="th_frame">ჩარჩო</string>
+    <string name="th_glow">ნათება დაჭერისას</string>
+    <string name="th_glow_sub">რბილი სინათლე დაჭერილი ღილაკის უკან (Honeycomb, Holo, Lollipop) შევსებული ყუთის ნაცვლად</string>
+    <string name="th_halo">ჰალო ღილაკების გარშემო</string>
+    <string name="th_halo_sub">Android 3.x-ისა და 4.x-ის სისტემური პანელების სუსტი ნათება</string>
+    <string name="th_rounded_bar">მოტივტივე მომრგვალებული პანელი</string>
+    <string name="th_rounded_bar_sub">გამორთვისას: ბრტყელი პანელი კიდიდან კიდემდე, როგორც რეალურ ტელეფონებზე</string>
+    <string name="th_frame_section">ჩარჩო და ეკრანი</string>
+    <string name="th_corner">ეკრანის კუთხეები: %1$d dp</string>
+    <string name="th_pick_picture">ფონის სურათი…</string>
+    <string name="th_remove_picture">სურათის წაშლა</string>
+    <string name="th_corner_note">GPU ხიდის ჩართვისას ზოგ ტელეფონზე სტუმრის ეკრანის კუთხეები არ მომრგვალდება.</string>
+    <string name="sk_pick_resolution">გაფართოების არჩევა</string>
+    <string name="sk_any">ნებისმიერი</string>
+    <string name="sk_resolution_sub">სურათზე ნაჩვენებ ტელეფონს ამ ზომის ეკრანი ჰქონდა. ეკრანის არე ამ პროპორციას ინარჩუნებს ზომის შეცვლისას.</string>
+    <string name="sk_width">სიგანე</string>
+    <string name="sk_height">სიმაღლე</string>
+    <string name="sk_use">გამოყენება</string>
+    <string name="sk_add_png">ახალი PNG-ის დამატება</string>
+    <string name="sk_style">პანელი, ფერები და კუთხეები</string>
+    <string name="sk_more">მეტი</string>
+    <string name="sk_find_screen">ეკრანის ავტომატურად პოვნა</string>
+    <string name="sk_found">ეკრანი ნაპოვნია. დააზუსტეთ მისი კუთხეების გადათრევით.</string>
+    <string name="sk_not_found">ეკრანი ვერ მოიძებნა. გადაათრიეთ ლურჯი არე მასზე.</string>
+    <string name="sk_add_key">აპარატურული ღილაკის დამატება</string>
+    <string name="sk_add_key_sub">აირჩიეთ ღილაკი, შემდეგ გადაათრიეთ ყვითელი ყუთი სურათზე ამ ღილაკზე. VM-ში მასზე შეხება ღილაკს დააჭერს.</string>
+    <string name="sk_remove_key">არჩეული ღილაკის წაშლა</string>
+    <string name="sk_reset_screen">ეკრანის არის დაბრუნება</string>
+    <string name="sk_remove_png">PNG-ის წაშლა</string>
+    <string name="sk_hint">გადაათრიეთ ლურჯი ეკრანის არე ან ყვითელი ღილაკი გადასაადგილებლად, კუთხის წერტილი — ზომის შესაცვლელად.</string>
+    <string name="sk_empty">დაამატეთ ტელეფონის PNG სურათი მოწყობილობის სკინის შესაქმნელად</string>
+    <string name="sk_bar_hidden">ამ სკინს საკუთარი ღილაკები აქვს, ამიტომ ეკრანზე პანელი დამალულია, სანამ სკინი ნაჩვენებია.</string>
+    <string name="m_vnc">VNC სერვერის გაშვება</string>
+    <string name="m_vnc_stop">VNC სერვერის გაჩერება</string>
+    <string name="m_vnc_started">VNC: %1$s, პაროლი %2$s</string>
+    <string name="m_record">ეკრანის ჩაწერა</string>
+    <string name="m_record_stop">ჩაწერის გაჩერება</string>
+    <string name="vs_native32">აპარატურული 32-ბიტიანი შესრულება</string>
+    <string name="vs_native32_sub">უშუალო შესრულება პროცესორზე (AArch32 EL0) მთარგმნელების გვერდისავლით; მნიშვნელოვანი წარმადობის ზრდა.</string>
+    <string name="vs_native32_unsupported">აპარატურული 32-ბიტიანი რეჟიმი (AArch32 EL0) თქვენი მოწყობილობის პროცესორს არ უჭერს მხარს; გამოიყენება QEMU-ს თარგმნა.</string>
+    <string name="m_terminal">ტერმინალი</string>
+    <string name="vmos_add_title">ვირტუალური მანქანის დამატება</string>
+    <string name="vmos_tab_roms">დაყენებული ROM-ები</string>
+    <string name="vmos_preset_title">წარმადობის პრესეტი</string>
+    <string name="vmos_preset_perf">წარმადობა</string>
+    <string name="vmos_preset_balanced">დაბალანსებული</string>
+    <string name="vmos_preset_lite">მსუბუქი / მცირე RAM</string>
+    <string name="lib_title">ფირმვერის ბიბლიოთეკა</string>
+    <string name="lib_empty">ფირმვერი ჯერ არ არის: პირველი მანქანის შესაქმნელად შემოიტანეთ ფირმვერის ფაილი.</string>
+    <string name="new_machine">ახალი მანქანა</string>
+    <string name="reset_data">მონაცემების გადაყენება</string>
+    <string name="reset_title">გადაყენდეს „%1$s“?</string>
+    <string name="reset_text">ამ სისტემაში არსებული აპები, ანგარიშები და პარამეტრები წაიშლება, როგორც ქარხნული პარამეტრების აღდგენისას. ფირმვერი და მეხსიერების ბარათის საერთო საქაღალდე დარჩება.</string>
+    <string name="reset_running">ჯერ გამორთეთ გაშვებული სისტემა.</string>
+    <string name="vs_nav_compact">კომპაქტური პანელი</string>
+    <string name="vs_nav_compact_sub">უფრო პატარა ღილაკები, ეკრანისთვის მეტი ადგილი.</string>
+    <string name="nav_dpad">ტრეკბოლი</string>
+    <string name="m_reset_menu_pos">მენიუს ღილაკის დაბრუნება</string>
+    <string name="as_led">შეტყობინების შუქი</string>
+    <string name="as_led_sub">სტუმრის ტელეფონის LED-ის ჩვენება მისი ეკრანის ზემოთ</string>
+    <string name="as_new_home">ახალი მთავარი ეკრანი</string>
+    <string name="as_new_home_sub">ბადისებრი ბიბლიოთეკა ქვედა პანელით (0.0.0.3-ის სტილი). კლასიკური სიისთვის გამორთეთ. ძალაში შედის აპლიკაციის გადატვირთვის შემდეგ.</string>
+    <string name="vs_thermal">თერმული მონაცემების გადაცემა</string>
+    <string name="vs_thermal_sub">გამორთვისას: სტუმრის thermal_zone17 ყოველთვის 30 °C-ს აჩვენებს, ამიტომ ფირმვერი, რომელიც გადახურებისას ეკრანს ბლოკავს (Xiaomi-ს გადახურების გადაფარვა), მუშაობას აგრძელებს. ჩართვისას: ტელეფონის საკუთარ სენსორს კითხულობს. მანქანის მენიუდან დაყენებული მნიშვნელობა ყოველთვის უპირატესია. ძალაში შედის შემდეგი გაშვებისას.</string>
+    <string name="thermal_menu">თერმული სენსორი</string>
+    <string name="thermal_title">თერმული სენსორი</string>
+    <string name="thermal_mode">რეჟიმი: %1$s</string>
+    <string name="thermal_mode_cool">მუდმივი 30 °C</string>
+    <string name="thermal_mode_host">ტელეფონის სენსორი</string>
+    <string name="thermal_guest_now">სტუმარი კითხულობს: %1$s</string>
+    <string name="thermal_host_now">ტელეფონი კითხულობს: %1$s</string>
+    <string name="thermal_value">ტემპერატურა (°C)</string>
+    <string name="thermal_hint">ძალაში შედის მაშინვე, მანქანის მუშაობისასაც.</string>
+    <string name="thermal_invalid">შეიყვანეთ მნიშვნელობა -40-დან 150-მდე.</string>
+    <string name="thermal_apply">გამოყენება</string>
+    <string name="thermal_reset">ნაგულისხმევის გამოყენება</string>
+    <string name="vs_guest_nav">ნავიგაციის ზოლის / ამოცანათა ზოლის ჩართვა</string>
+    <string name="vs_guest_nav_sub">აძლევს სტუმარს საკუთარი ნავიგაციის ზოლის ან Android-ის დესკტოპური აწყობების ამოცანათა ზოლის დახატვის საშუალებას (ადგენს qemu.hw.mainkeys=0-ს). იმპორტისას ჩართეთ მხოლოდ დესკტოპური აწყობებისთვის, ყველა სხვა ანაბეჭდისთვის გამორთული დატოვეთ. ძალაში შედის შემდეგი სრული ჩატვირთვისას.</string>
+    <string name="th_group_plain">მარტივი თემები</string>
+    <string name="th_group_skins">მოწყობილობის გარეგნობის თემები (ავტორი: @regectt)</string>
+    <string name="th_group_custom">მორგებული თემები</string>
+    <string name="th_custom_empty">მორგებული თემები ჯერ არ არის. შესაქმნელად შეეხეთ „ახალი თემა“-ს ან შემოიტანეთ .aetheme ფაილი. მარტივი თემებისა და მოწყობილობების გარეგნობის შეცვლა შეუძლებელია: გაამრავლეთ ერთ-ერთი რედაქტირებისთვის.</string>
+    <string name="th_expand">სიის გაშლა</string>
+    <string name="th_collapse">სიის ჩაკეცვა</string>
+    <string name="vs_art_boot_image">ART-ის ჩატვირთვის ანაბეჭდის გამოყენება (Android 14+)</string>
+    <string name="vs_art_boot_image_sub">გამორთულია: სტუმარი მუშაობს ჩატვირთვის ანაბეჭდის გარეშე. გაშვება უფრო ნელია, მაგრამ ანაბეჭდთან დაკავშირებული არაფერი შეიძლება ჩავარდეს. ჩართულია: ემულატორი ამზადებს ჩატვირთვის ანაბეჭდს ამ გაშვების გარემოსთვის (იქმნება ერთხელ შემდეგი გაშვებისას, რასაც გარკვეული დრო სჭირდება).</string>
+    <string name="vs_no_watchdog">სისტემური watchdog-ის გამორთვა (Android 14+)</string>
+    <string name="vs_no_watchdog_sub">ჩატვირთვისთვის, რომელიც Android-ის 60-წამიან watchdog-ის ლიმიტზე ნელია და system_server-ს ციკლურად წყვეტს. არჩევს firmware-ის services.jar-ს ისე, რომ watchdog-ის ნაკადი დაუყოვნებლივ დასრულდეს; სისტემის რეალური ჩაკეტვა ამის შემდეგ აღარ მოგვარდება გადატვირთვით. jar-ის წინასწარ კომპილირებული კოდი იგნორირდება, რამაც პირველი ჩატვირთვა შეიძლება შეანელოს. გამორთვა აღადგენს ორიგინალ jar-ს. ძალაში შედის შემდეგი სრული ჩატვირთვისას.</string>
+    <string name="folder_new">ახალი საქაღალდე</string>
+    <string name="folder_new_dots">ახალი საქაღალდე…</string>
+    <string name="folder_rename">საქაღალდის სახელის შეცვლა</string>
+    <string name="folder_delete">საქაღალდის წაშლა (ROM-ები შენახული დარჩება)</string>
+    <string name="folder_move">საქაღალდეში გადატანა</string>
+    <string name="folder_none">საქაღალდეში არ არის</string>
+    <string name="folder_default_name">საქაღალდე</string>
+    <string name="folder_empty">ცარიელია — ჩააგდეთ ROM-ები აქ</string>
+    <string name="folder_open">საქაღალდის გახსნა</string>
+    <string name="folder_close">საქაღალდის დახურვა</string>
+    <plurals name="folder_roms">
+        <item quantity="one">%1$d ROM</item>
+        <item quantity="other">%1$d ROM</item>
+    </plurals>
+    <string name="phantom_title">მოჩვენებითი პროცესების მკვლელი</string>
+    <string name="phantom_msg">თქვენს მოწყობილობაზე დეველოპერის პარამეტრებში ჩართული არ არის პარამეტრი „შვილობილი პროცესების შეზღუდვების გამორთვა“. ეს ნიშნავს, რომ ემულატორის გაშვებისას zygote შეწყდება და ემულატორი ვერ ჩაიტვირთება. ამიტომ მისი ჩართვა ძალიან რეკომენდებულია.</string>
+    <string name="phantom_open_dev">დეველოპერის პარამეტრების გახსნა</string>
+    <string name="phantom_ignore">იგნორირება</string>
+    <string name="phantom_never">აღარ შემახსენო</string>
+    <string name="al_title">Activity-ს გამშვები</string>
+    <string name="m_activities">Activity-ს გამშვები</string>
+    <string name="al_search_packages">პაკეტების ძიება</string>
+    <string name="al_search_activities">Activity-ების ძიება</string>
+    <string name="al_no_packages">პაკეტი ვერ მოიძებნა</string>
+    <string name="al_no_activities">Activity ვერ მოიძებნა</string>
+    <string name="al_not_exported">არ არის ექსპორტირებული</string>
+    <string name="al_starting">იწყება %1$s…</string>
+    <string name="catalog_share_rom">%1$s-ის ჩამოტვირთვის ბმულის გაზიარება</string>
+    <string name="catalog_download_checking">ბმული შემოწმდება…</string>
+    <string name="catalog_download_title">ROM-ის ჩამოტვირთვა</string>
+    <string name="catalog_download_failed">ჩამოტვირთვა ვერ მოხერხდა: %1$s</string>
+    <string name="m_battery_old_note">Android-ის ეს ვერსია ბატარეას მხოლოდ გაშვებისას კითხულობს. თქვენ მიერ დაყენებული დონე და დატენვის მდგომარეობა ინახება და გამოიყენება VM-ის შემდეგ გაშვებაზე.</string>
+    <string name="m_netdebug">HTTP დებაგერი</string>
+    <string name="vs_netdebug">HTTP დებაგერი</string>
+    <string name="vs_netdebug_sub">ინახება სტუმრის HTTP და HTTPS მოთხოვნები და შეუძლია უპასუხოს ან შეცვალოს ისინი (მენიუ › HTTP დებაგერი). სტუმრის trust store-ში დებს დებაგის CA-ს. ძალაში შედის შემდეგ სრულ გაშვებაზე.</string>
+    <string name="vs_no_dex2oat">dex2oat-ის გამორთვა (Android 5.0+)</string>
+    <string name="vs_no_dex2oat_sub">აპები და სისტემური კოდი არასოდეს კომპილირდება სტუმარში: dex2oat-ის ყოველი გაშვება ადგილზევე ვარდება. გაფრთხილება: ეს შეიძლება გამოიწვიოს კრაშები, ხარვეზები და სხვა არასასურველი მოქმედებები (აპები უფრო ნელა მუშაობს, ზოგი firmware კომპილაციის გარეშე ვერ ჩაირთვება). ნაგულისხმევად გამორთულია. ძალაში შედის შემდეგ სრულ გაშვებაზე.</string>
+    <string name="vs_skip_perm_wait">ნებართვების კონტროლერის ლოდინის გამოტოვება (Android 10-13)</string>
+    <string name="vs_skip_perm_wait_sub">ARM ტელეფონზე x86 firmware-ისთვის, სადაც ნებართვების კონტროლერი აპი ძალიან ნელა პასუხობს 60 წმ-ში და system_server-ს კლავს (\"Error granting/upgrading runtime permissions\"). უპაჩავს firmware-ის services.jar-ს ისე, რომ ჩართვა არ ელოდება ნაგულისხმევი runtime ნებართვების გაცემას; წინასწარ დაინსტალირებული აპები მაშინ არ იღებენ ამ ნებართვებს ჩართვისას. dex2oat-ს ეკრძალება გაპაჩილი jar-ის ხელახლა კომპილირება. გამორთვა აღადგენს საწყის jar-ს. მოქმედებს შემდეგ სრულ ჩართვაზე.</string>
+    <string name="m_multitask">დავალებების გადართვა</string>
+    <string name="nav_show">Android-ის ღილაკების პანელის ჩვენება</string>
+    <string name="vs_refresh">ეკრანის განახლების სიხშირე</string>
+    <string name="vs_refresh_host">ეს მოწყობილობა</string>
+    <string name="vs_refresh_custom">მიუთითო</string>
+    <string name="vs_refresh_custom_hint">სიხშირე (10–1000)</string>
+    <string name="vs_refresh_sub">სიხშირე, რომელსაც სტუმარი აცხადებს და რომლითაც ხატავს. ამოქმედდება ვირტუალური მანქანის შემდეგ სრულ გაშვებაზე.</string>
+    <string name="vs_refresh_cap">თქვენი ტელეფონის ეკრანი მაქსიმუმ %1$d Hz-ს ამარებს. სტუმარი აცხადებს %2$d Hz-ს, მაგრამ ხატვა მხოლოდ %1$d Hz-ზე შეეძლება.</string>
+    <string name="vs_refresh_needs_gpu">SwiftShader პროცესორზე ხატავს და ვერ იჭერს. შეცვლისთვის ჩართეთ „ტელეფონის GPU”; თორემ სტუმარი 60 Hz-ზე დარჩება.</string>
+    <string name="vs_storage">მეხსიერება</string>
+    <string name="vs_storage_auto">ტელეფონის დისკი</string>
+    <string name="vs_storage_sub">მოცულობა, რომელსაც სტუმარი ხედავს. თავისუფალი ადგილი ყოველთვის ტელეფონის რეალური თავისუფალი ადგილია, დაკავებული = მოცულობა − თავისუფალი, ამიტომ სტუმარს არასოდეს ეუბნებიან, რომ ტელეფონზე მეტის შენახვა შეეძლება. ამოქმედდება სრული გადაგეშვაზე.</string>
+    <string name="vs_storage_type">მეხსიერების ტიპი</string>
+    <string name="vs_storage_type_auto">ნაგულისხმევი</string>
+    <string name="vs_storage_type_sub">ხედავს სტუმარი eMMC-ს თუ UFS-ს (ატრიბუტები და ბლოკ-კვანძები /sys-ში).</string>
+    <string name="vs_soc">სტუმარისათვის დეკლარირებული ჩიპი (SoC)</string>
+    <string name="vs_soc_sub">იწერება /proc/cpuinfo და /sys/devices/soc0-ში, აგრეთვე ro.board.platform (Android-ის ყველა ვერსია) და ro.soc.model / ro.soc.manufacturer (Android 12+) ატრიბუტებში. ბირთვების რაოდენობა და CPU-ს სიხშირეები ამას მიჰყვება. ამოქმედდება სრული გადაგეშვაზე.</string>
+    <string name="vs_soc_default">ნაგულისხმევი (%1$s)</string>
+    <string name="vs_soc_host">ნაგულისხმევი</string>
+    <string name="vs_soc_custom">მიუთითო</string>
+    <string name="vs_soc_preset">მზად ნაკრები</string>
+    <string name="vs_soc_preset_title">აირჩიეთ ჩიპი</string>
+    <string name="vs_soc_search">ძიება (სახელი, მოდელი, GPU)</string>
+    <string name="vs_soc_none">შესაბამისი ჩიპი არ არის.</string>
+    <string name="vs_soc_close">დახურვა</string>
+    <string name="vs_soc_change">სხვა ჩიპის არჩევა…</string>
+    <string name="vs_soc_default_sub">Project Tango პლანშეტის საკუთარი ჩიპი</string>
+    <string name="vs_soc_gpu_off">ტელეფონის GPU გამორთულია, ამიტომ სტუმარი SwiftShader-ით ხატავს და SwiftShader-ს თავის GPU-დ ხედავს, არჩეული ჩიპის მიუხედავად.</string>
+    <string name="vs_soc_gpu_hint">გამოიყენება მხოლოდ ტელეფონის GPU-ს ჩართულობისას. ცარიელი = ტელეფონის ნამდვილი GPU. მუშაობს ყველა ძალაზე; იცვლება მხოლოდ ორი სახელი, არა GPU-ს შესაძლებლობები.</string>
+    <string name="vs_soc_armv8">ARMv8 ბირთვები</string>
+    <string name="vs_soc_armv8_sub">გამორთული: ARMv7 ბირთვები (32-ბიტიანი /proc/cpuinfo განლაგება). ჩართული: ARMv8 ბირთვები (AArch64 64-ბიტიან firmware-ისთვის, ARMv7 თავსებადობა 32-ბიტიანისთვის).</string>
+    <string name="vs_soc_cores">CPU ბირთვები</string>
+    <string name="vs_soc_cores_sub">ერთი სტრიქონი ბირთვების ჯგუფზე, მცირე ბირთვები წინ: count, implementer, variant, part, revision, მაქს. MHz, მინ. MHz (hex 0x-ით ან ათობითი).</string>
+    <string name="vs_soc_cores_bad">არ შეინახა: ყოველ სტრიქონს სჭირდება count, implementer, variant, part, revision და მაქს. MHz (4 სტრიქონამდე, 16 ბირთვი).</string>
+    <string name="vs_soc_features_hint">ცარიელი = ამ ტიპის ბირთვებისთვის ჩვეულებრივი დროშები.</string>
+    <string name="sk_reset_led">LED-ის პოზიციის დაბრუნება</string>
+    <string name="sk_led">LED</string>
+    <string name="nav_hide">Android-ის ღილაკების პანელის დამალვა</string>
+    <string name="vs_gl_trace">GL-გამოძახებების ჟურნალიზაცია (შეცდომების ანგარიშებისთვის)</string>
+    <string name="vs_gl_trace_sub">მეხსიერებაში იჭერს GPU-ხიდის ბოლო 16 000 გამოძახებას GL-შეცდომითა და ყოველი ხატვის მდგომარეობით და ჟურნალების ექსპორტს gl-trace.txt-ად ამატებს. ხატვას ოდნავ აყოვნებს, ამიტომ ჩვეულებრივ გამორთული დატოვეთ. გახსნეთ არასწორად დახატული ეკრანი და შემდეგ ექსპორტირეთ ჟურნალები. ამოქმედდება შემდეგ გაშვებაზე.</string>
+    <string name="vs_folder_share">ფოლდერის გაზიარება</string>
+    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_boot_props">დამატებითი ჩატვირთვის თვისებები</string>
+    <string name="vs_boot_props_sub">ერთი key=value თითო ხაზზე, გადაეცემა სისტემას ჩატვირთვისას, როგორც ტელეფონის bootloader აკეთებს (MIUI მათგან ირჩევს სახელს, რეგიონს, ფონებს და წინასწარ დაყენებულ აპებს). დააკოპირეთ რეალური ტელეფონიდან getprop-ით, მაგ. ro.boot.hwc, ro.boot.hwversion და ro.boot.product.hardware.sku. გამოიყენება შემდეგ ჩატვირთვაზე.</string>
+    <string name="vs_wifi_network_n">ქსელი %1$d</string>
+    <string name="vs_wifi_extra_dup">ეს სახელი უკვე სხვა ქსელს აქვს დაკავებული</string>
+    <string name="vs_wifi_extra_remove">ამოღება</string>
+    <string name="vs_wifi_count">ქსელების რაოდენობა</string>
+    <string name="vs_wifi_count_sub">+ ქსელს დასასრულში დაუმატებს, − ბოლოს ამოიღებს</string>
+    <string name="vs_wifi_security">უსაფრთხოება</string>
+    <string name="vs_wifi_sec_none">არა (ღია)</string>
+    <string name="vs_wifi_secure_sub">8–63 სიმბოლო</string>
+    <string name="vs_wifi_password_need">გამოიყენეთ 8–63 სიმბოლო</string>
+    <string name="vs_wifi_auto">ავტომატური დაკავშირება</string>
+    <string name="vs_wifi_auto_sub">ჩატვირთვისას პირველ ქსელს ირთავს. გამორთული: VM ირთვება Wi-Fi-ის (ინტერნეტის) გარეშე, სანამ მის საკუთარ პარამეტრებში ქსელს არ დაუკავშირდებით. ქსელების ცვლილებები ძალაშია VM-ის მუშაობისას.</string>
+    <string name="vs_wifi_speed">სიჩქარის შეზღუდვა</string>
+    <string name="vs_wifi_speed_hint">მაგ. 50</string>
+    <string name="vs_wifi_speed_none">შეზღუდვის გარეშე</string>
+    <string name="vs_wifi_speed_set">კავშირის სიჩქარე %1$s</string>
+    <string name="vs_wifi_speed_error">შეიყვანეთ რაოდენობა (2000 Gbps-მდე)</string>
+    <string name="vs_ota_needs_base">ეს არის A/B განახლება (payload.bin). ძველი %1$s იმიჯის აღდგენას აპს სჭირდება სრული firmware, რომლიდანაც ეს VM იმპორტირებულია (მის OTA zip ან payload.bin). მხოლოდ იკითხება და განახლებისას თავისუფალი ადგილია საჭირო.</string>
+    <string name="vs_ota_pick_base">საბაზო firmware-ის არჩევა…</string>
+    <string name="vs_ota_base_chosen">საბაზო firmware არჩეულია (შეცვლით — შეხებით)</string>
+    <string name="vs_wifi_band">სიხშირის დიაპაზონი</string>
+    <string name="vs_wifi_standard">Wi-Fi სტანდარტი</string>
+    <string name="ota_auto_title">სისტემის განახლება</string>
+    <string name="ota_auto_preparing">განახლების პაკეტის შემოწმება…</string>
+    <string name="ota_auto_working">განახლების დაყენება… %1$s</string>
+    <string name="ota_auto_failed_title">განახლების დაყენება ვერ მოხერხდა</string>
+    <string name="ota_auto_failed">%1$s\n\nსისტემა უცვლელი დარჩა.</string>
+    <string name="ota_auto_boot">სისტემის გაშვება</string>
+    <string name="ota_auto_recovery">recovery-ის გახსნა</string>
+    <string name="th_brand_other">სხვა ბრენდები</string>
+    <string name="sk_dpi">სიმჭიდროვე (dpi)</string>
+    <string name="sk_dpi_sub">ცარიელი = ავტომატური: რეალური ტელეფონი, რომლის სახელიც ამ skin-ს აქვს, თორემ შეფასება ზომიდან.</string>
+    <string name="sk_dpi_auto">ცარიელი = ავტომატური (ამ ზომისთვის %1$d dpi).</string>
+    <string name="sk_cutout">კამერის ამოჭრა</string>
+    <string name="sk_cutout_none">არა</string>
+    <string name="sk_cutout_notch">ამოჭრა (iPhone X)</string>
+    <string name="sk_cutout_punch_center">შუა ხვრელი (Galaxy S20)</string>
+    <string name="sk_cutout_punch_left">ხვრელი მარცხნივ (Galaxy S10)</string>
+    <string name="sk_cutout_drop">წვეთოვანი notch</string>
+    <string name="sk_overlay_pick">გადაფარვის სურათი…</string>
+    <string name="sk_overlay_remove">გადაფარვის ამოღება</string>
+    <string name="sk_overlay_note">გამჭვირვალე უბნებით PNG, გაჭიმული ამ skin-ის სისტემის ეკრანზე და დახაზული ამოჭრის შემდეგ. მხოლოდ ნახატი: სისტემა კვლავ მთელ ეკრანს ხედავს.</string>
+    <string name="nav_dock">მფრინავი ღილაკების პანელის დოკინგი</string>
+    <string name="vs_sec_emulation">ემულაცია</string>
+    <string name="vs_sec_memory">მეხსიერება</string>
+    <string name="vs_sec_os_behavior">OS-ის ქცევა</string>
+    <string name="vs_sec_hardware">აპარატურა</string>
+    <string name="vs_sec_os_image">OS იმიჯი</string>
+    <string name="vs_sec_input">შეყვანა</string>
+    <string name="vs_sec_debug">დებაგი</string>
+    <string name="vs_vpn">VPN აპები</string>
+    <string name="vs_vpn_sub">სისტემის შიგნით VPN აპს საკუთარი გვირაბის შექმნის საშუალებას აძლევს. გვირაბის მოქმედებისას TCP, UDP და DNS (IPv4 და IPv6) მით გადადიან. გამორთულია, როცა HTTP დებაგერი ჩართულია. გამოიყენება შემდეგ სრულ ჩატვირთვაზე.</string>
+    <string name="vs_wifi_band_24">2.4 GHz</string>
+    <string name="vs_wifi_band_5">5 GHz</string>
+    <string name="vs_wifi_band_dual">2.4 + 5 GHz</string>
+    <string name="vs_wifi_band_6">6 GHz</string>
+    <string name="vs_wifi_std_n">Wi-Fi 4 (802.11n)</string>
+    <string name="vs_wifi_std_ac">Wi-Fi 5 (802.11ac)</string>
+    <string name="vs_wifi_std_ax">Wi-Fi 6 (802.11ax)</string>
+    <string name="vs_wifi_std_be">Wi-Fi 7 (802.11be)</string>
+    <string name="vs_wifi_sec_wpa">WPA/WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa2">WPA2 Personal</string>
+    <string name="vs_wifi_sec_wpa3">WPA3 Personal</string>
+    <string name="vs_wifi_std_auto">ავტომატური</string>
+
+    <string name="setting_btn_export">ექსპორტი…</string>
+
+    <string name="setting_btn_import">იმპორტი…</string>
+
+    <string name="setting_btn_browse">გადათვალიერება…</string>
+
+    <string name="setting_btn_reset">დაბრუნება…</string>
+
+    <string name="vm_export_sub">ამ VM-ის შენახვა ‎.aessvm‎ ფაილად, რომელიც შეიძლება დაამარილო ან გადაიტანო სხვა მოწყობილობაზე. სისტემის, VM-ის პარამეტრებისა და მომხმარებლის მონაცემების შეტანას თქვენ გადაწყვიტავთ.</string>
+
+    <string name="vm_import_settings_sub">VM-ის პარამეტრების ჩატვირთვა ‎.aessvm‎ ფაილიდან ამ VM-ში. ამ VM-ის პროშივკა და მონაცემები არ იცვლება.</string>
+
+    <string name="vmf_browse_sub">ამ VM-ის შიგნით არსებული ფაილების გადათვალიერება. კოპირება თქვენს მოწყობილობაზე, ფაილების დამატება მოწყობილობიდან და ფაილებისა და ქაღალდების შექმნა, გადასახელება ან წაშლა.</string>
+
+    <string name="vm_reset_sub">სამუდამოდ იშლება სტუმრის აპები, ანგარიშები, პარამეტრები და შიდა მონაცემები (‎/data‎ და ‎/cache‎). პროშივკა, VM-ის პარამეტრები და საერთო SD ბარათის ქაღალდი რჩება. თავიდან გამორთეთ VM.</string>
+
+    <string name="vmf_import_host">ფაილების იმპორტი მოწყობილობიდან</string>
+
+    <string name="vmf_importing">ფაილების იმპორტი…</string>
+
+    <string name="vmf_import_destination">ფაილები კოპირედებიან VM-ში ‎/data/local/tmp‎-ში. თავიდან შეწყვიტეთ ყველა მიმდინარე VM.</string>
+
+    <string name="vmf_import_done">იმპორტირებულია %1$d ფაილი.</string>
+
+    <string name="vs_skin">ეკრანის სკინი</string>
+
+    <string name="vs_skin_default">ლռելայն სკინი: %1$s</string>
+
+    <string name="vs_skin_size">სტუმრის ლռելայն ეკრანი: %1$d×%2$d</string>
+
+    <string name="vs_resolution_skin_size">სკინის რეზოლუცია (%1$d×%2$d)</string>
+
+    <string name="vs_resolution_skin_none">სკინის რეზოლუცია (ეს სკინი არ აღნიშნავს)</string>
+
+    <string name="th_vm_title">სკინი ამ VM-ისთვის</string>
+
+    <string name="th_vm_sub">ამ VM-ისთვის მოწყობილობის სკინი შეარჩიეთ, ან დატოვეთ ლռելայն. სკინი სტუმრის ეკრანს ადგენს იმ ტელეფონის ან პლანშეტის რეზოლუციაზე, რომელსაც წარმოადგენს.</string>
+
+    <string name="th_vm_default">ლռելայն სკინი</string>
+
+    <string name="th_vm_default_sub">ახლა: %1$s (აპის პარამეტრებში შეარჩიეთ)</string>
+
+    <string name="th_default_hint">ეს ყოველი VM-ის ლռելայն სკინია; VM-ს შეიძლება თავის პარამეტრებში საკუთარი სკინი ჰქონდეს. ყოველი სკინი აღნიშნავს იმ რეალური მოწყობილობის სტუმრის ეკრანის ზომას, რომელსაც წარმოადგენს.</string>
+
+    <string name="vi_mouse">მაუსი</string>
+
+    <string name="vi_mouse_sub">ემულირებული ტაჩპედი ცვლის სენსორულ ეკრანს: ეკრანი მაუსის ხალიჩად იქცევა. ამოქმედდება შემდეგ სრულ ჩატვირთვაზე.</string>
+
+    <string name="vi_keyboard_sub">ემულირებული ტექნიკური კლავიატურა და კლავიატურის ღილაკი (ან სკინის მიერ დახატული ღილაკები). შეხება და მაუსი იგივე რჩება. ამოქმედდება შემდეგ სრულ ჩატვირთვაზე.</string>
+
+    <string name="sk_key_mode">ეკრანის რეჟიმის შეცვლა</string>
+
+    <string name="sk_key_mode_short">რეჟიმი</string>
+
+    <string name="sk_key_spen">S-Pen გადამრთველი</string>
+
+    <string name="sk_key_spen_short">S-Pen</string>
+
+    <string name="sk_key_spen_button">S-Pen გვერდითი ღილაკი</string>
+
+    <string name="sk_key_spen_button_short">კალმის ღილაკი</string>
+
+    <string name="sk_keys_keyboard">კლავიატურის ღილაკები</string>
+
+    <string name="sk_keys_keypad">ციფრული კლავიატურის ღილაკები</string>
+
+    <string name="sk_keys_gamepad">გეიმპადის ღილაკები (Xperia Play)</string>
+
+    <string name="sk_keys_back">უკან</string>
+
+    <string name="sk_mode_n">რეჟიმი %1$d</string>
+
+    <string name="sk_mode_add">მეორე ეკრანის რეჟიმის დამატება</string>
+
+    <string name="sk_mode_remove">მეორე ეკრანის რეჟიმის წაშლა</string>
+
+    <string name="sk_pad_sub">შეარჩიეთ ღილაკი, შემდეგ სურათზე ყვითელი ჩარჩო გადაიყვანეთ მასზე. მუშაობს, სანამ ეს შეყვანის მეთოდი ჩართულია მოწყობილობის პარამეტრებში; მისი მიფრინავი ფანჯარა არ იხსნება.</string>
+
+    <string name="sk_help">დახმარება</string>
+
+    <string name="sk_help_next">შემდეგი</string>
+
+    <string name="sk_help_done">დასრულდა</string>
+
+    <string name="sk_help_skip">გამოტოვება</string>
+
+    <string name="sk_help_page">%1$d / %2$d</string>
+
+    <string name="sk_help_1_t">1. დამატებით ტელეფონის სურათი</string>
+
+    <string name="sk_help_2_t">2. ეკრანის მორგუება</string>
+
+    <string name="sk_help_3_t">3. რეზოლუცია და სიხშირე</string>
+
+    <string name="sk_help_4_t">4. ღილაკები სურათზე</string>
+
+    <string name="sk_help_5_t">5. LED, ამოკვეთა და სტილი</string>
+
+    <string name="sk_help_6_t">6. მეორე ეკრანის რეჟიმი (სურვილისამებრ)</string>
+
+    <string name="sk_help_1">შეეხეთ "ახალი PNG-ის დამატებას" (ქვემოთ მარჯვნივ) და აირჩიეთ ტელეფონის სურათი. გამჭვირვალე ეკრანის PNG საუკეთესოა. აპლიკაცია თავად ცდილობს ეკრანის პოვნას.</string>
+
+    <string name="sk_help_2">ლურჯი არე არის ადგილი, სადაც სტუმრის ეკრანი ჩანს. გადაათრიეთ გადასაადგილებლად, გადაათრიეთ კუთხის თეთრი წერტილი ზომის შესაცვლელად. ⋮ მენიუს "ეკრანის ავტომატური ძებნა" კვლავ ცდილობს.</string>
+
+    <string name="sk_help_3">შეეხეთ "რეზოლუციის შერჩევას" (ქვემოთ მარცხნივ) და დააყენეთ სურათზე არსებული ტელეფონის ეკრანის ზომა და dpi. ლურჯი არე ინარჩუნებს ამ ფორმას ზომის შეცვლისას. ავტომატური მნიშვნელობისთვის dpi ცარიელი დატოვეთ.</string>
+
+    <string name="fb_title_save">ქაღალდში შენახვა</string>
+
+    <string name="fb_file_name">ფაილის სახელი</string>
+
+    <string name="fb_replace_title">ფაილი შეიცვალოს?</string>
+
+    <string name="fb_replace_text">%1$s უკვე არსებობს ამ ქაღალდში. შეიცვალოს?</string>
+
+    <string name="fb_replace">შეცვლა</string>
+
+    <string name="fb_not_writable">ამ ქაღალდში ჩაწერა შეუძლებელია. შეარჩიეთ სხვა.</string>
+
+    <string name="fb_search_truncated">ჩანს პირველი %1$d დამთხვევა. ძებნის შეწვირტავდებად მეტი სახელი დაწერეთ.</string>
+
+    <string name="m_install_app">აპლიკაციის დაყენება ტელეფონიდან…</string>
+
+    <string name="m_install_app_sub">კოპირეთ ამ ტელეფონზე უკვე დაყენებული აპლიკაციის APK სისტემაში და დააყენეთ იგი.</string>
+
+    <string name="m_install_app_title">შეარჩიეთ აპლიკაცია ამ ტელეფონიდან</string>
+
+    <string name="m_install_app_search">აპლიკაციების ძებნა</string>
+
+    <string name="m_install_app_empty">აპლიკაციები ვერ იპოვნა</string>
+
+    <string name="m_install_app_done">%1$s დაყენდა</string>
+
+    <string name="m_install_app_start">%1$s ინსტალირდება…</string>
+
+    <string name="m_install_app_no_apk">ამ აპლიკაციის APK ვერ იკითხება</string>
+
+    <string name="m_install_obb">თამაშის მონაცემების კოპირება…</string>
+
+    <string name="m_install_bundle_empty">ამ ფაილში დასაყენებელი APK არ არის</string>
+
+    <string name="m_install_bundle_needs_api21">ეს ფაილი რამდენიმე APK-ადაა გაყოფილი და Android 5.0 ან უფრო ახალს მოითხოვს</string>
+
+    <string name="m_install_abi_hint">აპლიკაციის ნატიური ბიბლიოთეკები (%1$s) არ შეესაბამება ამ სისტემას, ამიტომ ის შეიძლება არ იმუშავოს.</string>
+
+    <string name="catalog_search">ROM-ების ძებნა</string>
+
+    <string name="catalog_search_hint">სახელი, ვერსია, ავტორი, აღწერა</string>
+
+    <string name="catalog_search_close">ძებნის დახურვა</string>
+
+    <string name="catalog_search_clear">ძებნის გასუფთავება</string>
+
+    <string name="catalog_search_empty">ძებნას ROM არ შეესაბამება.</string>
+
+    <string name="vmf_add_from_device">ფაილის დამატება მოწყობილობიდან</string>
+
+    <string name="vmf_replace_from_device">შეცვლა მოწყობილობიდან</string>
+
+    <string name="vmf_replace_confirm_title">ფაილი შეიცვალოს?</string>
+
+    <string name="vmf_replace_confirm">VM-ში «%1$s» შეიცვალოს მოწყობილობიდან «%2$s»-ით? ძველი შინაარსი დაიკარგება.</string>
+
+    <string name="vmf_result_added">დამატებულია: %1$d. დაკავებულ სახელს ნომერი მიეცა.</string>
+
+    <string name="vmf_result_replaced">«%1$s» შეიცვალა.</string>
+
+    <string name="vmf_working_add">დამატება…</string>
+
+    <string name="vmf_working_replace">შეცვლა…</string>
+
+    <string name="sk_help_6">⋮ მენიუს "მეორე ეკრანის რეჟიმის დამატება" სკინს სხვა იერსახეს აძლევს, მაგალითად გამოწეულ კლავიატურას ან გახსნილ დაკეცილ მოწყობილობას. ჩიპებით გადადით რეჟიმ 1-სა და რეჟიმ 2-ს შორის, რომ ყოველი დაარედაქტიროთ, და ყოველს დაუმატეთ "ეკრანის რეჟიმის შეცვლა" ღილაკი, რომ VM-მ გადაცემა შესძლოს. დასრულებისას შეეხეთ შენახვას. ეს დახმარება ყოველთვის ზევით ? -ის უკანაა.</string>
+
+    <string name="vmf_replace_not_file">შეცვლა შესაძლებელია მხოლოდ ჩვეულებრივი ფაილისა.</string>
+
+    <string name="vi_xperia_play_sub">Xperia Play-ის სლაიდერის გადამრთველს რეგისტრაციას აკეთებს სტუმარში და ნავიგაციის პანელზე ღილაკს ამატებს, რომელიც ციფრულ კლავიატურას ამოძრაობს და შემოისვრის. ამოღებულ მდგომარეობაში მიფრინავი გეიმპადი თავის ღილაკებს სტუმარს აგზავნის და პროშივკა სლაიდერს ღიად ხედავს (ეკრანის ბლოკირება გვერდდა). ანალოგური touchpad-ები არ ემულირდებიან. მხოლოდ R800-ისთვის; საჭიროა VM-ის სრული გადატვირთვა.</string>
+
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d შედეგი</item>
+        <item quantity="other">%d შედეგი</item>
+    </plurals>
+
+    <string name="sk_help_4">⋮ მენიუდან შეარჩიეთ "ტექნიკური ღილაკის დამატება": Back, Home, კლავიატურა, ციფრული კლავიატურა, გეიმპადი ან S-Pen გადამრთველი. ეკრანის ქვეშ ჩნდება ყვითელი ჩარჩო: გადაათრიეთ იგი სურათზე არსებულ ღილაკზე და შეცვალეთ ზომა. ამ ადგილის შეხება VM-ში ღილაკს აჭერს და მისი მიფრინავი ფანჯარა არ ჩანს. შეეხეთ ჩარჩოს ასარჩევად, შემდეგ "შერჩეული ღილაკის წაშლა".</string>
+
+    <string name="sk_help_5">გადაათრიეთ წითელი LED წერტილი იქ, სადაც ტელეფონის შეტყობინების შუქია. სლაიდერების ხატულა (ქვემოთ მარჯვნივ) ხსნის ფერებს, ეკრანის კუთხეებს, კამერის ამოკვეთას და გადაფარვის სურათს.</string>
+
+    <string name="vi_xperia_play">Xperia Play-ის სლაიდერი და გეიმპადი</string>
+
+    <string name="vi_xperia_play_toggle">Xperia Play-ის გეიმპადის გამოწევა</string>
+
+    <string name="vi_xperia_play_title">Xperia Play</string>
+    <string name="vs_vulkan">Vulkan-ის რენდერერი</string>
+    <string name="vs_vulkan_sub">Android 7.0+ 64-ბიტიან სტუმრებს აძლევს Vulkan 1.0 დრაივერს, რომელიც ტელეფონის GPU-ზე მუშაობს. ექსპერიმენტული: ჯერ არ არის გამოცდილი რეალურ ტელეფონზე. ძალაში შედის შემდეგი გაშვებისას.</string>
+    <string name="vs_wifi_emulated_ssid_sub">მაქსიმუმ 32 UTF-16 ერთეული, ან 96 UTF-8 ბაიტი ზოგიერთი Unicode სახელისთვის</string>
+    <string name="m_sms_sender_hint">შეიყვანეთ ტელეფონის ნომერი ან გამგზავნის სახელი. მოდემის ლიმიტს გადამეტებული სახელები პირდაპირ სტუმრის შემოსულებში ხვდება.</string>
+    <string name="m_sms_inbox_saved">SMS დაემატა სტუმრის შემოსულებში</string>
+    <string name="vs_sd">SD ბარათი</string>
+    <string name="vs_sd_off">გამორთულია (მხოლოდ გაზიარებული საქაღალდე)</string>
+    <string name="vs_sd_dir">ჰოსტის საქაღალდე</string>
+    <string name="vs_sd_img">დისკის სურათი (.img)</string>
+    <string name="vs_sd_sub">თქვენ მიერ არჩეული ზომის მეხსიერების ბარათი, რომლის უკან ტელეფონის საქაღალდეა (ნაგულისხმევი AEmuPlus-SD ტელეფონის მეხსიერებაში). თავისუფალი ადგილი არასოდეს აღემატება იმას, რაც ტელეფონს რეალურად აქვს, ხოლო გამოყენებული = ზომა − თავისუფალი: როცა ტელეფონში 256 GB-დან 254 დაკავებულია, 16 GB ბარათი აჩვენებს 16-დან 14 GB გამოყენებულს. ძალაში შედის VM-ის სრული გადატვირთვის შემდეგ.</string>
+    <string name="vs_sd_dir_label">საქაღალდე ტელეფონში</string>
+    <string name="vs_sd_size">ბარათის ზომა</string>
+    <string name="vs_sd_custom">მორგებული</string>
+    <string name="vs_sd_custom_hint">მორგებული ზომა (GB)</string>
+    <string name="vs_sd_brand">ბარათის ბრენდი</string>
+    <string name="vs_sd_brand_sub">მწარმოებელი, რომელსაც ბარათი აცხადებს (მწარმოებლის id, OEM id და პროდუქტის სახელი /sys-ში).</string>
+    <string name="vs_sd_kind">ბარათის ტიპი</string>
+    <string name="vs_sd_kind_auto">ზომის მიხედვით</string>
+    <string name="vs_sd_kind_sub">SD, SDHC ან SDXC. ზომის მიხედვით: SD 2 GB-მდე, SDHC 32 GB-მდე, SDXC — ზემოთ.</string>
+    <string name="vs_camera_custom">კამერის მორგებული მახასიათებლები</string>
+    <string name="vs_camera_custom_sub">გამორთულია: ყველაფერი, რასაც ტელეფონის კამერები გვთავაზობს, გადაეცემა. ჩართულია: მიუთითეთ თითოეული კამერა ქვემოთ. ტელეფონის მნიშვნელობაზე დაბალი მნიშვნელობა გამოცხადდება და ნაკლებს იძლევა; მასზე მაღალი გამოცხადდება როგორც მითითებულია და იძლევა მაქსიმუმს, რასაც ტელეფონი შეძლებს. ცარიელი = ტელეფონის საკუთარი.</string>
+    <string name="vs_camera_none">ჰოსტის კამერა ვერ მოიძებნა (ან კამერის ნებართვა ჯერ არ არის მიცემული)</string>
+    <string name="vs_camera_rear">უკანა</string>
+    <string name="vs_camera_front">წინა</string>
+    <string name="vs_camera_summary">ფოტოები %1$s მგპ-მდე (%2$s), გადახედვა %3$s, ვიდეო %4$s, %5$d fps, მასშტაბი %6$.1f×-მდე</string>
+    <string name="vs_camera_photo">ფოტოს ზომა (მდე)</string>
+    <string name="vs_camera_preview">გადახედვის ზომა</string>
+    <string name="vs_camera_video">ვიდეოს ზომა</string>
+    <string name="vs_camera_fps">კადრების სიხშირე (მდე)</string>
+    <string name="vs_camera_zoom">მასშტაბი (მდე)</string>
+    <string name="vs_camera_host_auto">ჰოსტი (ავტო)</string>
+    <string name="vs_camera_same_preview">გადახედვის მსგავსად</string>
+    <string name="vs_camera_host_value">ჰოსტი: %1$s</string>
+    <string name="vs_camera_modules">კამერის მოდულები</string>
+    <string name="vs_camera_lens">კამერა %1$d · %2$s (ჰოსტის ობიექტივი %3$s)</string>
+    <string name="vs_camera_gives">(ტელეფონი იძლევა %1$s)</string>
+    <string name="vs_camera_custom_value">მორგებული</string>
+    <string name="vs_camera_host_details">ტელეფონის კამერა</string>
+    <string name="vs_camera_d_res">რეზოლუცია %1$s მგპ · მაქს. რეზოლუცია %2$s მგპ</string>
+    <string name="vs_camera_d_aperture">დიაფრაგმა f/%1$s</string>
+    <string name="vs_camera_d_focal">ფოკუსური მანძილი %1$s მმ (35 მმ ექვივალენტი %2$s მმ)</string>
+    <string name="vs_camera_d_sensor">სენსორი %1$s × %2$s მმ, დიაგონალი %3$s მმ, პიქსელი ~%4$s µm</string>
+    <string name="vs_camera_d_view">ხედვის კუთხე %1$s° (D), %2$s° (H) · მოჭრის კოეფიციენტი %3$s×</string>
+    <string name="vs_camera_d_focus">ფოკუსირების რეჟიმები: %1$s</string>
+    <string name="vs_camera_d_zoom">მასშტაბი %1$s×-მდე</string>
+    <string name="vs_camera_d_iso">ISO %1$d–%2$d</string>
+    <string name="vs_camera_d_misc">ფერის ფილტრი %1$s · ორიენტაცია %2$d° · ფლეში %3$s</string>
+    <string name="vs_camera_d_video">ვიდეო %1$s-მდე</string>
+    <string name="vs_camera_d_level">Camera2 დონე: %1$s</string>
+    <string name="vs_camera_d_formats">გადაეცემა სტუმარს: %1$s</string>
+    <string name="vs_camera_d_formats_host">მხოლოდ ტელეფონში (ჯერ არ გადაეცემა): %1$s</string>
+    <string name="vs_camera_yes">დიახ</string>
+    <string name="vs_camera_no">არა</string>
+    <string name="vs_camera_aperture">დიაფრაგმა (f-რიცხვი)</string>
+    <string name="vs_camera_focal">ფოკუსური მანძილი (მმ)</string>
+    <string name="vs_camera_sensor_w">სენსორის სიგანე (მმ)</string>
+    <string name="vs_camera_iso_min">ISO, ყველაზე დაბალი</string>
+    <string name="vs_camera_iso_max">ISO, ყველაზე მაღალი</string>
+    <string name="vs_camera_cfa">ფერის ფილტრი</string>
+    <string name="vs_camera_orientation">სენსორის ორიენტაცია</string>
+    <string name="vs_camera_flash">ფლეში</string>
+    <string name="vs_camera_level">გამოცხადებული Camera2 აპარატურული დონე</string>
+    <string name="vs_camera_level_auto">რას უჭერს მხარს ეს კამერა (limited)</string>
+    <string name="vs_camera_focus_modes">ფოკუსირების რეჟიმები</string>
+    <string name="vs_fingerprint">თითის ანაბეჭდის სენსორი</string>
+    <string name="vs_fingerprint_sub">სტუმარში ახდენს თითის ანაბეჭდის სენსორის ემულაციას BiometricPrompt-ისა და FingerprintManager-ის აპებისთვის.</string>
+    <string name="m_fingerprint">თითის ანაბეჭდის სენსორი</string>
+    <string name="m_fingerprint_hint">სიმულაცია თითის ანაბეჭდის სენსორზე შეხებისა ბიომეტრიული ავთენტიფიკაციისთვის სტუმრის აპებში.</string>
+    <string name="m_fingerprint_id">თითის ID</string>
+    <string name="m_fingerprint_match">შეხება (დამთხვევა)</string>
+    <string name="m_fingerprint_reject">შეხება (უარყოფა)</string>
+    <string name="m_fingerprint_enroll">თითის რეგისტრაცია</string>
+    <string name="m_fingerprint_remove">თითის ანაბეჭდების გასუფთავება</string>
+    <string name="m_fingerprint_match_sent">გაიგზავნა დამთხვევის შეხება თითისთვის %1$d</string>
+    <string name="m_fingerprint_reject_sent">გაიგზავნა უცნობი შეხების მოვლენა</string>
+    <string name="m_fingerprint_enrolled">თითი %1$d დარეგისტრირდა</string>
+    <string name="m_fingerprint_removed">თითი %1$d გასუფთავდა</string>
+    <string name="vs_scale_1x">1× პიქსელური მასშტაბირება</string>
+    <string name="vs_scale_1x_sub">აჩვენებს VM-ს მის კონფიგურირებულ პიქსელურ ზომაში (1:1 ფიზიკური პიქსელები) გაწელვის გარეშე, პატარავდება მხოლოდ თუ ფანჯარა უფრო პატარაა. უგულებელყოფილია, სანამ მოწყობილობის სკინი აქტიურია.</string>
+    <string name="m_fold_screen">ეკრანის დაკეცვა</string>
+    <string name="m_fold_title">დასაკეცი ეკრანის პოზიცია</string>
+    <string name="m_fold_unfolded">გაშლილი (Flat)</string>
+    <string name="m_fold_half">ნახევრად გახსნილი (Flex)</string>
+    <string name="m_fold_closed">დაკეცილი (Closed)</string>
+    <string name="m_fold_simulated">დასაკეცი ეკრანის პოზიცია: %1$s</string>
+    <string name="sk_hide_led">LED-ის დამალვა</string>
+    <string name="sk_show_led">LED-ის ჩვენება</string>
+    <string name="vs_sec_all">ყველა</string>
+    <string name="vs_expand">მენიუს გაშლა</string>
+    <string name="vs_contract">მენიუს ჩაკეცვა</string>
+    <string name="vs_resize">გადაათრიეთ ფანჯრის ზომის შესაცვლელად</string>
+    <string name="vs_columns">სვეტები</string>
+    <string name="vs_col_auto">ავტო</string>
+    <string name="vs_col_n">%1$d სვეტი</string>
+    <string name="m_gps">GPS მმართველი</string>
+    <string name="vs_gps">ემულირებული GPS</string>
+    <string name="vs_gps_sub">სტუმარს აძლევს GPS მიმღებს და ⋮ მენიუში ამატებს GPS მმართველს: შეიყვანეთ კოორდინატები, აირჩიეთ წერტილი რუკაზე ან მიეცით პოზიციას მოძრაობის საშუალება, სანამ VM მუშაობს. აპები იღებენ რეალურ GPS პოზიციას თანამგზავრებითა და NMEA-თი, არა ყალბ მდებარეობას. თუ ისინი იტყობინებიან, რომ GPS არ არის, ჩართეთ მდებარეობა სტუმარში. Android 1.0–17.</string>
+    <string name="gps_guest_linked">სტუმრის GPS მიმღები დაკავშირებულია.</string>
+    <string name="gps_guest_waiting">ველოდებით სტუმრის GPS მიმღებს (ის უკავშირდება სტუმრის ჩატვირთვის შემდეგ).</string>
+    <string name="gps_now">სტუმარი არის აქ: %1$s</string>
+    <string name="gps_lat">განედი</string>
+    <string name="gps_lon">გრძედი</string>
+    <string name="gps_alt">სიმაღლე (მ)</string>
+    <string name="gps_acc">სიზუსტე (მ)</string>
+    <string name="gps_apply">პოზიციის დაყენება</string>
+    <string name="gps_map">არჩევა რუკაზე</string>
+    <string name="gps_paste">ჩასმა</string>
+    <string name="gps_paste_bad">გაცვლის ბუფერში კოორდინატები არ არის. გამოიყენეთ „განედი, გრძედი“, გრადუსი-წუთი-წამი ან რუკის ბმული.</string>
+    <string name="gps_places">ადგილები</string>
+    <string name="gps_signal">GPS სიგნალი</string>
+    <string name="gps_signal_sub">გამორთულია: სტუმარი პოზიციას ვერ იღებს, როგორც გვირაბში ან სარდაფში.</string>
+    <string name="gps_move">მოძრაობა</string>
+    <string name="gps_heading">მიმართულება (°, 0 = ჩრდილოეთი)</string>
+    <string name="gps_start">დაწყება</string>
+    <string name="gps_stop">შეჩერება</string>
+    <string name="gps_moving">მოძრაობს: მიმართულება %1$d°, %2$s კმ/სთ</string>
+    <string name="gps_pace_walk">ფეხით</string>
+    <string name="gps_pace_run">სირბილი</string>
+    <string name="gps_pace_bike">ველოსიპედი</string>
+    <string name="gps_pace_city">ქალაქი</string>
+    <string name="gps_pace_highway">ავტომაგისტრალი</string>
+    <string name="gps_pace_train">მატარებელი</string>
+    <string name="gps_err_range">განედი უნდა იყოს −90…90, გრძედი −180…180, სიზუსტე 0…5000 მ, სიმაღლე — რიცხვი ან ცარიელი.</string>
+    <string name="gps_err_heading">მიმართულება არის რიცხვი 0-დან 360-მდე.</string>
+    <string name="gps_log">აქტივობა</string>
+    <string name="gps_log_empty">ჯერ არაფერია.</string>
+    <string name="gps_copy">კოპირება</string>
+    <string name="gps_clear">გასუფთავება</string>
+    <string name="gps_log_typed">პოზიცია შეყვანილია</string>
+    <string name="gps_log_map">არჩეულია რუკაზე</string>
+    <string name="gps_map_title">აირჩიეთ მდებარეობა</string>
+    <string name="gps_map_hint">შეეხეთ რუკას ქინძისთავის დასასმელად. ლურჯი: სადაც სტუმარია.</string>
+    <string name="gps_map_picked">ქინძისთავი აქ: %1$s</string>
+    <string name="gps_map_use">ამ მდებარეობის გამოყენება</string>
+    <string name="gps_map_online">ქუჩების რუკა</string>
+    <string name="gps_map_attr_online">© OpenStreetMap-ის კონტრიბუტორები. ფილები ტელეფონზე იკეშება; კონტურები ოფლაინ მუშაობს.</string>
+    <string name="gps_map_attr_offline">ოფლაინ კონტურები: Natural Earth (საჯარო დომენი). დეტალებისთვის ჩართეთ ქუჩების რუკა.</string>
+    <string name="m_nfc">NFC მმართველი</string>
+    <string name="vs_nfc">ემულირებული NFC</string>
+    <string name="vs_nfc_sub">სტუმარს აძლევს NFC ადაპტერს და ⋮ მენიუში ამატებს NFC მმართველს: მიაწოდეთ მას ვირტუალური ტეგები ან ტელეფონის საკუთარი მკითხველი. Android 4.4–13. გამოიყენება შემდეგი სრული ჩატვირთვისას.</string>
+    <string name="nfc_mode_emulated">ემულირებული</string>
+    <string name="nfc_mode_host">ტელეფონის NFC</string>
+    <string name="nfc_mode_emulated_hint">შეადგინეთ ვირტუალური ტეგი, დადეთ სტუმრის წინ და უყურეთ, რას უშვრება მას სტუმარი.</string>
+    <string name="nfc_mode_host_hint">რეალური ტეგი მიადეთ ტელეფონის უკანა მხარეს; სტუმარი კითხულობს, წერს და ურთიერთობს ამ ტეგთან.</string>
+    <string name="nfc_guest_linked">სტუმრის NFC სერვისი დაკავშირებულია.</string>
+    <string name="nfc_guest_waiting">ველოდებით სტუმრის NFC სერვისს (ის სისტემასთან ერთად იწყება).</string>
+    <string name="nfc_guest_adapter">NFC ჩართულია სტუმარში</string>
+    <string name="nfc_host_none">ამ ტელეფონს NFC მკითხველი არ აქვს.</string>
+    <string name="nfc_host_off">NFC გამორთულია ტელეფონში.</string>
+    <string name="nfc_host_on">ტელეფონის NFC ჩართულია: ტეგები იკითხება, სანამ ეს ფანჯარა ღიაა.</string>
+    <string name="nfc_open_settings">NFC-ის პარამეტრების გახსნა</string>
+    <string name="nfc_allow_writes">სტუმარს ტელეფონის ტეგებზე ჩაწერის უფლების მიცემა</string>
+    <string name="nfc_allow_writes_sub">ნაგულისხმევად გამორთულია: სტუმრის აპს შეუძლია რეალური ბარათის გადაწერა. ტეგის მხოლოდ წასაკითხად გადაქცევა არასოდეს არის დაშვებული.</string>
+    <string name="nfc_tag_type">ტეგი</string>
+    <string name="nfc_kind_ntag">NTAG215 (ტიპი 2)</string>
+    <string name="nfc_kind_type4">ტიპი 4</string>
+    <string name="nfc_kind_isodep">ISO-DEP ბარათი</string>
+    <string name="nfc_kind_blank">ცარიელი</string>
+    <string name="nfc_c_text">ტექსტი</string>
+    <string name="nfc_c_url">URL</string>
+    <string name="nfc_c_mime">MIME ტიპი</string>
+    <string name="nfc_c_payload">დატვირთვა</string>
+    <string name="nfc_c_hex">დაუმუშავებელი NDEF (hex)</string>
+    <string name="nfc_aar">Android აპის ჩანაწერი (პაკეტი)</string>
+    <string name="nfc_aar_hint">არასავალდებულო: ტეგის წაკითხვისას Android ამ აპს ხსნის</string>
+    <string name="nfc_script">APDU სკრიპტი</string>
+    <string name="nfc_script_hint">ბრძანების პრეფიქსი = პასუხი, hex, თითო ხაზზე ერთი; * პასუხობს ყველა დანარჩენს</string>
+    <string name="nfc_uid">UID (hex)</string>
+    <string name="nfc_uid_hint">დატოვეთ ცარიელი შემთხვევითისთვის</string>
+    <string name="nfc_err_hex">ეს hex არ არის სწორი NDEF შეტყობინება.</string>
+    <string name="nfc_err_uid">UID უნდა იყოს %1$d ბაიტი hex.</string>
+    <string name="nfc_tap">შეხება</string>
+    <string name="nfc_hold">დაჭერა</string>
+    <string name="nfc_remove">ტეგის მოშორება</string>
+    <string name="nfc_beam_out">Beam: სტუმრისთვის გაგზავნის თხოვნა</string>
+    <string name="nfc_beam_in">Beam: სტუმრისთვის გაგზავნა</string>
+    <string name="nfc_in_range">დიაპაზონშია: %1$s, UID %2$s</string>
+    <string name="nfc_log">აქტივობა</string>
+    <string name="nfc_log_empty">ჯერ არაფერია. სტუმრის გამოტანა (რას წერს, აგზავნის ან ეკითხება ტეგს) აქ გამოჩნდება.</string>
+    <string name="nfc_copy">კოპირება</string>
+    <string name="nfc_clear">გასუფთავება</string>
+</resources>

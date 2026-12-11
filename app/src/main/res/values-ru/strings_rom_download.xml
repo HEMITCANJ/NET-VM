@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rom_dl_busy">Уже идёт другая загрузка.</string>
+    <string name="rom_dl_cannot_start">Не удалось запустить загрузку в фоне.</string>
+    <string name="rom_dl_channel">Загрузка ROM</string>
+    <string name="rom_dl_channel_done">Загрузка ROM завершена</string>
+    <string name="rom_dl_done">ROM загружен</string>
+    <string name="rom_dl_done_text">Нажмите, чтобы импортировать %1$s</string>
+    <string name="rom_dl_failed">Ошибка загрузки ROM</string>
+    <string name="rom_dl_hide">Скрыть</string>
+    <string name="rom_dl_page">Ссылка на скачивание</string>
+    <string name="rom_dl_page_text">Это ссылка на веб-страницу. Нажмите, чтобы открыть её в браузере.</string>
+    <string name="catalog_search">Поиск ROM</string>
+    <string name="catalog_search_hint">Название, версия, автор, описание</string>
+    <string name="catalog_search_close">Закрыть поиск</string>
+    <string name="catalog_search_clear">Очистить поиск</string>
+    <string name="catalog_search_empty">По вашему запросу ROM не найдены.</string>
+    <plurals name="catalog_search_results">
+        <item quantity="one">%d результат</item>
+        <item quantity="few">%d результата</item>
+        <item quantity="many">%d результатов</item>
+        <item quantity="other">%d результата</item>
+    </plurals>
+</resources>

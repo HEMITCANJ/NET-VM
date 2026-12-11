@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vmf_browse">Огляд файлів ВМ</string>
+    <string name="vmf_unreadable">Цю теку не можна прочитати.</string>
+    <string name="vmf_readonly_folder">Лише для читання: ця тека не входить до власних файлів ВМ. Можна дивитися й копіювати, але не змінювати.</string>
+    <string name="vmf_link">Посилання</string>
+    <string name="vmf_no_folders">Тут немає тек</string>
+    <string name="vmf_preview_failed">Цей файл не можна прочитати.</string>
+    <string name="vmf_preview_truncated">Показано перші %1$s із %2$s</string>
+    <string name="vmf_copy">Копіювати</string>
+    <string name="vmf_copy_to">Копіювати до</string>
+    <string name="vmf_copy_to_vm">Інше місце в цій ВМ</string>
+    <string name="vmf_copy_to_device">За межі ВМ (пам’ять пристрою)</string>
+    <string name="vmf_copy_here">Копіювати сюди</string>
+    <string name="vmf_new_folder">Нова тека</string>
+    <string name="vmf_folder_name">Назва теки</string>
+    <string name="vmf_create">Створити</string>
+    <string name="vmf_new_name">Нова назва</string>
+    <string name="vmf_delete_one">Видалити «%1$s»? Цю дію не можна скасувати.</string>
+    <string name="vmf_delete_many">Видалити елементи (%1$d)? Цю дію не можна скасувати.</string>
+    <string name="vmf_delete_core">Це важлива частина ВМ (розділ або образ). Без неї ВМ може більше не запускатися.</string>
+    <string name="vmf_working_copy">Копіювання…</string>
+    <string name="vmf_working_delete">Видалення…</string>
+    <string name="vmf_working_rename">Перейменування…</string>
+    <string name="vmf_result_copied">Скопійовано: %1$d</string>
+    <string name="vmf_result_copied_skipped">Скопійовано: %1$d. Пропущено: %2$d (посилання за межі ВМ, сокети тощо).</string>
+    <string name="vmf_result_deleted">Видалено: %1$d</string>
+    <string name="vmf_failed">Помилка: %1$s</string>
+    <string name="vmf_readonly">Цей елемент не входить до власних файлів ВМ, тому його не можна змінити тут.</string>
+    <string name="vmf_protected">Це частина службових даних ВМ, і змінити її тут не можна.</string>
+    <string name="vmf_bad_name">Ця назва недопустима.</string>
+    <string name="vmf_exists">Елемент із такою назвою вже існує.</string>
+    <string name="vmf_no_space">Недостатньо вільного місця.</string>
+    <string name="vmf_add_from_device">Додати файл із пристрою</string>
+    <string name="vmf_replace_from_device">Замінити з пристрою</string>
+    <string name="vmf_replace_confirm_title">Замінити файл?</string>
+    <string name="vmf_replace_confirm">Замінити «%1$s» у VM на «%2$s» з пристрою? Старий вміст буде втрачено.</string>
+    <string name="vmf_working_add">Додавання…</string>
+    <string name="vmf_working_replace">Заміна…</string>
+    <string name="vmf_result_added">Додано: %1$d. Зайнята назва отримала номер.</string>
+    <string name="vmf_result_replaced">«%1$s» замінено.</string>
+    <string name="vmf_replace_not_file">Замінити можна лише звичайний файл.</string>
+</resources>
