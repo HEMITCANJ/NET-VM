@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="netvm_window_background">#0A0C10</color>
+    <color name="netvm_launcher_background">#0A0C10</color>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NETVM</string>
+
+    <string name="channel_vm_runtime">Virtual machine runtime</string>
+    <string name="channel_vm_runtime_desc">Shown while a virtual machine is running</string>
+    <string name="channel_rom_market">ROM market</string>
+    <string name="channel_rom_market_desc">ROM download progress and completion</string>
+
+    <string name="notif_vm_running">%1$d virtual machine running</string>
+    <string name="notif_vm_idle">NETVM</string>
+    <string name="notif_vm_idle_text">Virtual machine runtime is starting</string>
+</resources>
