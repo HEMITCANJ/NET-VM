@@ -498,11 +498,11 @@ fun SettingsSheet(
 
             if (category == SettingsCategory.ALL || category == SettingsCategory.RECOVERY) {
                 SectionTitle(stringResource(R.string.netvm_recovery_category))
-                RecoverySection(img, resetting, { resetting = it }) {
+                RecoverySection(img, resetting, { resetting = it }, {
                     // boot the saved settings, not the unsaved ones: the VM process reads them from disk
                     onSave(s, name)
                     VmActivity.start(ctx, img.id, recovery = true)
-                }
+                }, applySettings = { s = it })
                 OtaSection(img, resetting) { resetting = it }
                 PartitionImportSection(img, resetting) { resetting = it }
                 RootSection(img.copy(settings = s), img.settings.rootMethod, resetting, { resetting = it }) { s = s.copy(rootMethod = it) }

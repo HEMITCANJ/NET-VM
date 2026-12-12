@@ -41,6 +41,7 @@ import app.aemu.core.ImageStore
 import app.aemu.core.PartitionImport
 import app.aemu.core.RecoveryImage
 import app.aemu.core.VmPaths
+import app.aemu.core.VmSettings
 import app.aemu.core.VmSlots
 import app.aemu.core.userMessage
 import kotlinx.coroutines.Dispatchers
@@ -51,9 +52,20 @@ import kotlinx.coroutines.withContext
  * "Recovery" block: shows what recovery the machine has, lets it boot straight into that recovery, and can flash a
  * recovery / boot / vendor image into a machine that is not running. Root packages and OTA imports sit next to it (see
  * RootSection and OtaSection), so everything the spec calls "the built-in recovery" lives in one place.
+ *
+ * The "flash partitions" button opens [RecoveryBottomSheet] (the 刷入 / 管理 tabs).
+ *
+ * @param applySettings the settings [RecoveryBottomSheet] changed on disk, so that an open settings sheet does not
+ *   write the old ones back on save
  */
 @Composable
-internal fun RecoverySection(img: GuestImage, busy: Boolean, setBusy: (Boolean) -> Unit, onBootRecovery: () -> Unit) {
+internal fun RecoverySection(
+    img: GuestImage,
+    busy: Boolean,
+    setBusy: (Boolean) -> Unit,
+    onBootRecovery: () -> Unit,
+    applySettings: (VmSettings) -> Unit = {},
+) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val paths = remember(img.id) { VmPaths(ctx, img.id) }
@@ -62,6 +74,7 @@ internal fun RecoverySection(img: GuestImage, busy: Boolean, setBusy: (Boolean) 
     var running by remember(img.id) { mutableStateOf(false) }
     var message by remember(img.id) { mutableStateOf<String?>(null) }
     var picking by remember(img.id) { mutableStateOf(false) }
+    var sheet by remember(img.id) { mutableStateOf(false) }
 
     LaunchedEffect(img.id, busy) {
         withContext(Dispatchers.IO) {
@@ -134,6 +147,10 @@ internal fun RecoverySection(img: GuestImage, busy: Boolean, setBusy: (Boolean) 
                     enabled = !busy && !picking && !running,
                     onClick = { picking = true; pick.launch(arrayOf("*/*")) },
                 ) { Text(stringResource(R.string.netvm_recovery_flash)) }
+                TextButton(
+                    enabled = !busy && !picking && !running,
+                    onClick = { sheet = true },
+                ) { Text(stringResource(R.string.netvm_flash_open)) }
             }
             if (running) {
                 Text(stringResource(R.string.netvm_recovery_stop_first), style = MaterialTheme.typography.bodySmall,
@@ -153,4 +170,6 @@ internal fun RecoverySection(img: GuestImage, busy: Boolean, setBusy: (Boolean) 
             }
         }
     }
+    // the 刷入 / 管理 sheet: flashing, what is flashed, and the two rescue actions
+    if (sheet) RecoveryBottomSheet(img, onDismiss = { sheet = false }, onSettings = applySettings)
 }
