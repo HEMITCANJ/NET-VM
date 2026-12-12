@@ -688,7 +688,9 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
         paths.bin.mkdirs()
         runCatching { logFile.writeText("") }
         log("image \"${img.name}\": recovery mode")
-        if (!RecoveryImage.installed(paths)) error("this firmware has no recovery installed")
+        // the program to start is the one the unpacked ramdisk really has (sbin/recovery, system/bin/recovery or init)
+        val entry = RecoveryImage.entry(paths) ?: error("this firmware has no recovery installed")
+        val entryGuest = "/" + entry.relativeTo(RecoveryImage.dir(paths)).path
         val is64 = RecoveryImage.isElf64(paths)
         val qemu = paths.nativeBin(if (is64) kernel.runner else img.arch.translator(Engine.KK))
         if (!is64 && !(img.arch == GuestArch.ARM && img.settings.native32 && CpuInfo.hasAArch32) && !qemu.canExecute()) error(translatorMissing(qemu.name))
@@ -739,9 +741,9 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
             listOf("-strace", "-D", File(paths.bin, "recovery.trace").absolutePath)
         } else emptyList()
         val cmd = when {
-            img.arch == GuestArch.ARM && img.settings.native32 && CpuInfo.hasAArch32 && !is64 -> listOf(File(r, "sbin/recovery").absolutePath)
-            is64 -> listOf(qemu.absolutePath, "/sbin/recovery", File(r, "sbin/recovery").absolutePath)
-            else -> listOf(qemu.absolutePath, "-L", r.absolutePath, "-0", "/sbin/recovery") + trace + File(r, "sbin/recovery").absolutePath
+            img.arch == GuestArch.ARM && img.settings.native32 && CpuInfo.hasAArch32 && !is64 -> listOf(entry.absolutePath)
+            is64 -> listOf(qemu.absolutePath, entryGuest, entry.absolutePath)
+            else -> listOf(qemu.absolutePath, "-L", r.absolutePath, "-0", entryGuest) + trace + entry.absolutePath
         }
         val pb = ProcessBuilder(cmd)
             .directory(r).redirectErrorStream(true).redirectOutput(File(paths.bin, "recovery.out"))
@@ -936,6 +938,12 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
         // 2. свойства
         val s = settings
         val overrides = LinkedHashMap<String, String>()
+        // NETVM: the SELinux mode the guest is started with. There is no guest kernel to take `androidboot.selinux=`
+        // from its command line, so it reaches the guest the way that parameter would: as ro.boot.selinux, and in the
+        // /proc/cmdline the shim shows it (see writeGuestCmdline).
+        val selinux = SelinuxMode.parse(s.selinuxMode)
+        overrides["ro.boot.selinux"] = selinux.cmdline
+        writeGuestCmdline(selinux)
         // ro.kernel.qemu=1 включает в фреймворке режим эмулятора, и ROM-ы и приложения по нему узнают эмулятор.
         // Modified for AEmulator Plus (2026-12-08): 0 for every engine (it was 0 only for 2.3 before); the mediaserver alone gets 1,
         // in its own copy of the property area (see startService: the emulator's audio output)
@@ -3663,6 +3671,21 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
         props.put("init.svc.peripheralman", "stopped")
         runCatching { startService(def) }.onFailure { log("peripheralman: restart failed: ${it.message}") }
     }
+
+    /**
+     * NETVM: the kernel command line the guest sees. The guest runs on the phone's kernel, whose /proc/cmdline an app
+     * cannot read, and the shim shows the image's own proc/ files first - so one is put there, with the SELinux mode
+     * the machine was started with in it (`androidboot.selinux=`, what a boot loader would pass). An image that already
+     * has the file keeps it.
+     */
+    private fun writeGuestCmdline(selinux: SelinuxMode) = runCatching {
+        val f = File(paths.root, "proc/cmdline")
+        if (f.isFile) return@runCatching
+        f.parentFile?.mkdirs()
+        f.writeText("androidboot.selinux=${selinux.cmdline} androidboot.verifiedbootstate=green androidboot.veritymode=enforcing\n")
+        f.setReadable(true, false)
+        log("SELinux mode: ${selinux.id} (ro.boot.selinux, androidboot.selinux in /proc/cmdline)")
+    }.onFailure { log("SELinux mode: could not write the guest /proc/cmdline: ${it.message}") }
 
     /**
      * Read-only diagnostics: during the first two minutes, note in the log when the guest first puts a non-black pixel

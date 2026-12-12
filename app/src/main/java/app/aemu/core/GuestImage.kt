@@ -277,6 +277,8 @@ data class VmSettings(
     val screenDiagonal10: Int = 0,
     /** HDR types the display claims ([HdrSupport.id]); blank = none. */
     val hdr: String = "",
+    /** Added for NETVM (2026-12-12): the SELinux mode the guest is started with, a [SelinuxMode] id. */
+    val selinuxMode: String = SelinuxMode.DEFAULT.id,
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("width", width).put("height", height).put("density", density)
@@ -307,7 +309,7 @@ data class VmSettings(
         .put("skipSetupWizard", skipSetupWizard)
         .put("disableGoogleApps", disableGoogleApps)
         .put("sdSource", sdSource).put("sdSizeMb", sdSizeMb).put("sdDir", sdDir).put("sdImage", sdImage).put("sdBrand", sdBrand).put("sdKind", sdKind)
-        .put("ramMb", ramMb).put("storageGb", storageGb).put("storageType", storageType).put("ramType", ramType).put("spoofTreble", spoofTreble).put("spoofSar", spoofSar).put("batteryTech", batteryTech).put("batteryTempC10", batteryTempC10).put("batteryMv", batteryMv).put("batteryMah", batteryMah).put("batteryCycles", batteryCycles).put("screenDiagonal10", screenDiagonal10).put("hdr", hdr).put("radio", radio).put("imei", imei).put("serial", serial).put("bootProps", bootProps).put("kernel", kernel).put("kernelBranch", kernelBranch).put("kernelCommit", kernelCommit).put("kernelUser", kernelUser).put("kernelHost", kernelHost).put("kernelCompiler", kernelCompiler).put("kernelBuild", kernelBuild).put("kernelFlags", kernelFlags).put("kernelDate", kernelDate).put("baseband", baseband).put("networkType", networkType).apply { if (cdma != null) put("cdma", cdma) }.put("qemuArgs", qemuArgs).put("straceServices", straceServices)
+        .put("ramMb", ramMb).put("storageGb", storageGb).put("storageType", storageType).put("ramType", ramType).put("spoofTreble", spoofTreble).put("spoofSar", spoofSar).put("batteryTech", batteryTech).put("batteryTempC10", batteryTempC10).put("batteryMv", batteryMv).put("batteryMah", batteryMah).put("batteryCycles", batteryCycles).put("screenDiagonal10", screenDiagonal10).put("hdr", hdr).put("selinuxMode", selinuxMode).put("radio", radio).put("imei", imei).put("serial", serial).put("bootProps", bootProps).put("kernel", kernel).put("kernelBranch", kernelBranch).put("kernelCommit", kernelCommit).put("kernelUser", kernelUser).put("kernelHost", kernelHost).put("kernelCompiler", kernelCompiler).put("kernelBuild", kernelBuild).put("kernelFlags", kernelFlags).put("kernelDate", kernelDate).put("baseband", baseband).put("networkType", networkType).apply { if (cdma != null) put("cdma", cdma) }.put("qemuArgs", qemuArgs).put("straceServices", straceServices)
         .put("hardware", hardware)
         .put("soc", soc).apply { if (socCustom != null) put("socCustom", socCustom.toJson()) }
         .put("wifi", wifi).put("wifiSsid", wifiSsid).put("wifiPassword", wifiPassword).put("wifiSecurity", wifiSecurity.id).put("wifiAutoConnect", wifiAutoConnect).put("wifiSpeed", wifiSpeed).put("wifiBand", wifiBand.id).put("wifiStandard", wifiStandard.id)
@@ -534,6 +536,7 @@ data class VmSettings(
                 batteryCycles = BatterySpoof.sanitizeCycles(o.optInt("batteryCycles", -1)),
                 screenDiagonal10 = DisplaySpoof.sanitizeDiagonal10(o.optInt("screenDiagonal10", 0)),
                 hdr = HdrSupport.parse(o.optString("hdr", ""))?.id ?: "",
+                selinuxMode = SelinuxMode.parse(o.optString("selinuxMode", SelinuxMode.DEFAULT.id)).id,
                 radio = o.optBoolean("radio", true),
                 native32 = o.optBoolean("native32", false),
                 translate32 = o.optBoolean("translate32", true),

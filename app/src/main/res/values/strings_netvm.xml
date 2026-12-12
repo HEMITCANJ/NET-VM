@@ -109,4 +109,16 @@
     <string name="netvm_flash_disable_hint">Writes the machine\'s settings only; it takes effect at the next cold boot.</string>
     <string name="netvm_flash_disable_confirm">Turn off every patch switch and Magisk in this machine\'s settings? The files are left as they are; it takes effect at the next cold boot.</string>
     <string name="netvm_flash_disabled">Patches and Magisk are off; it takes effect at the next cold boot.</string>
+    <string name="vs_selinux_title">SELinux mode</string>
+    <string name="vs_selinux_sub">What the guest is told it runs in: ro.boot.selinux and androidboot.selinux in the /proc/cmdline it sees, the way a boot loader\'s kernel command line would set them. The guest has no kernel and no policy of its own, so nothing is really enforced; takes effect at the next start.</string>
+    <string name="vs_selinux_permissive">Permissive (compatible)</string>
+    <string name="vs_selinux_permissive_sub">androidboot.selinux=permissive</string>
+    <string name="vs_selinux_enforcing">Enforcing</string>
+    <string name="vs_selinux_enforcing_sub">androidboot.selinux=enforcing</string>
+    <string name="vs_selinux_disabled">Disabled</string>
+    <string name="vs_selinux_disabled_sub">androidboot.selinux=disabled</string>
+    <string name="netvm_market_count">%1$d ROMs</string>
+    <string name="netvm_market_none">No ROMs yet</string>
+    <string name="netvm_market_none_sub">The shelf is empty: rom-market.json has no entries yet. Until the first release, inspect any archive you already have below, or open the ROM catalog.</string>
+    <string name="netvm_market_download">Download</string>
 </resources>

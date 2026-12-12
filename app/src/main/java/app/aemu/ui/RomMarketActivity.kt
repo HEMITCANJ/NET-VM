@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -248,38 +249,22 @@ private fun MarketScreen(onBack: () -> Unit) {
                 }
             }
             item {
-                Text(stringResource(R.string.netvm_market_links), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
+                    Text(stringResource(R.string.netvm_market_links), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f))
+                    GlassPill(stringResource(if (entries.isEmpty()) R.string.netvm_market_soon else R.string.netvm_market_count, entries.size))
+                }
             }
             if (entries.isEmpty()) {
-                item {
-                    GlassCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
-                        Column {
-                            GlassPill(stringResource(R.string.netvm_market_soon))
-                            Spacer(Modifier.height(8.dp))
-                            Text(stringResource(R.string.netvm_market_links_empty), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                }
+                item { MarketEmpty() }
             } else {
-                items(entries.size) { i ->
-                    val link = entries[i]
-                    GlassCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        contentPadding = PaddingValues(16.dp),
-                        onClick = {
-                            if (link.url.startsWith("http")) openBrowser(ctx, link.url)
-                        },
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(link.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                                Text(listOf(link.android, link.tag).filter { it.isNotBlank() }.joinToString(" · "),
-                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                if (link.note.isNotBlank()) Text(link.note, style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            }
-                            Icon(Icons.Rounded.OpenInNew, null, tint = MaterialTheme.colorScheme.secondary)
+                // a store shelf: two tiles per row, an odd last one keeps its place on the left
+                items(entries.chunked(2)) { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                        for (link in row) {
+                            MarketTile(link, Modifier.weight(1f)) { if (link.url.startsWith("http")) openBrowser(ctx, link.url) }
                         }
+                        if (row.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
             }
@@ -290,6 +275,86 @@ private fun MarketScreen(onBack: () -> Unit) {
                     Text(stringResource(R.string.netvm_market_catalog))
                 }
             }
+        }
+    }
+}
+
+/** One ROM of the shelf: its icon tile, name, Android version and tag, a short note and the download action. */
+@Composable
+private fun MarketTile(link: MarketLink, modifier: Modifier = Modifier, onOpen: () -> Unit) {
+    GlassCard(modifier = modifier, cornerRadius = 20.dp, contentPadding = PaddingValues(14.dp), onClick = onOpen) {
+        Column(Modifier.fillMaxWidth()) {
+            Box(
+                Modifier.size(52.dp).clip(RoundedCornerShape(16.dp))
+                    .background(Brush.linearGradient(listOf(NetVmGreen, NetVmBlue, NetVmViolet))),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(link.name.take(1).uppercase(), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Color.White)
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(link.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val meta = listOf(link.android, link.tag).filter { it.isNotBlank() }.joinToString(" · ")
+            if (meta.isNotBlank()) {
+                Spacer(Modifier.height(2.dp))
+                Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            if (link.note.isNotBlank()) {
+                Spacer(Modifier.height(6.dp))
+                Text(link.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Download, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.netvm_market_download), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.weight(1f))
+                Icon(Icons.Rounded.OpenInNew, null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(16.dp))
+            }
+        }
+    }
+}
+
+/** Nothing in rom-market.json yet: the shelf is shown with empty places, so it reads as a store that is still stocking up. */
+@Composable
+private fun MarketEmpty() {
+    Column(Modifier.fillMaxWidth()) {
+        GlassCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(18.dp)) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Box(
+                    Modifier.size(56.dp).clip(RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.Rounded.Storefront, null, tint = MaterialTheme.colorScheme.primary) }
+                Spacer(Modifier.height(10.dp))
+                Text(stringResource(R.string.netvm_market_none), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(4.dp))
+                Text(stringResource(R.string.netvm_market_none_sub), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            repeat(2) { PlaceholderTile(Modifier.weight(1f)) }
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            repeat(2) { PlaceholderTile(Modifier.weight(1f)) }
+        }
+    }
+}
+
+/** An empty place on the shelf: the shape of a ROM tile, nothing in it. */
+@Composable
+private fun PlaceholderTile(modifier: Modifier = Modifier) {
+    GlassCard(modifier = modifier, cornerRadius = 20.dp, alpha = 0.04f, contentPadding = PaddingValues(14.dp)) {
+        Column(Modifier.fillMaxWidth()) {
+            Box(Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.35f)))
+            Spacer(Modifier.height(10.dp))
+            Box(Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.30f)))
+            Spacer(Modifier.height(8.dp))
+            Box(Modifier.fillMaxWidth(0.6f).height(10.dp).clip(RoundedCornerShape(5.dp)).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.22f)))
+            Spacer(Modifier.height(8.dp))
+            Box(Modifier.fillMaxWidth(0.8f).height(10.dp).clip(RoundedCornerShape(5.dp)).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.18f)))
         }
     }
 }

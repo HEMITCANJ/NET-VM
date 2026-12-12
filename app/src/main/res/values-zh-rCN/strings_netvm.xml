@@ -109,4 +109,16 @@
     <string name="netvm_flash_disable_hint">只修改本虚拟机的配置，下次冷启动生效。</string>
     <string name="netvm_flash_disable_confirm">关闭此虚拟机的全部补丁开关与 Magisk？文件保持原样，下次冷启动生效。</string>
     <string name="netvm_flash_disabled">补丁与 Magisk 已关闭，下次冷启动生效。</string>
+    <string name="vs_selinux_title">SELinux 运行模式</string>
+    <string name="vs_selinux_sub">决定客户机读到的运行模式：ro.boot.selinux 属性与它看到的 /proc/cmdline 里的 androidboot.selinux，等同于引导器内核命令行所传参数。客户机没有自己的内核与策略，因此不会真正强制；下次启动生效。</string>
+    <string name="vs_selinux_permissive">兼容模式（Permissive）</string>
+    <string name="vs_selinux_permissive_sub">androidboot.selinux=permissive</string>
+    <string name="vs_selinux_enforcing">强制模式（Enforcing）</string>
+    <string name="vs_selinux_enforcing_sub">androidboot.selinux=enforcing</string>
+    <string name="vs_selinux_disabled">禁用模式（Disabled）</string>
+    <string name="vs_selinux_disabled_sub">androidboot.selinux=disabled</string>
+    <string name="netvm_market_count">%1$d 个 ROM</string>
+    <string name="netvm_market_none">暂无 ROM</string>
+    <string name="netvm_market_none_sub">货架还是空的：rom-market.json 里还没有条目。首个正式版之前，可以先检查你已有的压缩包，或打开 ROM 目录。</string>
+    <string name="netvm_market_download">下载</string>
 </resources>

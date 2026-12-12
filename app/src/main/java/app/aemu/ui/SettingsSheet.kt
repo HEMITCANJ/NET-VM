@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.rememberScrollState
@@ -85,6 +86,7 @@ import kotlin.math.roundToInt
 import app.aemu.core.VmSettings
 import app.aemu.core.VmThemes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CloseFullscreen
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.OpenInFull
@@ -318,6 +320,8 @@ fun SettingsSheet(
                 ) { if (has32) s = s.copy(native32 = it) }
                 if (img.api >= 14) Toggle(stringResource(R.string.vs_hwui), stringResource(R.string.vs_hwui_sub), s.hwui) { s = s.copy(hwui = it) }
                 Toggle(stringResource(R.string.vs_thermal), stringResource(R.string.vs_thermal_sub), s.thermalPassthrough) { s = s.copy(thermalPassthrough = it) }
+                Spacer(Modifier.height(8.dp))
+                SelinuxCard(s) { s = it }
                 Spacer(Modifier.height(8.dp))
             }
 
@@ -1290,6 +1294,44 @@ private fun SdCardPicker(s: VmSettings, set: (VmSettings) -> Unit) {
         options = SdKind.entries.toList(),
         label = { if (it == SdKind.AUTO) stringResource(R.string.vs_sd_kind_auto) else it.label },
     ) { set(s.copy(sdKind = it.id)) }
+}
+
+/**
+ * NETVM: the SELinux mode the machine is started with. The three modes are rows of one card; the chosen one is ticked.
+ * The mode is stored in [VmSettings.selinuxMode] and reaches the guest at the next start (ro.boot.selinux and
+ * androidboot.selinux in the /proc/cmdline it sees).
+ */
+@Composable
+private fun SelinuxCard(s: VmSettings, set: (VmSettings) -> Unit) {
+    val current = app.aemu.core.SelinuxMode.parse(s.selinuxMode)
+    GlassCard(modifier = Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(14.dp)) {
+        Column {
+            Text(stringResource(R.string.vs_selinux_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.vs_selinux_sub), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            KsuGroup(modifier = Modifier.padding(top = 10.dp)) {
+                app.aemu.core.SelinuxMode.entries.forEachIndexed { i, mode ->
+                    val on = mode == current
+                    KsuListItem(
+                        title = stringResource(when (mode) {
+                            app.aemu.core.SelinuxMode.PERMISSIVE -> R.string.vs_selinux_permissive
+                            app.aemu.core.SelinuxMode.ENFORCING -> R.string.vs_selinux_enforcing
+                            app.aemu.core.SelinuxMode.DISABLED -> R.string.vs_selinux_disabled
+                        }),
+                        description = stringResource(when (mode) {
+                            app.aemu.core.SelinuxMode.PERMISSIVE -> R.string.vs_selinux_permissive_sub
+                            app.aemu.core.SelinuxMode.ENFORCING -> R.string.vs_selinux_enforcing_sub
+                            app.aemu.core.SelinuxMode.DISABLED -> R.string.vs_selinux_disabled_sub
+                        }),
+                        showDivider = i > 0,
+                        onClick = { set(s.copy(selinuxMode = mode.id)) },
+                        trailing = {
+                            if (on) Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                        },
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable

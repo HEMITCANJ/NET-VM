@@ -12,7 +12,15 @@ import java.io.RandomAccessFile
  */
 object RecoveryImage {
     fun dir(paths: VmPaths) = File(paths.dir, "recovery")
-    fun installed(paths: VmPaths) = File(dir(paths), "sbin/recovery").isFile
+
+    /** Where the unpacked ramdisk may keep the program the machine starts in recovery mode (see [install]). */
+    private val ENTRY_PATHS = listOf("sbin/recovery", "system/bin/recovery", "init")
+
+    /** The program recovery mode starts, or null when no recovery ramdisk is unpacked. */
+    fun entry(paths: VmPaths): File? = ENTRY_PATHS.map { File(dir(paths), it) }.firstOrNull { it.isFile }
+
+    /** True when a recovery ramdisk is unpacked: the same files [install] writes, whatever entry point it kept. */
+    fun installed(paths: VmPaths) = entry(paths) != null
     fun fb(paths: VmPaths) = File(dir(paths), "dev/graphics/fb0")
     fun framebufferPage(paths: VmPaths) = File(dir(paths), "dev/aemu_fbpage")
 
@@ -34,8 +42,9 @@ object RecoveryImage {
 
     fun kind(paths: VmPaths): Kind = kindOf(dir(paths))
 
-    fun isElf64(paths: VmPaths): Boolean = File(dir(paths), "sbin/recovery").let { f ->
-        f.isFile && runCatching {
+    fun isElf64(paths: VmPaths): Boolean {
+        val f = entry(paths) ?: return false
+        return runCatching {
             f.inputStream().use {
                 val b = ByteArray(5)
                 it.read(b) == 5 && b[0] == 0x7f.toByte() && b[1] == 'E'.code.toByte() && b[2] == 'L'.code.toByte() && b[3] == 'F'.code.toByte() && b[4] == 2.toByte()
