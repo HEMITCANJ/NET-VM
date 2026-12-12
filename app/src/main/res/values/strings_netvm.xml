@@ -51,4 +51,17 @@
     <string name="vs_engine_block_universal_binder">The universal engine\'s binder daemon speaks protocol 7; this firmware\'s userspace wants protocol 8.</string>
     <string name="vs_engine_block_native_old">The native engine has no build for this firmware\'s architecture and Android version.</string>
     <string name="vs_engine_block_native_new">A 32-bit ARM firmware runs on the native engine only from Android 8.0 on, or when it was built for the 64-bit binder.</string>
+
+    <!-- Run mode switch and start-up check (VmInit) -->
+    <string name="netvm_mode_title">Run mode</string>
+    <string name="netvm_mode_native">Native arm64 (N64)</string>
+    <string name="netvm_mode_translated">QEMU translation (KK/GB)</string>
+    <string name="netvm_mode_sub">Now: %1$s. Takes effect at the next start.</string>
+    <string name="netvm_mode_blocked">This firmware cannot start in that mode: %1$s</string>
+    <string name="netvm_mode_unavailable">The run mode cannot be checked right now; the engine choice below still applies.</string>
+    <string name="netvm_preflight_title">The machine cannot start</string>
+    <string name="netvm_preflight_message">The start-up check did not pass:\n%1$s</string>
+    <string name="netvm_preflight_bin_missing">Host executables missing from this build: %1$s</string>
+    <string name="netvm_preflight_bin_noexec">Host executables that cannot be run: %1$s</string>
+    <string name="netvm_preflight_assets">Engine files missing from this build: %1$s</string>
 </resources>

@@ -67,7 +67,7 @@ class VmInitTest {
     /** a tree with a 64-bit side: the native engine runs the firmware's own arm64 code and needs no translator */
     private fun tree64() { File(root, "system/lib64/libc.so").apply { parentFile?.mkdirs(); writeText("x") } }
 
-    private fun init(
+    private fun newVm(
         assets: Set<String> = emptySet(),
         layers: Map<String, Set<String>> = emptyMap(),
         env: VmGuestEnv? = null,
@@ -82,11 +82,11 @@ class VmInitTest {
         tree64()
         nativeBin("libaemu64_30.so")
         nativeBin("libbinderd64_30.so")
-        return init(layers = n64Layers)
+        return newVm(layers = n64Layers)
     }
 
     @Test fun theModeFollowsTheEngineTheFirmwareStartsOn() {
-        val vm = init()
+        val vm = newVm()
         assertEquals(VmMode.NATIVE_ARM64, vm.mode(img(30, abi = "arm64-v8a")))
         assertEquals(VmMode.TRANSLATED, vm.mode(img(19)))
         assertEquals(VmMode.TRANSLATED, vm.mode(img(10, settings = VmSettings(legacyEngine = true))))
@@ -96,7 +96,7 @@ class VmInitTest {
     }
 
     @Test fun aModeTheFirmwareCannotStartOnIsRefusedWithItsReason() {
-        val vm = init()
+        val vm = newVm()
         assertEquals(EngineBlock.UNIVERSAL_NO_64BIT, vm.blockReason(img(30, abi = "arm64-v8a"), VmMode.TRANSLATED))
         assertEquals(EngineBlock.NATIVE_NEEDS_NEWER, vm.blockReason(img(19), VmMode.NATIVE_ARM64))
         assertNull(vm.blockReason(img(30, abi = "arm64-v8a"), VmMode.NATIVE_ARM64))
@@ -109,7 +109,7 @@ class VmInitTest {
     }
 
     @Test fun switchingModeSetsTheManualEngineAndLeavesAnImpossibleChoiceAlone() {
-        val vm = init()
+        val vm = newVm()
         assertEquals(Engine.KK.id, vm.switchTo(img(19), VmMode.TRANSLATED).settings.manualEngine)
         assertEquals(Engine.N64.id, vm.switchTo(img(30, abi = "arm64-v8a"), VmMode.NATIVE_ARM64).settings.manualEngine)
         // 2.x: the universal engine starts it too (the 2.x fallback is a choice by hand)
@@ -142,7 +142,7 @@ class VmInitTest {
 
         nativeBin("libaemu64_30.so")
         File(libDir, "libbinderd64_30.so").setExecutable(false)
-        val blocked = init(layers = n64Layers).preflight(img(30, abi = "arm64-v8a"))
+        val blocked = newVm(layers = n64Layers).preflight(img(30, abi = "arm64-v8a"))
         assertFalse(blocked.ok)
         assertEquals(listOf("libbinderd64_30.so"), blocked.notExecutable)
     }
@@ -151,7 +151,7 @@ class VmInitTest {
         tree64()
         nativeBin("libaemu64_30.so")
         nativeBin("libbinderd64_30.so")
-        val pre = init(layers = mapOf("engines/n64-gl" to setOf("a"))).preflight(img(30, abi = "arm64-v8a"))
+        val pre = newVm(layers = mapOf("engines/n64-gl" to setOf("a"))).preflight(img(30, abi = "arm64-v8a"))
         assertEquals(listOf("engines/n64-30"), pre.missingAssets)
         assertFalse(pre.ok)
     }
@@ -159,18 +159,18 @@ class VmInitTest {
     @Test fun a32BitOnlyTreeOnTheNativeEngineNeedsQemuArm() {
         // a tree with no 64-bit side: every program of it runs in qemu-arm
         val layers = mapOf("engines/n64-gl" to setOf("a"), "engines/n64-26" to setOf("b"))
-        val pre = init(layers = layers).preflight(img(26))
+        val pre = newVm(layers = layers).preflight(img(26))
         assertEquals(Engine.N64, pre.engine)
         assertTrue(pre.missingBins.contains("libqemu_arm.so"))
         nativeBin("libaemu64_26.so")
         nativeBin("libbinderd64_26.so")
-        assertFalse(init(layers = layers).preflight(img(26)).ok)
+        assertFalse(newVm(layers = layers).preflight(img(26)).ok)
         nativeBin("libqemu_arm.so")
-        assertTrue(init(layers = layers).preflight(img(26)).ok)
+        assertTrue(newVm(layers = layers).preflight(img(26)).ok)
     }
 
     @Test fun anX86FirmwareOnTheNativeEngineNeedsItsTranslators() {
-        val pre = init(layers = n64Layers).preflight(img(30, GuestArch.X86_64, "x86_64"))
+        val pre = newVm(layers = n64Layers).preflight(img(30, GuestArch.X86_64, "x86_64"))
         assertEquals(Engine.N64, pre.engine)
         assertTrue(pre.missingBins.contains("libqemu_x86_64.so"))
         // no 32-bit side in the tree: qemu-i386 is not asked for
@@ -179,11 +179,11 @@ class VmInitTest {
         nativeBin("libaemu64_30.so")
         nativeBin("libbinderd64_30.so")
         nativeBin("libqemu_x86_64.so")
-        assertTrue(init(layers = n64Layers).preflight(img(30, GuestArch.X86_64, "x86_64")).ok)
+        assertTrue(newVm(layers = n64Layers).preflight(img(30, GuestArch.X86_64, "x86_64")).ok)
     }
 
     @Test fun theTranslatedEngineNeedsItsTranslatorBinderDaemonAndLayer() {
-        val pre = init().preflight(img(19))
+        val pre = newVm().preflight(img(19))
         assertEquals(VmMode.TRANSLATED, pre.mode)
         assertEquals(Engine.KK, pre.engine)
         assertNull(pre.kernel)
@@ -193,7 +193,7 @@ class VmInitTest {
 
         nativeBin(ARM_TRANSLATOR)
         nativeBin("libbinderd_kk.so")
-        val ok = init(layers = mapOf("engines/kk" to setOf("libGLES.so"))).preflight(img(19))
+        val ok = newVm(layers = mapOf("engines/kk" to setOf("libGLES.so"))).preflight(img(19))
         assertTrue(ok.blocking.toString(), ok.ok)
         // the property-area runner and the GL server are not required
         assertTrue(ok.notes.any { it.contains("libdhdrun_kk.so") })
@@ -202,7 +202,7 @@ class VmInitTest {
     @Test fun anX86FirmwareOnTheTranslatedEngineNotesItsMissingHelperLibraries() {
         nativeBin(GuestArch.X86.qemuLib)
         nativeBin("libbinderd_kk.so")
-        val pre = init(layers = mapOf("engines/kk" to setOf("libGLES.so"))).preflight(img(19, GuestArch.X86, "x86"))
+        val pre = newVm(layers = mapOf("engines/kk" to setOf("libGLES.so"))).preflight(img(19, GuestArch.X86, "x86"))
         assertTrue(pre.blocking.toString(), pre.ok)
         assertTrue(pre.notes.any { it.contains("engines/kk-x86") })
     }
@@ -210,7 +210,7 @@ class VmInitTest {
     @Test fun aGuestFileMissingFromTheTreeIsReportedAndInstalledOnDemand() {
         nativeBin(ARM_TRANSLATOR)
         nativeBin("libbinderd_kk.so")
-        val vm = init(assets = setOf("engines/kk/libGLES.so"), layers = mapOf("engines/kk" to setOf("libGLES.so")))
+        val vm = newVm(assets = setOf("engines/kk/libGLES.so"), layers = mapOf("engines/kk" to setOf("libGLES.so")))
         val img = img(19)
         val pre = vm.preflight(img)
         assertTrue(pre.ok)                       // a file not in the tree yet does not block: it is to be installed
@@ -228,7 +228,7 @@ class VmInitTest {
         arm64Ready()
         val env = FakeEnv()
         val launcher = FakeLauncher()
-        val vm = init(layers = n64Layers, env = env, launcher = launcher)
+        val vm = newVm(layers = n64Layers, env = env, launcher = launcher)
         val img = img(30, abi = "arm64-v8a")
         val plan = vm.plan(img, listOf("/system/bin/servicemanager"), mapOf("DHD_UID" to "1000"), "/system/bin/servicemanager")
         assertEquals(listOf("runner", "/system/bin/servicemanager"), plan?.argv)
@@ -245,7 +245,7 @@ class VmInitTest {
         tree64()
         val env = FakeEnv()
         // nothing in nativeLibraryDir: the native engine has no runner
-        assertNull(init(layers = n64Layers, env = env).plan(img(30, abi = "arm64-v8a"), listOf("/system/bin/sh")))
+        assertNull(newVm(layers = n64Layers, env = env).plan(img(30, abi = "arm64-v8a"), listOf("/system/bin/sh")))
         assertNull(env.argv)
         // no guest environment at all: preflight only
         assertNull(arm64Ready().plan(img(30, abi = "arm64-v8a"), listOf("/system/bin/sh")))
@@ -257,8 +257,8 @@ class VmInitTest {
         nativeBin("libbinderd_kk.so")
         val layers = mapOf("engines/kk" to setOf("libGLES.so"))
         val img = img(19)
-        val plain = init(layers = layers, env = FakeEnv()).plan(img, listOf("/system/bin/sh"))
-        val tuned = init(layers = layers, env = FakeEnv(), tuning = object : VmResourceTuning {
+        val plain = newVm(layers = layers, env = FakeEnv()).plan(img, listOf("/system/bin/sh"))
+        val tuned = newVm(layers = layers, env = FakeEnv(), tuning = object : VmResourceTuning {
             override val cpuCores = 8
             override val ramMb = 8192
         }).plan(img, listOf("/system/bin/sh"))

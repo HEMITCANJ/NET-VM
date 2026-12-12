@@ -296,6 +296,7 @@ fun SettingsSheet(
             if (category == SettingsCategory.ALL || category == SettingsCategory.EMULATION) {
                 SectionTitle(stringResource(R.string.vs_sec_emulation))
                 EngineModePicker(img, s) { s = it }
+                VmModeSwitch(img, s) { s = it }
                 if (s.manualEngine.isEmpty()) {
                     // the two switches below only steer the automatic choice; a manual engine replaces them
                     if (img.api < 14) Toggle(stringResource(R.string.vs_legacy), stringResource(R.string.vs_legacy_sub), s.legacyEngine) { s = s.copy(legacyEngine = it) }
@@ -845,6 +846,85 @@ private fun EngineModePicker(img: GuestImage, s: VmSettings, set: (VmSettings) -
         )
         Text(stringResource(R.string.vs_engine_note), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+    }
+}
+
+/**
+ * NETVM (2026-12-12): the two run modes of a machine, switched through VmInit: the firmware's own arm64 code on the
+ * phone, or its code translated by QEMU. The engine picker above stays the finer choice; this one only writes
+ * [VmSettings.manualEngine] and says why a mode is not offered. Nothing here can fail the screen: every step falls back
+ * to leaving the settings as they are.
+ */
+@Composable
+private fun VmModeSwitch(img: GuestImage, s: VmSettings, set: (VmSettings) -> Unit) {
+    val ctx = LocalContext.current
+    val paths = remember(img.id) { runCatching { app.aemu.core.VmPaths(ctx, img.id) }.getOrNull() }
+    val binder64 = remember(img.id, paths) {
+        paths?.let { runCatching { app.aemu.core.BinderProtocol.wants8(it) }.getOrDefault(false) } ?: false
+    }
+    val vm = remember(img.id, paths) {
+        paths?.let { runCatching { app.aemu.core.VmInit(app.aemu.core.VmPathsHost(it), app.aemu.core.EngineAssetsFiles(ctx, it)) }.getOrNull() }
+    }
+    val probe = img.copy(settings = s)
+    val current = runCatching { vm?.mode(probe, binder64) }.getOrNull()
+    var refused by remember { mutableStateOf<app.aemu.core.VmMode?>(null) }
+
+    fun label(mode: app.aemu.core.VmMode): Int = when (mode) {
+        app.aemu.core.VmMode.NATIVE_ARM64 -> R.string.netvm_mode_native
+        app.aemu.core.VmMode.TRANSLATED -> R.string.netvm_mode_translated
+    }
+
+    Column(Modifier.fillMaxWidth()) {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.netvm_mode_title)) },
+            supportingContent = {
+                Text(
+                    if (vm == null || current == null) stringResource(R.string.netvm_mode_unavailable)
+                    else stringResource(R.string.netvm_mode_sub, stringResource(label(current)))
+                )
+            },
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            for (mode in app.aemu.core.VmMode.entries) {
+                // what the mode would really start on (the first engine of it the firmware can use), not just its first engine
+                val usable = runCatching { vm?.engineFor(probe, mode, binder64) }.getOrNull()
+                OutlinedButton(
+                    enabled = usable != null,
+                    onClick = {
+                        val switched = usable?.let { runCatching { vm?.switchTo(probe, mode, binder64) }.getOrNull() }
+                        val picked = switched?.settings?.manualEngine.orEmpty()
+                        if (usable == null || picked.isEmpty()) refused = mode
+                        else { refused = null; set(s.copy(manualEngine = picked)) }
+                    },
+                ) {
+                    Text(stringResource(label(mode)), fontWeight = if (current == mode) FontWeight.Bold else null)
+                }
+            }
+        }
+        // a mode the firmware cannot start on stays disabled and says why
+        if (vm != null) {
+            for (mode in app.aemu.core.VmMode.entries) {
+                if (runCatching { vm.engineFor(probe, mode, binder64) }.getOrNull() != null) continue
+                val block = runCatching { vm.blockReason(probe, mode, binder64) }.getOrNull()
+                Text(
+                    stringResource(R.string.netvm_mode_blocked, stringResource(label(mode)) + ": " + (block?.let { stringResource(engineBlockRes(it)) } ?: "")),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                )
+            }
+        }
+        // the switch itself refused (it should not get that far with a disabled button): say so instead of doing nothing
+        refused?.let { m ->
+            Text(
+                stringResource(R.string.netvm_mode_blocked, stringResource(label(m))),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+            )
+        }
     }
 }
 

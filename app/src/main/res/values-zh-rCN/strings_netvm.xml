@@ -51,4 +51,17 @@
     <string name="vs_engine_block_universal_binder">通用引擎的 binder 守护进程只支持协议 7；此固件的用户态需要协议 8。</string>
     <string name="vs_engine_block_native_old">原生引擎没有此固件架构与安卓版本的版本。</string>
     <string name="vs_engine_block_native_new">32 位 ARM 固件只有在 Android 8.0 及以上，或按 64 位 binder 构建时，才能在原生引擎上运行。</string>
+
+    <!-- 运行模式开关与启动前检查（VmInit） -->
+    <string name="netvm_mode_title">运行模式</string>
+    <string name="netvm_mode_native">原生 arm64（N64）</string>
+    <string name="netvm_mode_translated">QEMU 翻译（KK/GB）</string>
+    <string name="netvm_mode_sub">当前：%1$s，下次启动生效。</string>
+    <string name="netvm_mode_blocked">此固件无法在该模式下启动：%1$s</string>
+    <string name="netvm_mode_unavailable">暂时无法检查运行模式；下方的引擎选择仍然有效。</string>
+    <string name="netvm_preflight_title">无法启动虚拟机</string>
+    <string name="netvm_preflight_message">启动前检查未通过：\n%1$s</string>
+    <string name="netvm_preflight_bin_missing">此版本缺少宿主可执行文件：%1$s</string>
+    <string name="netvm_preflight_bin_noexec">宿主可执行文件无法运行：%1$s</string>
+    <string name="netvm_preflight_assets">此版本缺少引擎文件：%1$s</string>
 </resources>

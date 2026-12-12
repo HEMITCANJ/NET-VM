@@ -350,8 +350,39 @@ open class VmActivity : ComponentActivity() {
     private fun bootIfStopped() {
         if (vm.state == GuestVm.State.STOPPED || vm.state == GuestVm.State.FAILED) {
             if (vm.recoveryMode) app.aemu.core.OtaRecovery.pending(vm.paths)?.let { installPendingOta(it); return }
+            if (!preflightOk()) return
             thread(name = "vm-boot") { vm.boot() }
         }
+    }
+
+    /**
+     * NETVM (2026-12-12): the start-up check of VmInit. False, with a dialog, when the machine must not start; true
+     * otherwise. Whatever goes wrong while checking (a tree that cannot be read, an engine set that is not there) lets
+     * the start go on exactly as before: this only ever stops a start it can prove would fail.
+     */
+    private fun preflightOk(): Boolean {
+        val report = runCatching {
+            val paths = vm.paths
+            val binder64 = app.aemu.core.BinderProtocol.wants8(paths)
+            app.aemu.core.VmInit(app.aemu.core.VmPathsHost(paths), app.aemu.core.EngineAssetsFiles(applicationContext, paths))
+                .preflight(vm.img, binder64)
+        }.getOrNull() ?: return true
+        if (report.ok) return true
+        runCatching { vm.log("start-up check: " + report.blocking.joinToString(", ")) }
+        runOnUiThread {
+            runCatching {
+                val lines = ArrayList<String>()
+                if (report.missingBins.isNotEmpty()) lines += getString(R.string.netvm_preflight_bin_missing, report.missingBins.joinToString(", "))
+                if (report.notExecutable.isNotEmpty()) lines += getString(R.string.netvm_preflight_bin_noexec, report.notExecutable.joinToString(", "))
+                if (report.missingAssets.isNotEmpty()) lines += getString(R.string.netvm_preflight_assets, report.missingAssets.joinToString(", "))
+                android.app.AlertDialog.Builder(this)
+                    .setTitle(R.string.netvm_preflight_title)
+                    .setMessage(getString(R.string.netvm_preflight_message, lines.joinToString("\n")))
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show()
+            }
+        }
+        return false
     }
 
     @SuppressLint("ClickableViewAccessibility")
