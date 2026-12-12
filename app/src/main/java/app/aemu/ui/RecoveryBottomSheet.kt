@@ -195,6 +195,8 @@ internal class RecoveryFlashModel(app: Application, val id: String) : AndroidVie
                 copied = uri.scheme != "file" || uri.path == null
                 sourceName = file.name
                 parts = list
+                // system is what a ROM is imported for; everything else is one tap away
+                selected = list.mapIndexedNotNull { i, p -> i.takeIf { p.name == "system" } }.toSet()
                 if (list.isEmpty()) message = ctx.getString(R.string.netvm_flash_no_parts)
             }.onFailure { message = failure(it) }
         }

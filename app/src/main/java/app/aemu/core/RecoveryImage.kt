@@ -117,10 +117,93 @@ object RecoveryImage {
                 }
             }
         }
+        // what the guest cannot do for itself: it has no fstab to read, no linker configuration and its chmod is refused
+        ensureFstab(out, log)
+        makeExecutables(out, log)
+        ensureLinkerConfig(out, log)
         val name = runCatching { File(out, "default.prop").readText() }.getOrDefault("")
             .let { Regex("twrp", RegexOption.IGNORE_CASE).containsMatchIn(it) }.let { if (it) "TWRP" else "" }
         log("recovery: installed ${rd.size} files ${name}".trim())
         return true
+    }
+
+    /**
+     * The fstab a ramdisk without one gets: the same volumes the engine serves (see the mount table [prepare] writes),
+     * in the "<device> <mount> <type>" order TWRP, OrangeFox and [volumes] all read. Without the file a recovery stops
+     * at once ("Unable to open fstab at '/etc/recovery.fstab'" / "Failing out of recovery due to problem with fstab").
+     */
+    private val DEFAULT_FSTAB = """
+        # written by NETVM: the ramdisk carries no /etc/recovery.fstab
+        /dev/block/bootdevice/by-name/system /system ext4 rw,relatime 0 0
+        /dev/block/bootdevice/by-name/userdata /data ext4 rw,relatime 0 0
+        /dev/block/bootdevice/by-name/cache /cache ext4 rw,relatime 0 0
+        /dev/block/bootdevice/by-name/boot /boot emmc defaults defaults
+        /dev/block/bootdevice/by-name/recovery /recovery emmc defaults defaults
+        /dev/block/bootdevice/by-name/sdcard /sdcard vfat rw,relatime 0 0
+    """.trimIndent()
+
+    /** The folders whose files are programs: the guest runs them, so they carry the executable bit on the host. */
+    private val EXEC_DIRS = listOf("sbin", "bin", "usr", "system/bin", "system/xbin")
+
+    /** Writes the default /etc/recovery.fstab when the unpacked ramdisk has none; a ramdisk's own file is never replaced. */
+    private fun ensureFstab(r: File, log: (String) -> Unit) {
+        val f = File(r, "etc/recovery.fstab")
+        if (f.isFile) return
+        runCatching {
+            f.parentFile?.mkdirs()
+            f.writeText(DEFAULT_FSTAB + "\n")
+            f.setReadable(true, false)
+        }.onSuccess { log("recovery: the ramdisk has no /etc/recovery.fstab, wrote the default one") }
+            .onFailure { log("recovery: cannot write /etc/recovery.fstab: ${it.message}") }
+    }
+
+    /**
+     * Makes every program of the unpacked ramdisk executable from the host. The guest's own `chmod` is refused (it does
+     * not own the files: "chmod: chmod '/sbin/ash' to 0755: Permission denied"), and a program unpacked without the
+     * executable bit in the cpio header cannot be run at all.
+     */
+    private fun makeExecutables(r: File, log: (String) -> Unit) {
+        var made = 0
+        for (rel in EXEC_DIRS) {
+            val dir = insideTree(r, rel) ?: continue
+            val files = ArrayList<File>()
+            collectFiles(dir, files)
+            for (f in files) if (f.setExecutable(true, false)) made++
+        }
+        // the entry point of a ramdisk that starts from /init rather than /sbin/recovery
+        File(r, "init").takeIf { it.isFile && !java.nio.file.Files.isSymbolicLink(it.toPath()) }
+            ?.let { if (it.setExecutable(true, false)) made++ }
+        if (made > 0) log("recovery: made $made files executable")
+    }
+
+    /** The regular files below [dir]; links are skipped, so that a walk never leaves the ramdisk. */
+    private fun collectFiles(dir: File, out: MutableList<File>) {
+        for (f in dir.listFiles().orEmpty()) {
+            if (java.nio.file.Files.isSymbolicLink(f.toPath())) continue
+            if (f.isDirectory) collectFiles(f, out) else if (f.isFile) out += f
+        }
+    }
+
+    /** The folder [rel] of [r], or null when it is missing or a link leads out of the ramdisk (system/ is the firmware's). */
+    private fun insideTree(r: File, rel: String): File? {
+        var cur = r
+        for (part in rel.split('/')) {
+            cur = File(cur, part)
+            if (java.nio.file.Files.isSymbolicLink(cur.toPath())) return null
+        }
+        return cur.takeIf { it.isDirectory }
+    }
+
+    /** An empty linker configuration: without the file the linker warns at every start; an empty one adds nothing. */
+    private fun ensureLinkerConfig(r: File, log: (String) -> Unit) {
+        val f = File(r, "linkerconfig/ld.config.txt")
+        if (f.exists()) return
+        runCatching {
+            f.parentFile?.mkdirs()
+            f.createNewFile()
+            f.setReadable(true, false)
+        }.onSuccess { log("recovery: wrote an empty /linkerconfig/ld.config.txt") }
+            .onFailure { log("recovery: cannot write /linkerconfig/ld.config.txt: ${it.message}") }
     }
 
     /** What [prepare] learned about the recovery's own binary, for the input service and the screen view. */
@@ -138,6 +221,11 @@ object RecoveryImage {
     fun prepare(paths: VmPaths, sdcard: File?, log: (String) -> Unit = {}, api: Int = 0, settings: VmSettings? = null): Prepared {
         val r = dir(paths)
         for (d in listOf("dev/graphics", "dev/input", "tmp", "cache", "data", "system", "sdcard", "proc", "sys", "etc")) File(r, d).mkdirs()
+        // the same three things installEntries does, done again at every boot: a ramdisk unpacked by an earlier version
+        // of the app (or by hand) is fixed without flashing the recovery again
+        ensureFstab(r, log)
+        makeExecutables(r, log)
+        ensureLinkerConfig(r, log)
         runCatching { RandomAccessFile(framebufferPage(paths), "rw").use { it.writeInt(-1) } }
         // no tty0: minui gives up on graphics when it opens one but KDSETMODE fails; without it, it skips the step
         File(r, "dev/tty0").delete()
