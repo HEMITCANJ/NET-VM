@@ -21,9 +21,10 @@ import java.nio.file.Files
  * A kind is "boot", "recovery" or the partition's mount point under the VM's root: "oem", "vendor", "odm", "system/product",
  * "system/system_ext", or a skin partition such as "mi_ext". Boot goes through [BootPartitionImport] (it rebuilds the boot
  * plan). The others are unpacked into a staging folder and moved to <root>/<kind> in one rename, so a bad image never
- * leaves a half-filled partition behind; nothing else in the VM is touched. A partition the VM already has is never replaced.
- * Recovery (stock, TWRP, OrangeFox, CWM) is unpacked into <image>/recovery by [RecoveryImage] and, unlike the others, replaces
- * the recovery the VM has. System is not imported here (it comes with a full firmware import).
+ * leaves a half-filled partition behind. A partition the VM already has is moved aside to <image>/.partition-old-<kind> and
+ * replaced; it is put back when anything fails, and it is kept when the import succeeds, so the previous partition is still
+ * there to go back to. Recovery (stock, TWRP, OrangeFox, CWM) is unpacked into <image>/recovery by [RecoveryImage] and, like the
+ * others, replaces the recovery the VM has. System can be imported on its own like any other partition.
  */
 internal object PartitionImport {
     const val BOOT = "boot"
@@ -33,18 +34,21 @@ internal object PartitionImport {
     private const val RECOVERY_LIMIT = 64_000_000
 
     /** What the screen offers when the name does not say. */
-    val CHOICES = listOf(BOOT, RECOVERY, "oem", "vendor", "odm", "system/product", "system/system_ext", "cust")
+    val CHOICES = listOf(BOOT, RECOVERY, "system", "oem", "vendor", "odm", "system/product", "system/system_ext", "cust")
 
-    /** Recognised, but not importable here. */
-    val UNSUPPORTED = setOf("system")
+    /**
+     * Recognised, but not importable here. Nothing is: a partition the VM already has is backed up and replaced
+     * (see [install]), and system is imported like any other partition.
+     */
+    val UNSUPPORTED: Set<String> = emptySet()
 
     private val BOOT_NAME = Regex("(?i)boot\\.(emmc|mtd|mmc)\\.win|zimage|kernel")
     private val MOUNT = Regex("[a-z0-9_]+(/(product|system_ext))?")
 
     fun label(kind: String) = kind.substringAfterLast('/')
 
-    /** Only recovery can be imported over one the VM already has (a custom recovery for the stock one). */
-    fun replaceable(kind: String) = kind == RECOVERY
+    /** Every partition can be imported over one the VM already has: the old one is moved aside and put back on failure. */
+    fun replaceable(kind: String) = true
 
     fun present(dir: File, kind: String): Boolean = when (kind) {
         BOOT -> BootPartitionImport.present(dir)
@@ -116,6 +120,7 @@ internal object PartitionImport {
     }
 
     private fun matcher(kind: String): (String, Boolean) -> Boolean = when (kind) {
+        "system" -> { b, ok -> PartitionNames.isSystem(b, ok) }
         "oem" -> { b, ok -> PartitionNames.isOem(b, ok) }
         "vendor" -> { b, ok -> PartitionNames.isVendor(b, ok) }
         else -> { b, ok -> PartitionNames.extraMount(b, ok) == kind }
@@ -131,7 +136,6 @@ internal object PartitionImport {
             GuestStorageWriters.requireIdle(ctx)
             val paths = VmPaths(ctx, id)
             val old = ImageStore.get(ctx, id) ?: localizedError("VM no longer exists", R.string.err_vm_no_longer_exists)
-            if (present(paths.dir, kind)) localizedError("VM already has a $label partition", R.string.vm_import_partition_exists, label)
             for (dir in listOf(paths.dir, paths.root)) require(dir.isDirectory && !Files.isSymbolicLink(dir.toPath()))
             val target = File(paths.root, kind)
             val parent = target.parentFile ?: localizedError("Conflicting partition path", R.string.vm_import_partition_conflict)
@@ -150,8 +154,19 @@ internal object PartitionImport {
                 Importer(ctx, { _, _ -> }, { }).importPartitionInto(image, stage, kind, paths)
                 val staged = File(stage, kind)
                 require(staged.list()?.isNotEmpty() == true) { "The $label image holds no files" }
-                if (target.exists()) check(target.delete()) { "Cannot replace the empty $label folder" }
-                check(staged.renameTo(target)) { "Cannot place the $label partition" }
+                // the partition the VM has is moved aside and replaced; it is put back when anything fails
+                val park = File(paths.dir, ".partition-old-${kind.replace('/', '-')}").apply { ImageStore.wipe(this) }
+                val had = target.exists()
+                if (had) check(target.renameTo(park)) { "Cannot move the old $label partition aside" }
+                try {
+                    check(staged.renameTo(target)) { "Cannot place the $label partition" }
+                } catch (t: Throwable) {
+                    if (had) runCatching { park.renameTo(target) }
+                    throw t
+                }
+                // the old partition is kept where it was moved to: it is the way back when the new one turns out wrong
+                // (the layout recorded at import described the image that was just replaced)
+                layout?.delete()
                 ImageStore.save(ctx, old.copy(sizeBytes = ImageStore.du(paths.dir)))
             } catch (t: Throwable) {
                 if (layout != null && !hadLayout) layout.delete()

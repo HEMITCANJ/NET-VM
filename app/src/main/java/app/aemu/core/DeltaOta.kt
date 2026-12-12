@@ -1639,7 +1639,8 @@ object DeltaOta {
                 PayloadOta.verifyFile(file, props)
                 PayloadOta.readManifest(file)
             } catch (e: PayloadException) { throw OtaException(e.message ?: "the payload cannot be read") }
-            if (!m.incremental) throw OtaException("this is a full OTA, not an update on top of a build")
+            // a payload that reads no old partition is a full one: every partition is simply written from the payload,
+            // so it is applied like any other (nothing to rebuild, no old image to find)
             val parts = m.partitions.filter { PAYLOAD_PARTITION.matches(it.name) }
                 .map { PartTarget(it.name, PartitionChoice.mountOf(it.name)) }
                 .filter { File(paths.root, it.mount).isDirectory }
@@ -1862,11 +1863,16 @@ object DeltaOta {
         var n = 0
         val newLayout = File(staging, SystemLayout.nameOf(t.name) + ".new")
         var layoutOk = false
+        // kept for the sweep below, which runs after the walk
+        var newPre = ""
+        var newAsRoot = false
         FileChannel.open(newImage.toPath(), StandardOpenOption.READ).use { ch ->
             val src = ChannelSource(ch)
             val fs = openFs(src)
             val asRoot = prefix?.let { it.isEmpty() } ?: (t.name == "system" && fs.systemAsRoot())
             val pre = prefix ?: if (asRoot) "" else "${t.mount}/"
+            newPre = pre
+            newAsRoot = asRoot
             val gpre = "/$pre"
             val cap = if (fs.ext4 != null && t.name in SystemLayout.PARTITIONS) SystemLayout.Capture(fs.ext4, src, pre) else null
             var k = 0
@@ -1913,6 +1919,31 @@ object DeltaOta {
             val dpre = prefix ?: ""
             for (f in oldFiles.keys) if (f !in present) deletes.add("/$dpre$f" to false)
             for (l in oldLinks.keys) if (l !in present) deletes.add("/$dpre$l" to false)
+        } else {
+            // A full payload describes nothing of what the VM holds, so the guest folder of the partition is swept
+            // instead: whatever the new image does not have is dropped, and the partition ends up as the image says.
+            val base = if (newPre.isEmpty()) paths.root else guestFile(paths, "/${newPre.trimEnd('/')}")
+            if (base.isDirectory && !java.nio.file.Files.isSymbolicLink(base.toPath())) {
+                val keepTop = if (newAsRoot) KEEP_IN_ROOT else emptySet()
+                fun sweep(dir: File, rel: String) {
+                    val kids = dir.listFiles() ?: return
+                    for (k in kids) {
+                        val n = k.name
+                        if (n.isEmpty() || n == "." || n == ".." || n.contains('/') || n.contains('\u0000')) continue
+                        val r = if (rel.isEmpty()) n else "$rel/$n"
+                        val link = java.nio.file.Files.isSymbolicLink(k.toPath())
+                        // the guest's own data and the entries the ramdisk import path leaves out are not the partition's
+                        if (rel.isEmpty() && n in keepTop) continue
+                        if (newAsRoot && AbLayout.skipRootEntry(r, !link && k.isFile, link)) continue
+                        if (r !in present) {
+                            deletes.add("/$newPre$r" to (k.isDirectory && !link))
+                            continue
+                        }
+                        if (!link && k.isDirectory) sweep(k, r)
+                    }
+                }
+                sweep(base, "")
+            }
         }
         val layoutDest = if (t.name in SystemLayout.PARTITIONS) SystemLayout.file(paths.dir, t.name) else null
         return BlockSync(t.name, staged, deletes, links, dirs, if (layoutOk) newLayout else null, layoutDest, patched, added, emptyList())

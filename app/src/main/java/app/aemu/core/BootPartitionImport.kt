@@ -22,11 +22,21 @@ internal object BootPartitionImport {
             GuestStorageWriters.requireIdle(ctx)
             val paths = VmPaths(ctx, id)
             val old = ImageStore.get(ctx, id) ?: localizedError("VM no longer exists", R.string.err_vm_no_longer_exists)
-            require(!present(paths.dir)) { "VM already has a boot partition" }
-            require(!Files.exists(File(paths.dir, "boot.img").toPath(), NOFOLLOW_LINKS) &&
-                !Files.exists(File(paths.root, "init.rc").toPath(), NOFOLLOW_LINKS)) { "Conflicting boot path" }
             require(!Files.isSymbolicLink(paths.propsTemplate.toPath())) { "Unsafe property template" }
             for (dir in listOf(paths.dir, paths.root)) require(dir.isDirectory && !Files.isSymbolicLink(dir.toPath()))
+            // a forced import replaces what the VM has: every file it overwrites is moved aside first and put back on failure,
+            // and it is kept in .boot-old when the import succeeds, so the previous boot is still there to go back to
+            val aside = File(paths.dir, ".boot-old").apply { ImageStore.wipe(this); mkdirs() }
+            val parked = ArrayList<Pair<File, File>>()
+            fun park(file: File) {
+                if (!Files.exists(file.toPath(), NOFOLLOW_LINKS)) return
+                val to = File(aside, "${parked.size}-${file.name}")
+                Files.move(file.toPath(), to.toPath())
+                parked.add(to to file)
+            }
+            fun unpark() {
+                for ((from, to) in parked.asReversed()) runCatching { Files.move(from.toPath(), to.toPath()) }
+            }
             val name = PartitionImport.displayName(ctx, uri, "boot.img")
             val bytes = (ctx.contentResolver.openInputStream(uri) ?: localizedError("Cannot open boot image", R.string.err_cannot_open_boot_image)).use {
                 BootPartitionSource.read(it, name, ctx.cacheDir)
@@ -35,6 +45,7 @@ internal object BootPartitionImport {
             if (parsed == null && BootImage.isKernelOnly(bytes)) {
                 // GKI boot (Android 13+): kernel only. Nothing to unpack; keep it as the VM's boot.img and read its kernel version.
                 val target = File(paths.dir, "boot.img")
+                park(target)
                 target.writeBytes(BootImage.trimmed(bytes))
                 try {
                     val refreshed = old.copy(settings = BootImage.withKernelBanner(old.settings, bytes), sizeBytes = ImageStore.du(paths.dir))
@@ -44,7 +55,7 @@ internal object BootPartitionImport {
                         output.write(refreshed.toJson().toString(2).toByteArray(Charsets.UTF_8))
                         record.finishWrite(output)
                     } catch (t: Throwable) { record.failWrite(output); throw t }
-                } catch (t: Throwable) { Files.deleteIfExists(target.toPath()); throw t }
+                } catch (t: Throwable) { Files.deleteIfExists(target.toPath()); unpark(); throw t }
                 return@use
             }
             val entries = parsed ?: localizedError("No supported boot ramdisk found", R.string.err_no_supported_boot_ramdisk_found)
@@ -64,7 +75,7 @@ internal object BootPartitionImport {
                         if (!parent.exists()) missing += parent else require(parent.isDirectory)
                         parent = parent.parentFile ?: localizedError("Invalid ramdisk parent", R.string.err_invalid_ramdisk_parent)
                     }
-                    if (Files.exists(file.toPath(), NOFOLLOW_LINKS)) continue
+                    if (Files.exists(file.toPath(), NOFOLLOW_LINKS)) park(file)
                     for (dir in missing.asReversed()) { check(dir.mkdir()); created += dir }
                     when (entry.mode and 0xf000) {
                         0x4000 -> { check(file.mkdir()); created += file; Os.chmod(file.path, (entry.mode and 0xfff) or 0x1c0) }
@@ -81,7 +92,7 @@ internal object BootPartitionImport {
                 }
                 require(File(paths.root, "init.rc").isFile)
                 val analyzed = Analyzer(ctx, paths, entries).analyze(id, old.name, persistBuildProp = false)
-                File(paths.dir, "boot.img").also { created += it }.writeBytes(bytes)
+                File(paths.dir, "boot.img").also { park(it); created += it }.writeBytes(bytes)
                 val refreshed = analyzed.copy(name = old.name, settings = BootImage.withKernelBanner(old.settings, bytes), baseId = old.baseId,
                     oneTimeNote = old.oneTimeNote,
                     createdAt = old.createdAt, lastBootMs = old.lastBootMs, bootCount = old.bootCount,
@@ -94,6 +105,7 @@ internal object BootPartitionImport {
                 } catch (t: Throwable) { record.failWrite(output); throw t }
             } catch (t: Throwable) {
                 for (file in created.asReversed()) Files.deleteIfExists(file.toPath())
+                unpark()
                 if (props == null) Files.deleteIfExists(paths.propsTemplate.toPath()) else paths.propsTemplate.writeBytes(props)
                 throw t
             }
