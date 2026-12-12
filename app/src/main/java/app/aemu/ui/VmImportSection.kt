@@ -96,16 +96,14 @@ internal fun PartitionImportSection(img: GuestImage, busy: Boolean, setBusy: (Bo
                 .onFailure { message = ctx.getString(R.string.vm_import_failed, it.userMessage(ctx)) }
         }
     }
-    ListItem(
-        modifier = Modifier.fillMaxWidth(),
-        headlineContent = { Text(stringResource(R.string.vm_import_partition_headline)) },
-        supportingContent = { Text(message ?: stringResource(R.string.vm_import_partition_sub)) },
-        trailingContent = {
+    KsuListItem(
+        title = stringResource(R.string.vm_import_partition_headline),
+        description = message ?: stringResource(R.string.vm_import_partition_sub),
+        trailing = {
             TextButton(enabled = !busy && !picking, onClick = { picking = true; pickPartition.launch(arrayOf("*/*")) }) {
                 Text(stringResource(R.string.vm_import_partition_button))
             }
         },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     )
     pendingPartition?.let { uri ->
         val dir = remember(uri) { VmPaths(ctx, img.id).dir }

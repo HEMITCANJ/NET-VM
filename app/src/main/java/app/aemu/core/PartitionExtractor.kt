@@ -122,6 +122,11 @@ object PartitionExtractor {
             }
             is Source.Payload -> PayloadOta.apply(s.payload, s.manifest, s.update, old, dest, progress)
         }
+        // a package can name anything "recovery": what counts is the unpacked image, which must be a real Android boot image
+        if (part.name == "recovery" && !startsWithAndroidMagic(dest)) {
+            dest.delete()
+            throw IOException("not a recovery image: ${part.origin} does not start with ANDROID!")
+        }
         return dest
     }
 
@@ -242,6 +247,17 @@ object PartitionExtractor {
         h[2].toInt() == 3 && h[3].toInt() == 4
 
     private fun isAndroidImage(h: ByteArray) = h.size >= 8 && String(h, 0, 8, Charsets.ISO_8859_1) == "ANDROID!"
+
+    /** True when [file] really starts with the "ANDROID!" magic of a boot / recovery image. */
+    private fun startsWithAndroidMagic(file: File): Boolean {
+        if (!file.isFile || file.length() < 8) return false
+        val b = ByteArray(8)
+        FileChannel.open(file.toPath(), StandardOpenOption.READ).use { ch ->
+            val bb = ByteBuffer.wrap(b)
+            while (bb.hasRemaining()) if (ch.read(bb, bb.position().toLong()) < 0) return false
+        }
+        return isAndroidImage(b)
+    }
 
     private fun isSparse(h: ByteArray) = h.size >= 4 && ByteBuffer.wrap(h, 0, 4).order(java.nio.ByteOrder.LITTLE_ENDIAN).getInt(0) == SPARSE_MAGIC
 

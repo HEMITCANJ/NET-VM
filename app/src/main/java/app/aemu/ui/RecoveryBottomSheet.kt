@@ -40,6 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -442,13 +443,16 @@ internal fun RecoveryBottomSheet(img: GuestImage, onDismiss: () -> Unit, onSetti
         sheetState = state,
         containerColor = Color.Transparent,
     ) {
-        GlassSurface(
+        // the sheet itself is transparent, so that its corners are rounded: everything it shows sits on one opaque
+        // surface, otherwise the settings page underneath reads through the glass
+        Surface(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp).navigationBarsPadding(),
-            cornerRadius = 30.dp,
-            alpha = 0.10f,
-            contentPadding = PaddingValues(18.dp),
+            shape = RoundedCornerShape(30.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            tonalElevation = 0.dp,
+            shadowElevation = 8.dp,
         ) {
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(18.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),

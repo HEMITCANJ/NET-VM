@@ -498,13 +498,17 @@ fun SettingsSheet(
 
             if (category == SettingsCategory.ALL || category == SettingsCategory.RECOVERY) {
                 SectionTitle(stringResource(R.string.netvm_recovery_category))
-                RecoverySection(img, resetting, { resetting = it }, {
-                    // boot the saved settings, not the unsaved ones: the VM process reads them from disk
-                    onSave(s, name)
-                    VmActivity.start(ctx, img.id, recovery = true)
-                }, applySettings = { s = it })
-                OtaSection(img, resetting) { resetting = it }
-                PartitionImportSection(img, resetting) { resetting = it }
+                // one KernelSU-style group: recovery, delta OTA and partition import are rows of the same card
+                KsuGroup {
+                    RecoverySection(img, resetting, { resetting = it }, {
+                        // boot the saved settings, not the unsaved ones: the VM process reads them from disk
+                        onSave(s, name)
+                        VmActivity.start(ctx, img.id, recovery = true)
+                    }, applySettings = { s = it })
+                    OtaSection(img, resetting) { resetting = it }
+                    PartitionImportSection(img, resetting) { resetting = it }
+                }
+                Spacer(Modifier.height(8.dp))
                 RootSection(img.copy(settings = s), img.settings.rootMethod, resetting, { resetting = it }) { s = s.copy(rootMethod = it) }
                 Spacer(Modifier.height(8.dp))
             }
@@ -1701,15 +1705,14 @@ private fun OtaSection(img: GuestImage, busy: Boolean, setBusy: (Boolean) -> Uni
                 .onFailure { message = appCtx.getString(R.string.vs_ota_failed, it.userMessage(appCtx)) }
         }
     }
-    ListItem(
-        headlineContent = { Text(stringResource(R.string.vs_ota_install)) },
-        supportingContent = { Text(message ?: stringResource(R.string.vs_ota_sub)) },
-        trailingContent = {
+    KsuListItem(
+        title = stringResource(R.string.vs_ota_install),
+        description = message ?: stringResource(R.string.vs_ota_sub),
+        trailing = {
             TextButton(enabled = !busy && !picking, onClick = { picking = true; pick.launch(arrayOf("*/*")) }) {
                 Text(stringResource(R.string.vs_ota_button))
             }
         },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     )
     prepared?.let { p ->
         AlertDialog(

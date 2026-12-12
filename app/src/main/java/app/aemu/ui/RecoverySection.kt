@@ -115,26 +115,16 @@ internal fun RecoverySection(
         }
     }
 
-    GlassCard(modifier = Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
-        Column {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Rounded.HealthAndSafety, null, tint = MaterialTheme.colorScheme.primary)
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.netvm_recovery_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                GlassPill(stringResource(if (installed) R.string.netvm_recovery_ready else R.string.netvm_recovery_missing))
-            }
-            Spacer(Modifier.height(10.dp))
-            Text(stringResource(R.string.netvm_recovery_sub), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Column {
+        // every row of the recovery hub lives in the settings page's KsuGroup: this section only emits the rows
+        KsuListItem(
+            title = stringResource(R.string.netvm_recovery_title),
+            description = "$status\n${stringResource(R.string.netvm_recovery_sub)}",
+            showDivider = false,
+            trailing = { GlassPill(stringResource(if (installed) R.string.netvm_recovery_ready else R.string.netvm_recovery_missing)) },
+        )
+        KsuListItem(
+            trailing = {
                 Button(
                     onClick = onBootRecovery,
                     enabled = !busy && !picking && installed && !running,
@@ -143,31 +133,31 @@ internal fun RecoverySection(
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.netvm_recovery_boot))
                 }
+                Spacer(Modifier.width(8.dp))
                 TextButton(
                     enabled = !busy && !picking && !running,
                     onClick = { picking = true; pick.launch(arrayOf("*/*")) },
                 ) { Text(stringResource(R.string.netvm_recovery_flash)) }
+                Spacer(Modifier.width(8.dp))
                 TextButton(
                     enabled = !busy && !picking && !running,
                     onClick = { sheet = true },
                 ) { Text(stringResource(R.string.netvm_flash_open)) }
-            }
-            if (running) {
-                Text(stringResource(R.string.netvm_recovery_stop_first), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error)
-            }
-            message?.let {
-                Spacer(Modifier.height(6.dp))
-                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Spacer(Modifier.height(12.dp))
-            // KernelSU needs a guest kernel; this engine runs the firmware in userspace. Say so where the choice is made.
-            Row(verticalAlignment = Alignment.Top) {
-                Icon(Icons.Rounded.SystemUpdateAlt, null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.netvm_kernelsu_note), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            },
+        )
+        // KernelSU needs a guest kernel; this engine runs the firmware in userspace. Say so where the choice is made.
+        KsuListItem(
+            description = stringResource(R.string.netvm_kernelsu_note),
+            trailing = { Icon(Icons.Rounded.SystemUpdateAlt, null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(18.dp)) },
+        )
+        val notes = listOfNotNull(
+            message,
+            stringResource(R.string.netvm_recovery_stop_first).takeIf { running },
+        )
+        if (notes.isNotEmpty()) {
+            KsuListItem(
+                description = notes.joinToString("\n"),
+            )
         }
     }
     // the 刷入 / 管理 sheet: flashing, what is flashed, and the two rescue actions

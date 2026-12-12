@@ -15,7 +15,7 @@ import java.security.MessageDigest
  *
  * What makes it safe to point at a file that matters:
  *  - the target is copied to "<target>.bak" before the first byte is written;
- *  - every write goes to the offset it was read from (the channel position is checked against the running count), so a
+ *  - every write goes to the offset it was read from (the target's size is checked against the running count), so a
  *    short read or a short write can never shift the rest of the image;
  *  - the SHA-256 of what was written is computed on the way, and the target is read back afterwards: a size or checksum
  *    mismatch is a failure, not a silent half-flash;
@@ -92,7 +92,8 @@ object ImageBlockWriter {
                         buf.limit(want)
                         while (buf.hasRemaining()) {
                             val n = src.read(buf, pos + (want - buf.remaining()))
-                            if (n < 0) throw IOException("the source image ends early (at $pos of $total bytes)")
+                            // a positional read that moves nothing would spin forever: treat it as the end of the source
+                            if (n <= 0) throw IOException("the source image ends early (at $pos of $total bytes)")
                         }
                         md.update(buf.array(), 0, want)
                         buf.flip()
@@ -103,8 +104,9 @@ object ImageBlockWriter {
                             at += n
                         }
                         pos += want
-                        // the block lands exactly where it was read from: a drifted position would shift every later block
-                        if (dst.position() != pos) throw IOException("the target position drifted ($pos expected, ${dst.position()} found)")
+                        // the block lands exactly where it was read from: a drifted offset would shift every later block.
+                        // The writes are positional, so they never move the channel position: the file size is what tells.
+                        if (dst.size() != pos) throw IOException("the target position drifted ($pos expected, ${dst.size()} found)")
                         progress(pos, total)
                     }
                     dst.force(true)
@@ -146,7 +148,7 @@ object ImageBlockWriter {
                     buf.limit(want)
                     while (buf.hasRemaining()) {
                         val n = src.read(buf, pos + (want - buf.remaining()))
-                        if (n < 0) throw IOException("${from.name} ends early")
+                        if (n <= 0) throw IOException("${from.name} ends early")
                     }
                     buf.flip()
                     var at = pos
