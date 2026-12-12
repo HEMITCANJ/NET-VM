@@ -71,7 +71,7 @@ object PartitionExtractor {
     )
 
     private const val HEAD = 64 * 1024
-    private const val SPARSE_MAGIC = 0xED26FF3A
+    private const val SPARSE_MAGIC = 0xED26FF3A.toInt()
     /** Boot-side partitions that carry no file system; listed so that they can be flashed, never unpacked. */
     private val BOOT_SIDE = setOf("vendor_boot", "init_boot", "dtbo", "vbmeta", "vbmeta_system", "vbmeta_vendor", "bootloader", "aboot")
 

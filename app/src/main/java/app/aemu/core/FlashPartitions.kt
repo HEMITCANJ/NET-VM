@@ -101,7 +101,9 @@ internal object FlashPartitions {
             else -> File(File(paths.dir, "flash"), "$name.img")
         }
         progress("writing $name")
-        val written = ImageBlockWriter.write(raw, target) { d, t -> progress("$name: writing ${if (t > 0) d * 100 / t else 100}%") }
+        val written = ImageBlockWriter.write(raw, target, progress = { d, t ->
+            progress("$name: writing ${if (t > 0) d * 100 / t else 100}%")
+        })
         val note = when {
             name == "boot" -> applyBoot(ctx, paths, raw)
             name == "recovery" -> applyRecovery(paths, raw)
