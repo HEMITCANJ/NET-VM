@@ -46,16 +46,17 @@ private val Light = lightColorScheme(
 )
 
 private val Dark = darkColorScheme(
-    primary = Color(0xFF3DDC84), onPrimary = Color(0xFF003D1A),
-    primaryContainer = Color(0xFF0A5C30), onPrimaryContainer = Color(0xFFB8F5D0),
+    primary = Color(0xFF3DDC84), onPrimary = Color(0xFF00391A),
+    primaryContainer = Color(0xFF0B3D24), onPrimaryContainer = Color(0xFFB8F5D0),
     secondary = Color(0xFF7FA9FF), onSecondary = Color(0xFF002050),
-    secondaryContainer = Color(0xFF1A3A6E), onSecondaryContainer = Color(0xFFD6E4FF),
-    tertiary = Color(0xFF7CE7C4), onTertiary = Color(0xFF00382A),
-    tertiaryContainer = Color(0xFF0A4838), onTertiaryContainer = Color(0xFFB0F0DC),
-    background = Color(0xFF0A0C10), surface = Color(0xFF0A0C10),
-    surfaceContainer = Color(0xFF11141B), surfaceContainerHigh = Color(0xFF171B24),
-    surfaceContainerHighest = Color(0xFF1D2230), surfaceContainerLow = Color(0xFF0D1016),
-    outline = Color(0xFF6C7486), outlineVariant = Color(0xFF2A2F3A),
+    secondaryContainer = Color(0xFF16294D), onSecondaryContainer = Color(0xFFD6E4FF),
+    tertiary = Color(0xFF9B7BFF), onTertiary = Color(0xFF241056),
+    tertiaryContainer = Color(0xFF2A1D57), onTertiaryContainer = Color(0xFFE3DBFF),
+    background = Color(0xFF06080C), surface = Color(0xFF06080C),
+    surfaceContainerLowest = Color(0xFF04060A), surfaceContainerLow = Color(0xFF0A0E14),
+    surfaceContainer = Color(0xFF0E131B), surfaceContainerHigh = Color(0xFF141B25),
+    surfaceContainerHighest = Color(0xFF1B2331),
+    outline = Color(0xFF6C7486), outlineVariant = Color(0xFF2A3140),
     error = Color(0xFFFF6B6B),
 )
 
@@ -156,32 +157,6 @@ fun AemuTheme(forceDark: Boolean? = null, content: @Composable () -> Unit) {
 fun NetVmTheme(forceDark: Boolean? = null, content: @Composable () -> Unit) =
     AemuTheme(forceDark, content)
 
-/**
- * iOS 26 liquid glass surface.
- *
- * A translucent panel with a hairline border and top-edge highlight — the three cues that make
- * glass read as glass. Backdrop blur is approximated with a translucent fill since we cannot
- * sample the composition behind us.
- */
-@Composable
-fun GlassSurface(
-    modifier: Modifier = Modifier,
-    cornerRadius: Dp = 20.dp,
-    alpha: Float = 0.08f,
-    borderAlpha: Float = 0.12f,
-    content: @Composable BoxScope.() -> Unit,
-) {
-    val shape = RoundedCornerShape(cornerRadius)
-    val surfaceColor = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
-    val borderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = borderAlpha)
-
-    Box(
-        modifier = modifier
-            .clip(shape)
-            .background(surfaceColor)
-            .border(1.dp, borderColor, shape),
-        content = content,
-    )
-}
+// GlassSurface lives in GlassUi.kt: one implementation for the whole app (gradient fill, rim, top highlight, shadow).
 
 val Mono = TextStyle(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, fontSize = 11.sp, lineHeight = 14.sp)

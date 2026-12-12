@@ -33,10 +33,12 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.FileOpen
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.List
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -119,6 +121,7 @@ fun MachineCard(
     modifier: Modifier = Modifier,
     onStart: () -> Unit,
     onSettings: () -> Unit,
+    onRecovery: () -> Unit = onSettings,
     onRename: () -> Unit,
     onNewMachine: () -> Unit,
     onReset: () -> Unit,
@@ -127,74 +130,119 @@ fun MachineCard(
     active: Boolean = false,
 ) {
     val ctx = LocalContext.current
-    val press = remember { MutableInteractionSource() }
-    val pressed by press.collectIsPressedAsState()
-    // expressive press: the card gives a little under the finger and springs back
-    val scale by animateFloatAsState(if (pressed) 0.96f else 1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), label = "press")
     var menu by remember { mutableStateOf(false) }
-    ElevatedCard(
+    GlassSurface(
+        modifier = modifier,
+        cornerRadius = 28.dp,
+        alpha = 0.085f,
         onClick = onStart,
-        interactionSource = press,
-        shape = MaterialTheme.shapes.extraLarge,
-        modifier = modifier.graphicsLayer { scaleX = scale; scaleY = scale },
     ) {
-        Box(
-            Modifier.padding(8.dp).fillMaxWidth().aspectRatio(0.9f).clip(RoundedCornerShape(24.dp))
-                .background(Brush.linearGradient(skinColors(img))),
-        ) {
-            Text(img.skin, style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.9f),
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = 14.dp, end = 48.dp))
-            Box(Modifier.align(Alignment.TopEnd)) {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.menu), tint = Color.White) }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(stringResource(R.string.settings)) }, leadingIcon = { Icon(Icons.Rounded.Tune, null) },
-                        onClick = { menu = false; onSettings() })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.rename)) }, leadingIcon = { Icon(Icons.Rounded.Edit, null) },
-                        onClick = { menu = false; onRename() })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.new_machine)) }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
-                        onClick = { menu = false; onNewMachine() })
-                    if (onMoveToFolder != null) DropdownMenuItem(text = { Text(stringResource(R.string.folder_move)) }, leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
-                        onClick = { menu = false; onMoveToFolder() })
-                    HorizontalDivider()
-                    DropdownMenuItem(text = { Text(stringResource(R.string.reset_data)) }, leadingIcon = { Icon(Icons.Rounded.RestartAlt, null) },
-                        onClick = { menu = false; onReset() })
-                    DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = { Icon(Icons.Rounded.Delete, null) },
-                        onClick = { menu = false; onDelete() })
+        Column {
+            Box(
+                Modifier.padding(8.dp).fillMaxWidth().aspectRatio(0.95f).clip(RoundedCornerShape(22.dp))
+                    .background(Brush.linearGradient(skinColors(img))),
+            ) {
+                // liquid-glass sheen across the "screen"
+                Box(
+                    Modifier.matchParentSize().background(
+                        Brush.linearGradient(
+                            listOf(Color.White.copy(alpha = 0.16f), Color.Transparent, Color.Black.copy(alpha = 0.14f)),
+                            start = androidx.compose.ui.geometry.Offset.Zero,
+                            end = androidx.compose.ui.geometry.Offset(900f, 1300f),
+                        )
+                    )
+                )
+                GlassPill(
+                    img.skin,
+                    modifier = Modifier.align(Alignment.TopStart).padding(start = 10.dp, top = 10.dp),
+                    tint = Color.White,
+                )
+                Box(Modifier.align(Alignment.TopEnd)) {
+                    IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.menu), tint = Color.White) }
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.netvm_recovery_menu)) }, leadingIcon = { Icon(Icons.Rounded.HealthAndSafety, null) },
+                            onClick = { menu = false; onRecovery() })
+                        HorizontalDivider()
+                        DropdownMenuItem(text = { Text(stringResource(R.string.settings)) }, leadingIcon = { Icon(Icons.Rounded.Tune, null) },
+                            onClick = { menu = false; onSettings() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.rename)) }, leadingIcon = { Icon(Icons.Rounded.Edit, null) },
+                            onClick = { menu = false; onRename() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.new_machine)) }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
+                            onClick = { menu = false; onNewMachine() })
+                        if (onMoveToFolder != null) DropdownMenuItem(text = { Text(stringResource(R.string.folder_move)) }, leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
+                            onClick = { menu = false; onMoveToFolder() })
+                        HorizontalDivider()
+                        DropdownMenuItem(text = { Text(stringResource(R.string.reset_data)) }, leadingIcon = { Icon(Icons.Rounded.RestartAlt, null) },
+                            onClick = { menu = false; onReset() })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.delete)) }, leadingIcon = { Icon(Icons.Rounded.Delete, null) },
+                            onClick = { menu = false; onDelete() })
+                    }
                 }
+                Column(Modifier.align(Alignment.Center).padding(bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(img.release.substringBefore(' ').take(5), style = MaterialTheme.typography.displaySmall,
+                        fontWeight = FontWeight.Bold, color = Color.White)
+                    Text("API ${img.api}", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.85f))
+                }
+                FilledIconButton(
+                    onClick = onStart,
+                    shapes = IconButtonDefaults.shapes(),
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = Color.White.copy(alpha = 0.92f),
+                        contentColor = skinColors(img).last(),
+                    ),
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp).size(44.dp),
+                ) { Icon(Icons.Rounded.PlayArrow, stringResource(if (active) R.string.open_vm else R.string.start)) }
+                // a machine that runs in the background (its tab was minimized): a green dot, the button opens it
+                if (active) Box(Modifier.align(Alignment.BottomStart).padding(16.dp).size(10.dp).background(NetVmGreen, CircleShape))
             }
-            Column(Modifier.align(Alignment.Center).padding(bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(img.release.substringBefore(' ').take(5), style = MaterialTheme.typography.displaySmall,
-                    fontWeight = FontWeight.Bold, color = Color.White)
-                Text("API ${img.api}", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.8f))
+            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp, top = 2.dp)) {
+                Text(img.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(
+                    listOfNotNull(
+                        img.settings.let { "${it.width}×${it.height}" },
+                        Formatter.formatShortFileSize(ctx, img.sizeBytes),
+                        if (img.lastBootMs > 0) "${img.lastBootMs / 1000} s" else null,
+                    ).joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
+                )
+                if (baseName != null) Text(stringResource(R.string.container_of, baseName), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            FilledIconButton(
-                onClick = onStart,
-                shapes = IconButtonDefaults.shapes(),
-                colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color.White, contentColor = skinColors(img).last()),
-                modifier = Modifier.align(Alignment.BottomEnd).padding(10.dp).size(44.dp),
-            ) { Icon(Icons.Rounded.PlayArrow, stringResource(if (active) R.string.open_vm else R.string.start)) }
-            // a machine that runs in the background (its tab was minimized): a green dot, the button opens it
-            if (active) Box(Modifier.align(Alignment.TopStart).padding(12.dp).size(10.dp).background(Color(0xFF4CAF50), CircleShape))
-        }
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp)) {
-            Text(img.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(
-                listOfNotNull(
-                    img.settings.let { "${it.width}×${it.height}" },
-                    Formatter.formatShortFileSize(ctx, img.sizeBytes),
-                    if (img.lastBootMs > 0) "${img.lastBootMs / 1000} s" else null,
-                ).joinToString(" · "),
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
-            )
-            if (baseName != null) Text(stringResource(R.string.container_of, baseName), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
-/** "+": an M3 Expressive FAB menu — import a firmware file, open the firmware library, or make a folder. */
+/**
+ * The ROM Market entry on the home screen: a glass banner instead of a buried menu item. The market itself is a
+ * placeholder for now (links are added at release); its archive inspector already detects README and preview images.
+ */
 @Composable
+fun RomMarketBanner(onOpen: () -> Unit) {
+    GlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        cornerRadius = 26.dp,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+        onClick = onOpen,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(46.dp).clip(RoundedCornerShape(15.dp))
+                    .background(Brush.linearGradient(listOf(NetVmGreen, NetVmBlue, NetVmViolet))),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Rounded.Storefront, null, tint = Color.White) }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.netvm_market_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.netvm_market_banner_sub), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            Spacer(Modifier.width(8.dp))
+            GlassPill(stringResource(R.string.netvm_market_soon))
+        }
+    }
+}
+
+/** "+": an M3 Expressive FAB menu — import a firmware file, open the firmware library, or make a folder. */@Composable
 fun HomeFab(expanded: Boolean, onToggle: (Boolean) -> Unit, onImport: () -> Unit, onCatalog: () -> Unit, onLibrary: () -> Unit, onNewFolder: () -> Unit) {
     FloatingActionButtonMenu(
         expanded = expanded,

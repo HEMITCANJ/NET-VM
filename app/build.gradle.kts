@@ -120,6 +120,8 @@ dependencies {
     val bom = platform("androidx.compose:compose-bom:2025.11.00")
     implementation(bom)
     implementation("androidx.core:core-ktx:1.17.0")
+    // NETVM: applies the startup baseline profile (src/main/baseline-prof.txt) on first launch
+    implementation("androidx.profileinstaller:profileinstaller:1.4.1")
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")

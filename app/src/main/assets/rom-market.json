@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "NETVM ROM Market links. The market screen reads this file at startup. Add entries as they become available: name, android, tag (GSI / ROM / Recovery), url (https, direct download or page), note. README and preview images inside a downloaded archive are detected automatically by the in-app inspector.",
+  "entries": []
+}

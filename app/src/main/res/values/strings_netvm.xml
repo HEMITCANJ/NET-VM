@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added for NETVM, 2026-12-12: recovery hub and ROM Market (other languages fall back to these). -->
+<resources>
+    <string name="netvm_recovery_category">Recovery</string>
+    <string name="netvm_recovery_menu">Recovery &amp; flash</string>
+    <string name="netvm_recovery_title">Recovery</string>
+    <string name="netvm_recovery_sub">Flash root packages, OTA updates, recovery, boot and vendor images into this machine while it is stopped. Nothing is applied while it is running.</string>
+    <string name="netvm_recovery_none">No recovery image in this machine</string>
+    <string name="netvm_recovery_stock">Stock recovery</string>
+    <string name="netvm_recovery_ready">Ready</string>
+    <string name="netvm_recovery_missing">Missing</string>
+    <string name="netvm_recovery_boot">Boot recovery</string>
+    <string name="netvm_recovery_flash">Flash recovery image…</string>
+    <string name="netvm_recovery_stop_first">Stop the machine to flash an image or boot its recovery.</string>
+    <string name="netvm_recovery_flashing">Flashing the recovery image…</string>
+    <string name="netvm_recovery_flashed">Recovery image flashed. Boot recovery to use it.</string>
+    <string name="netvm_kernelsu_note">KernelSU needs a kernel inside the guest. NETVM runs the firmware in userspace, so choose Magisk, SuperSU or ChainsDD below for root.</string>
+
+    <string name="netvm_market_title">ROM Market</string>
+    <string name="netvm_market_tagline">Android images, ready to boot</string>
+    <string name="netvm_market_hero_sub">Download links arrive with the first release. Until then the catalog is still one tap away, and any archive you already have can be inspected here: its README and preview images are detected automatically.</string>
+    <string name="netvm_market_banner_sub">Links arrive with the release. Inspect any ROM archive for its README and previews.</string>
+    <string name="netvm_market_soon">Coming soon</string>
+    <string name="netvm_market_inspect_title">Inspect a ROM archive</string>
+    <string name="netvm_market_inspect_sub">Pick a ZIP: the README becomes the description and the preview images are shown as a gallery.</string>
+    <string name="netvm_market_choose">Choose archive</string>
+    <string name="netvm_market_inspecting">Reading…</string>
+    <string name="netvm_market_add_library">Add to library</string>
+    <string name="netvm_market_need_file">This file cannot be read. Pick it from internal storage instead.</string>
+    <string name="netvm_market_not_zip">No README or preview images were found (the file may not be a ZIP).</string>
+    <string name="netvm_market_archive">ROM archive</string>
+    <string name="netvm_market_archive_stats">%1$d files in the archive</string>
+    <string name="netvm_market_previews">%1$d preview images</string>
+    <string name="netvm_market_links">Market links</string>
+    <string name="netvm_market_links_empty">No links yet. They are added to rom-market.json with the first release.</string>
+    <string name="netvm_market_catalog">Open the ROM catalog</string>
+</resources>

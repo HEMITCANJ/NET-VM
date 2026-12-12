@@ -158,7 +158,8 @@ internal fun VmTabStrip(
     val cs = MaterialTheme.colorScheme
     var closing by remember { mutableStateOf<TabRegistry.Tab?>(null) }
 
-    Surface(modifier.fillMaxWidth(), color = cs.surfaceContainer) {
+    // NETVM: the tab bar is a glass strip over the aurora backdrop instead of an opaque slab
+    Surface(modifier.fillMaxWidth(), color = cs.surfaceContainer.copy(alpha = 0.82f)) {
         Column(if (topInset) Modifier.statusBarsPadding() else Modifier) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Row(

@@ -59,6 +59,7 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
@@ -106,6 +107,7 @@ import app.aemu.update.ReleaseInfo
 import app.aemu.update.UpdateState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
@@ -210,7 +212,9 @@ private fun HomeWithTabs(model: LibraryModel) {
     Column(Modifier.fillMaxSize()) {
         if (bar) VmTabStrip(tabs = tabs, current = null, topInset = true)
         Box(Modifier.weight(1f).fillMaxWidth()
-            .then(if (bar) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)) { Library(model) }
+            .then(if (bar) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)) {
+            NetVmBackdrop(Modifier.fillMaxSize()) { Library(model) }
+        }
     }
 }
 
@@ -232,6 +236,8 @@ fun Library(model: LibraryModel) {
     // built-in browser by default: sorting by date / size, and several files (system + boot, ...) become one machine
     val pick = rememberFilePicker(multiple = true) { uris -> if (uris.isNotEmpty()) model.import(uris) }
     var settingsFor by remember { mutableStateOf<GuestImage?>(null) }
+    var settingsInitial by remember { mutableStateOf(SettingsCategory.ALL) }
+    var recoveryFor by remember { mutableStateOf<GuestImage?>(null) }
     var deleteFor by remember { mutableStateOf<GuestImage?>(null) }
     var resetFor by remember { mutableStateOf<GuestImage?>(null) }
     var renameFor by remember { mutableStateOf<GuestImage?>(null) }
@@ -310,11 +316,19 @@ fun Library(model: LibraryModel) {
     }
 
     Scaffold(
+        containerColor = Color.Transparent,
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             LargeFlexibleTopAppBar(
                 title = { SunsetTitle() },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
+                ),
                 actions = {
+                    IconButton(onClick = { ctx.startActivity(Intent(ctx, RomMarketActivity::class.java)) }) {
+                        Icon(Icons.Rounded.Storefront, stringResource(R.string.netvm_market_title))
+                    }
                     IconButton(onClick = { ctx.startActivity(Intent(ctx, RomCatalogActivity::class.java)) }) {
                         Icon(Icons.Rounded.List, stringResource(R.string.catalog_title))
                     }
@@ -352,6 +366,7 @@ fun Library(model: LibraryModel) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item(span = full) { StorageAccessCard() }
+                item(span = full) { RomMarketBanner { ctx.startActivity(Intent(ctx, RomMarketActivity::class.java)) } }
                 item(span = full) {
                     AnimatedVisibility(imp.active || imp.error != null || imp.done != null) {
                         ImportCard(imp, onCancel = model::cancelImport, onDismiss = model::dismissImport)
@@ -380,7 +395,8 @@ fun Library(model: LibraryModel) {
                                     .then(if (row.folderId != null) Modifier.border(2.dp, folderEdge, MaterialTheme.shapes.extraLarge) else Modifier),
                                 active = img.id in activeVmIds,
                                 onStart = { VmActivity.start(ctx, img.id) },
-                                onSettings = { settingsFor = img },
+                                onSettings = { settingsInitial = SettingsCategory.ALL; settingsFor = img },
+                                onRecovery = { recoveryFor = img },
                                 onRename = { renameFor = img },
                                 onNewMachine = { containerFrom = img },
                                 onReset = { resetFor = img },
@@ -443,6 +459,7 @@ fun Library(model: LibraryModel) {
                         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 120.dp),
                     ) {
                         item { StorageAccessCard() }
+                        item { RomMarketBanner { ctx.startActivity(Intent(ctx, RomMarketActivity::class.java)) } }
                         item { if (!imp.active) FirmwareFolderCard(onImport = { f -> model.import(android.net.Uri.fromFile(f)) }) }
                         item {
                             AnimatedVisibility(imp.active || imp.error != null || imp.done != null) {
@@ -477,7 +494,7 @@ fun Library(model: LibraryModel) {
                                         ImageCard(
                                             img,
                                             onStart = { VmActivity.start(ctx, img.id) },
-                                            onSettings = { settingsFor = img },
+                                            onSettings = { settingsInitial = SettingsCategory.ALL; settingsFor = img },
                                             onRename = { renameFor = img },
                                             onDelete = { deleteFor = img },
                                             onMoveToFolder = { moveFor = img },
@@ -497,7 +514,13 @@ fun Library(model: LibraryModel) {
     }
 
     settingsFor?.let { img ->
-        SettingsSheet(img, onDismiss = { settingsFor = null }, onSave = { s, name -> model.updateSettings(img, s, name); settingsFor = null })
+        SettingsSheet(img, onDismiss = { settingsFor = null }, onSave = { s, name -> model.updateSettings(img, s, name); settingsFor = null },
+            initialCategory = settingsInitial)
+    }
+    recoveryFor?.let { img ->
+        SettingsSheet(img, onDismiss = { recoveryFor = null },
+            onSave = { s, name -> model.updateSettings(img, s, name); recoveryFor = null },
+            initialCategory = SettingsCategory.RECOVERY)
     }
     // an archive with several images of one partition: the import waits here for the pick
     imp.choice?.let { c ->

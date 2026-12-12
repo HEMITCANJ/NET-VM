@@ -138,13 +138,14 @@ private fun ramText(mb: Int): String =
     else if (mb % 1024 == 0) "${mb / 1024} GB"
     else String.format(java.util.Locale.ROOT, "%.1f GB", mb / 1024.0) + " (" + mb + " MB)"
 
-private enum class SettingsCategory(val titleRes: Int) {
+enum class SettingsCategory(val titleRes: Int) {
     ALL(R.string.vs_sec_all),
     SCREEN(R.string.vs_screen),
     EMULATION(R.string.vs_sec_emulation),
     MEMORY(R.string.vs_sec_memory),
     OS_BEHAVIOR(R.string.vs_sec_os_behavior),
     HARDWARE(R.string.vs_sec_hardware),
+    RECOVERY(R.string.netvm_recovery_category),
     OS_IMAGE(R.string.vs_sec_os_image),
     INPUT(R.string.vs_sec_input),
     DEBUG(R.string.vs_sec_debug),
@@ -152,12 +153,14 @@ private enum class SettingsCategory(val titleRes: Int) {
 
 @Composable
 private fun CategoryCard(title: String, content: @Composable () -> Unit) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+    // NETVM: the settings cards are glass panels (translucent fill, hairline rim) instead of opaque cards
+    GlassCard(
         modifier = Modifier.fillMaxWidth(),
+        cornerRadius = 24.dp,
+        alpha = 0.055f,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(14.dp),
     ) {
-        Column(Modifier.padding(14.dp)) {
+        Column {
             Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             content()
@@ -166,10 +169,15 @@ private fun CategoryCard(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-fun SettingsSheet(img: GuestImage, onDismiss: () -> Unit, onSave: (VmSettings, String) -> Unit) {
+fun SettingsSheet(
+    img: GuestImage,
+    onDismiss: () -> Unit,
+    onSave: (VmSettings, String) -> Unit,
+    initialCategory: SettingsCategory = SettingsCategory.ALL,
+) {
     var s by remember { mutableStateOf(img.settings) }
     var name by remember { mutableStateOf(img.name) }
-    var selectedCategory by remember { mutableStateOf(SettingsCategory.ALL) }
+    var selectedCategory by remember { mutableStateOf(initialCategory) }
     var isExpanded by remember { mutableStateOf(false) }
     var widthFraction by remember { mutableFloatStateOf(0.92f) }
     var heightFraction by remember { mutableFloatStateOf(0.88f) }
@@ -485,16 +493,26 @@ fun SettingsSheet(img: GuestImage, onDismiss: () -> Unit, onSave: (VmSettings, S
                 Spacer(Modifier.height(8.dp))
             }
 
-            if (category == SettingsCategory.ALL || category == SettingsCategory.OS_IMAGE) {
-                SectionTitle(stringResource(R.string.vs_sec_os_image))
+            if (category == SettingsCategory.ALL || category == SettingsCategory.RECOVERY) {
+                SectionTitle(stringResource(R.string.netvm_recovery_category))
+                RecoverySection(img, resetting, { resetting = it }) {
+                    // boot the saved settings, not the unsaved ones: the VM process reads them from disk
+                    onSave(s, name)
+                    VmActivity.start(ctx, img.id, recovery = true)
+                }
                 OtaSection(img, resetting) { resetting = it }
                 PartitionImportSection(img, resetting) { resetting = it }
+                RootSection(img.copy(settings = s), img.settings.rootMethod, resetting, { resetting = it }) { s = s.copy(rootMethod = it) }
+                Spacer(Modifier.height(8.dp))
+            }
+
+            if (category == SettingsCategory.ALL || category == SettingsCategory.OS_IMAGE) {
+                SectionTitle(stringResource(R.string.vs_sec_os_image))
                 VmExportSection(img, s, resetting) { resetting = it }
                 VmFilesSection(img, resetting)
                 VmImportSection(img, resetting, { resetting = it }) { s = it }
                 VmHostFileImportSection(img, resetting)
                 CscImportSection(img, resetting) { resetting = it }
-                RootSection(img.copy(settings = s), img.settings.rootMethod, resetting, { resetting = it }) { s = s.copy(rootMethod = it) }
                 SettingAction(
                     title = stringResource(R.string.vm_reset_data),
                     description = stringResource(R.string.vm_reset_sub),

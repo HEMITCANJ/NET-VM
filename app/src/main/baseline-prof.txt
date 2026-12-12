@@ -1,0 +1,12 @@
+# NETVM startup baseline profile: the classes the launcher path touches before the first frame is drawn.
+# AGP compiles this into the APK; ProfileInstaller applies it on first launch, so the library opens without the
+# interpreter/JIT warm-up that otherwise shows up as a stutter on the first scroll.
+Lapp/aemu/AemuApp;
+Lapp/aemu/ui/MainActivity;
+Lapp/aemu/ui/LibraryModel;
+Lapp/aemu/ui/ThemeKt;
+Lapp/aemu/ui/GlassUiKt;
+Lapp/aemu/ui/HomeKt;
+Lapp/aemu/core/ImageStore;
+Lapp/aemu/core/GuestImage;
+Lapp/aemu/core/VmSettings;
