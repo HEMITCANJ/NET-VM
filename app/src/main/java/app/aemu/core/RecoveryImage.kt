@@ -43,12 +43,27 @@ object RecoveryImage {
         }.getOrDefault(false)
     }
 
-    /** Unpacks a recovery (or boot) image; false when it holds no /sbin/recovery. */
+    /** Unpacks a recovery (or boot) image; false only when it holds no ramdisk at all. */
     fun install(paths: VmPaths, image: ByteArray, log: (String) -> Unit): Boolean {
         val rd = runCatching { BootImage.ramdisk(image) }.getOrNull()
-        if (rd.isNullOrEmpty() || rd.none { it.name == "sbin/recovery" }) { log("recovery: image has no /sbin/recovery"); return false }
+        if (rd.isNullOrEmpty()) { log("recovery: the image has no ramdisk"); return false }
+        // not every recovery keeps its entry point at /sbin/recovery (some start it from init, some from system/bin):
+        // a valid ramdisk is never refused for that, the engine has the last word when the machine boots it
+        if (rd.none { plain(it.name) == "sbin/recovery" }) {
+            val other = ENTRY_POINTS.firstOrNull { p -> rd.any { plain(it.name) == p } }
+            log(
+                "recovery: no /sbin/recovery in the ramdisk" +
+                    (other?.let { ", found /$it instead" } ?: ", no known entry point; unpacking it anyway"),
+            )
+        }
         return installEntries(paths, rd, log)
     }
+
+    /** Where a recovery may be started from, in the order they are looked for when /sbin/recovery is missing. */
+    private val ENTRY_POINTS = listOf("system/bin/recovery", "init", "init.rc")
+
+    /** A ramdisk entry's path without the "./" or "/" some packers put in front of it. */
+    private fun plain(name: String) = name.removePrefix("./").trimStart('/')
 
     /**
      * Early Samsung kernels (Galaxy S / Tab, Froyo and Gingerbread) carry the recovery inside the kernel: the one built-in

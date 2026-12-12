@@ -118,7 +118,7 @@ internal object FlashPartitions {
     /** A recovery image: its ramdisk replaces the one the VM boots into. */
     private fun applyRecovery(paths: VmPaths, raw: File): String {
         if (raw.length() > RECOVERY_LIMIT) error("not a recovery image (${raw.length()} bytes)")
-        check(RecoveryImage.install(paths, raw.readBytes()) { }) { "the image has no /sbin/recovery" }
+        check(RecoveryImage.install(paths, raw.readBytes()) { }) { "the image has no ramdisk to unpack" }
         return "recovery replaced (${RecoveryImage.kind(paths)})"
     }
 
