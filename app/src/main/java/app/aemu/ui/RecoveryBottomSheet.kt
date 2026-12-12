@@ -344,7 +344,8 @@ internal class RecoveryFlashModel(app: Application, val id: String) : AndroidVie
         val rollbacks = ArrayList<String>()
         for (f in paths.dir.listFiles().orEmpty()) {
             when {
-                f.name.startsWith(OLD_PREFIX) || f.name == ".boot-old" || f.name.endsWith(".bak") -> rollbacks += f.name
+                // only what the rollback below puts back is listed: ".boot-old" holds single files of a ramdisk, which this does not restore
+                f.name.startsWith(OLD_PREFIX) || f.name.endsWith(".bak") -> rollbacks += f.name
                 f.isFile && (f.name == "boot.img" || f.name == "recovery.img") -> images += f.name
             }
         }
