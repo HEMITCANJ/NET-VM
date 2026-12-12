@@ -109,6 +109,11 @@ android {
     }
     buildFeatures { compose = true; buildConfig = true }
     lint { abortOnError = false; checkReleaseBuilds = false }
+    testOptions {
+        unitTests {
+            all { it.maxHeapSize = "2g" }
+        }
+    }
 }
 
 dependencies {
