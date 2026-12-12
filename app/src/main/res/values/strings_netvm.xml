@@ -27,6 +27,7 @@
     <string name="netvm_market_inspecting">Reading…</string>
     <string name="netvm_market_add_library">Add to library</string>
     <string name="netvm_market_need_file">This file cannot be read. Pick it from internal storage instead.</string>
+    <string name="netvm_market_no_space">Not enough free space in the app\'s cache to copy this archive (%1$d MB needed, %2$d MB free).</string>
     <string name="netvm_market_not_zip">No README or preview images were found (the file may not be a ZIP).</string>
     <string name="netvm_market_archive">ROM archive</string>
     <string name="netvm_market_archive_stats">%1$d files in the archive</string>
@@ -34,4 +35,20 @@
     <string name="netvm_market_links">Market links</string>
     <string name="netvm_market_links_empty">No links yet. They are added to rom-market.json with the first release.</string>
     <string name="netvm_market_catalog">Open the ROM catalog</string>
+
+    <!-- Manual engine choice (Emulation settings) -->
+    <string name="vs_engine_mode">Engine</string>
+    <string name="vs_engine_auto">Automatic</string>
+    <string name="vs_engine_auto_sub">Picked from the firmware: %1$s</string>
+    <string name="vs_engine_manual_sub">Picked by hand: %1$s. Takes effect at the next start.</string>
+    <string name="vs_engine_available">Available</string>
+    <string name="vs_engine_host_missing">%1$s is not in this build of the app</string>
+    <string name="vs_engine_note">NETVM has no fully virtualized hardware mode: every engine runs the guest\'s userspace on the phone\'s own kernel. This picks the engine by hand; one the firmware cannot start stays disabled.</string>
+    <string name="vs_engine_block_legacy_2x">The 2.x fallback engine only runs Android 2.x (API 13 and older).</string>
+    <string name="vs_engine_block_legacy_arm">The 2.x fallback engine has no build for this firmware\'s architecture.</string>
+    <string name="vs_engine_block_universal_64">The universal engine translates 32-bit code only; a 64-bit firmware needs the native engine.</string>
+    <string name="vs_engine_block_universal_x86">An x86 firmware from Android 8.0 needs the native engine: the universal engine\'s binder daemon cannot serve it.</string>
+    <string name="vs_engine_block_universal_binder">The universal engine\'s binder daemon speaks protocol 7; this firmware\'s userspace wants protocol 8.</string>
+    <string name="vs_engine_block_native_old">The native engine has no build for this firmware\'s architecture and Android version.</string>
+    <string name="vs_engine_block_native_new">A 32-bit ARM firmware runs on the native engine only from Android 8.0 on, or when it was built for the 64-bit binder.</string>
 </resources>

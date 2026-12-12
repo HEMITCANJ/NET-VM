@@ -117,5 +117,28 @@ enum class Engine(
          */
         fun forApi(api: Int): Engine = KK
         fun byId(id: String?): Engine = entries.firstOrNull { it.id == id } ?: KK
+        /** The engine with this id, or null when [id] is blank or unknown (the manual choice is "none" then). */
+        fun byIdOrNull(id: String?): Engine? = id?.takeIf { it.isNotEmpty() }?.let { v -> entries.firstOrNull { it.id == v } }
     }
+}
+
+/**
+ * Why an engine cannot start a firmware (see [GuestImage.engineBlock]): the manual engine picker shows it next to the
+ * entry it disables, so that a machine can never be set to an engine that would refuse to boot.
+ */
+enum class EngineBlock {
+    /** the 2.x fallback engine only runs Android 2.x (API 13 and older) */
+    LEGACY_NEEDS_2X,
+    /** the 2.x fallback engine has no build for this firmware's architecture */
+    LEGACY_NOT_ARM,
+    /** the universal engine translates 32-bit code only: a 64-bit firmware needs the native engine */
+    UNIVERSAL_NO_64BIT,
+    /** an x86-32 firmware from Android 8.0 cannot be served by the universal engine's binder daemon */
+    UNIVERSAL_X86_TOO_NEW,
+    /** the universal engine's binder daemon speaks protocol 7; this 32-bit ARM firmware wants protocol 8 */
+    UNIVERSAL_BINDER_7,
+    /** the native engine has no build for this firmware's architecture at this Android version */
+    NATIVE_TOO_OLD,
+    /** a 32-bit ARM firmware only runs on the native engine from Android 8.0 on, or with a 64-bit binder */
+    NATIVE_NEEDS_NEWER,
 }

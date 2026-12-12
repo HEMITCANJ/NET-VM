@@ -119,6 +119,12 @@ data class VmSettings(
     val mtMode: Int = 0,
     /** старый движок для 2.x (GL через pbuffer, только GLES 1.x) — запасной вариант */
     val legacyEngine: Boolean = false,
+    /**
+     * Added for NETVM (2026-12-12): the engine picked by hand, an [Engine] id; blank = automatic (what [legacyEngine]
+     * and [translate32] steer). A choice the firmware cannot start is ignored by [GuestImage.chosenEngine], which then
+     * falls back to the automatic one, so this can never leave a machine unbootable.
+     */
+    val manualEngine: String = "",
     /** guest RAM budget in MB, 0 = automatic */
     val ramMb: Int = 0,
     /** Added for AEmulator Plus (2026-11-19): size of the disk the guest reports, in GB (one of [StorageSpoof.PRESETS_GB]); 0 = the phone's own disk. */
@@ -282,7 +288,7 @@ data class VmSettings(
         .put("trackball", trackball).put("trackballDpad", trackballDpad)
         .put("trackballStepDp", trackballStepDp.coerceIn(4, 48))
         .put("mouse", mouse).put("keyboard", keyboard).put("keypad", keypad).put("spen", spen).put("xperiaPlay", xperiaPlay)
-        .put("keepScreenOn", keepScreenOn).put("showLed", showLed).put("native32", native32).put("translate32", translate32).put("mtMode", mtMode).put("legacyEngine", legacyEngine)
+        .put("keepScreenOn", keepScreenOn).put("showLed", showLed).put("native32", native32).put("translate32", translate32).put("mtMode", mtMode).put("legacyEngine", legacyEngine).put("manualEngine", manualEngine)
         .put("vibration", vibration)
         .put("hostBattery", hostBattery)
         .put("folderShare", folderShare)
@@ -508,6 +514,7 @@ data class VmSettings(
                 disableGoogleApps = o.optBoolean("disableGoogleApps", false),
                 mtMode = o.optInt("mtMode", d.mtMode),
                 legacyEngine = o.optBoolean("legacyEngine", false),
+                manualEngine = Engine.byIdOrNull(o.optString("manualEngine", ""))?.id ?: "",
                 ramMb = o.optInt("ramMb", 0),
                 storageGb = StorageSpoof.sanitizeGb(o.optInt("storageGb", 0)),
                 spoofTreble = o.optBoolean("spoofTreble", false),
@@ -708,7 +715,10 @@ data class GuestImage(
     fun sensorsOff(s: VmSettings): Boolean = SensorHalApi.sensorsOff(s.disableSensors, api, skin, brand, model)
 
     /** Движок с учётом выбора пользователя. */
-    fun effective(binder64: Boolean = false): GuestImage = copy(engine = when {
+    fun effective(binder64: Boolean = false): GuestImage = copy(engine = chosenEngine(binder64))
+
+    /** The engine the firmware gets when nothing is picked by hand. */
+    fun autoEngine(binder64: Boolean = false): Engine = when {
         // x86-32 up to 7.x: the universal engine has a translator for it (libqemu_aemuplus_x86.so); no 2.x fallback
         arch == GuestArch.X86 && api < GuestArch.X86.n64MinApi -> Engine.KK
         // Added for AEmulator Plus (2026-11-04): x86-32 from 8.0 and x86-64 (5.0+) run on the native engine, whose runner starts
@@ -720,7 +730,44 @@ data class GuestImage(
         // universal engine's binder daemon speaks protocol 7 only
         settings.translate32 && (api >= 26 || binder64) && abi.startsWith("armeabi") -> Engine.N64
         else -> Engine.KK
-    })
+    }
+
+    /**
+     * Added for NETVM (2026-12-12): why [engine] cannot start this firmware, or null when it can. The rules are the
+     * ones [autoEngine] is built on, read the other way round: an engine is offered by hand only where the firmware
+     * really starts on it.
+     */
+    fun engineBlock(engine: Engine, binder64: Boolean = false): EngineBlock? = when (engine) {
+        Engine.GB -> when {
+            arch != GuestArch.ARM -> EngineBlock.LEGACY_NOT_ARM
+            api >= 14 -> EngineBlock.LEGACY_NEEDS_2X
+            else -> null
+        }
+        Engine.KK -> when {
+            arch == GuestArch.X86_64 || abi == "arm64-v8a" -> EngineBlock.UNIVERSAL_NO_64BIT
+            arch == GuestArch.X86 && api >= GuestArch.X86.n64MinApi -> EngineBlock.UNIVERSAL_X86_TOO_NEW
+            // a 32-bit ARM firmware of 8.0+, or one built for the 64-bit binder structs: the universal engine's
+            // binder daemon speaks protocol 7 only and its servicemanager dies at once
+            arch == GuestArch.ARM && abi.startsWith("armeabi") && (api >= 26 || binder64) -> EngineBlock.UNIVERSAL_BINDER_7
+            else -> null
+        }
+        Engine.N64 -> when {
+            !arch.runsOnNative(api) -> EngineBlock.NATIVE_TOO_OLD
+            // a 32-bit ARM firmware of 7.x and older: the native engine's kernels start at 6.0 and its binder front end
+            // for qemu-arm programs is only there from 8.0 on
+            arch == GuestArch.ARM && abi != "arm64-v8a" && api < 26 && !binder64 -> EngineBlock.NATIVE_NEEDS_NEWER
+            else -> null
+        }
+    }
+
+    /**
+     * Added for NETVM (2026-12-12): the engine this machine starts with. The manual choice ([VmSettings.manualEngine])
+     * wins whenever the firmware can start on it; otherwise, and when nothing was picked, the automatic one.
+     */
+    fun chosenEngine(binder64: Boolean = false): Engine {
+        val manual = Engine.byIdOrNull(settings.manualEngine) ?: return autoEngine(binder64)
+        return if (engineBlock(manual, binder64) == null) manual else autoEngine(binder64)
+    }
 
     fun toJson(): JSONObject = JSONObject()
         .put("id", id).put("name", name).put("release", release).put("api", api)

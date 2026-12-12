@@ -89,13 +89,10 @@ import androidx.compose.material.icons.rounded.CloseFullscreen
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.OpenInFull
 import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -228,11 +225,12 @@ fun SettingsSheet(
                 )
                 if (skinPicker) ThemeSheet(onDismiss = { skinPicker = false }, vmChoice = VmSkinChoice(s.skinId) { picked ->
                     val next = s.copy(skinId = picked)
-                    val sized = picked != null && VmThemes.guestSize(VmThemes.forVm(ctx, next)) != null && !(next.legacyEngine && img.api < 14)
+                    val sized = picked != null && VmThemes.guestSize(VmThemes.forVm(ctx, next)) != null &&
+                        img.copy(settings = next).effective().engine != Engine.GB
                     s = if (sized) VmThemes.withSkinResolution(ctx, next.copy(skinResolution = true), skinFirmwareDensity) else next
                 })
                 Spacer(Modifier.height(8.dp))
-                if (s.legacyEngine && img.api < 14) {
+                if (img.copy(settings = s).effective().engine == Engine.GB) {
                     Text(stringResource(R.string.vs_fixed_2x), style = MaterialTheme.typography.bodyMedium)
                 } else {
                     val firmwareDensity = remember(img.id) { ResolutionPreset.buildPropDensity(app.aemu.core.VmPaths(ctx, img.id).root) }
@@ -297,22 +295,26 @@ fun SettingsSheet(
 
             if (category == SettingsCategory.ALL || category == SettingsCategory.EMULATION) {
                 SectionTitle(stringResource(R.string.vs_sec_emulation))
+                EngineModePicker(img, s) { s = it }
+                if (s.manualEngine.isEmpty()) {
+                    // the two switches below only steer the automatic choice; a manual engine replaces them
+                    if (img.api < 14) Toggle(stringResource(R.string.vs_legacy), stringResource(R.string.vs_legacy_sub), s.legacyEngine) { s = s.copy(legacyEngine = it) }
+                    if (img.api >= 26 && img.abi.startsWith("armeabi")) Toggle(
+                        "Translate on the native engine",
+                        "32-bit firmware of Android 8+ (Wear OS 9, ...): run it on the arm64 engine through qemu-arm. The universal engine cannot start it (binder protocol 8). With the GPU option on, apps' OpenGL ES drawing goes to the phone's GPU (8.0+). Takes effect on the next start.",
+                        s.translate32
+                    ) { s = s.copy(translate32 = it) }
+                }
                 Toggle(stringResource(R.string.vs_gpu), stringResource(R.string.vs_gpu_sub), s.gpu) { s = s.copy(gpu = it) }
                 if (s.gpu && img.api >= VulkanBridge.MIN_API) Toggle(stringResource(R.string.vs_vulkan), stringResource(R.string.vs_vulkan_sub), s.vulkan) { s = s.copy(vulkan = it) }
                 Toggle(stringResource(R.string.vs_jit), stringResource(R.string.vs_jit_sub), s.jit) { s = s.copy(jit = it) }
                 if (img.api >= 21 || img.runtime == "dalvik") Toggle(stringResource(R.string.vs_fulldex), stringResource(R.string.vs_fulldex_sub), s.fullDexopt) { s = s.copy(fullDexopt = it) }
-                if (img.api < 14) Toggle(stringResource(R.string.vs_legacy), stringResource(R.string.vs_legacy_sub), s.legacyEngine) { s = s.copy(legacyEngine = it) }
                 val has32 = CpuInfo.hasAArch32
                 Toggle(
                     stringResource(R.string.vs_native32),
                     if (has32) stringResource(R.string.vs_native32_sub) else stringResource(R.string.vs_native32_unsupported),
                     s.native32 && has32
                 ) { if (has32) s = s.copy(native32 = it) }
-                if (img.api >= 26 && img.abi.startsWith("armeabi")) Toggle(
-                    "Translate on the native engine",
-                    "32-bit firmware of Android 8+ (Wear OS 9, ...): run it on the arm64 engine through qemu-arm. The universal engine cannot start it (binder protocol 8). With the GPU option on, apps' OpenGL ES drawing goes to the phone's GPU (8.0+). Takes effect on the next start.",
-                    s.translate32
-                ) { s = s.copy(translate32 = it) }
                 if (img.api >= 14) Toggle(stringResource(R.string.vs_hwui), stringResource(R.string.vs_hwui_sub), s.hwui) { s = s.copy(hwui = it) }
                 Toggle(stringResource(R.string.vs_thermal), stringResource(R.string.vs_thermal_sub), s.thermalPassthrough) { s = s.copy(thermalPassthrough = it) }
                 Spacer(Modifier.height(8.dp))
@@ -744,6 +746,106 @@ internal fun Toggle(title: String, sub: String, on: Boolean, set: (Boolean) -> U
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier.fillMaxWidth(),
     )
+}
+
+private fun engineBlockRes(b: app.aemu.core.EngineBlock): Int = when (b) {
+    app.aemu.core.EngineBlock.LEGACY_NEEDS_2X -> R.string.vs_engine_block_legacy_2x
+    app.aemu.core.EngineBlock.LEGACY_NOT_ARM -> R.string.vs_engine_block_legacy_arm
+    app.aemu.core.EngineBlock.UNIVERSAL_NO_64BIT -> R.string.vs_engine_block_universal_64
+    app.aemu.core.EngineBlock.UNIVERSAL_X86_TOO_NEW -> R.string.vs_engine_block_universal_x86
+    app.aemu.core.EngineBlock.UNIVERSAL_BINDER_7 -> R.string.vs_engine_block_universal_binder
+    app.aemu.core.EngineBlock.NATIVE_TOO_OLD -> R.string.vs_engine_block_native_old
+    app.aemu.core.EngineBlock.NATIVE_NEEDS_NEWER -> R.string.vs_engine_block_native_new
+}
+
+/**
+ * NETVM (2026-12-12): the engine picked by hand. An engine the firmware cannot start, or one this build of the app does
+ * not carry, stays disabled and says why; a choice that stops being possible later falls back to the automatic engine
+ * (see GuestImage.chosenEngine), so the picker can never leave a machine unbootable.
+ */
+@Composable
+private fun EngineModePicker(img: GuestImage, s: VmSettings, set: (VmSettings) -> Unit) {
+    val ctx = LocalContext.current
+    val paths = remember(img.id) { app.aemu.core.VmPaths(ctx, img.id) }
+    val binder64 = remember(img.id) { app.aemu.core.BinderProtocol.wants8(paths) }
+    val probe = img.copy(settings = s)
+    val auto = probe.autoEngine(binder64)
+    val manual = Engine.byIdOrNull(s.manualEngine)
+    // the host side of the question: an engine whose binaries are not in this APK cannot start either
+    val missing = remember(img.id, img.api, img.arch, img.abi) {
+        Engine.entries.associateWith { e ->
+            val needed = when (e) {
+                Engine.N64 -> buildList {
+                    add(app.aemu.core.Kernel64.forApi(img.api).runner)
+                    if (img.arch.foreign) addAll(img.arch.n64Translators)
+                    else if (img.abi != "arm64-v8a") add(img.arch.n64Lib32)
+                }
+                else -> listOfNotNull(img.arch.translator(e).takeIf { it.isNotEmpty() }, e.binderd.takeIf { it.isNotEmpty() })
+            }
+            needed.firstOrNull { !paths.nativeBin(it).canExecute() }
+        }
+    }
+    val blocked = Engine.entries.associateWith { probe.engineBlock(it, binder64) }
+    var open by remember { mutableStateOf(false) }
+
+    Column(Modifier.fillMaxWidth()) {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.vs_engine_mode)) },
+            supportingContent = {
+                Text(
+                    if (manual == null) stringResource(R.string.vs_engine_auto_sub, auto.title)
+                    else stringResource(R.string.vs_engine_manual_sub, manual.title)
+                )
+            },
+            trailingContent = {
+                Box {
+                    TextButton(onClick = { open = true }) {
+                        Text(if (manual == null) stringResource(R.string.vs_engine_auto) else manual.title)
+                        Text(" ▾")
+                    }
+                    DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 420.dp)) {
+                        DropdownMenuItem(
+                            text = {
+                                Column {
+                                    Text(stringResource(R.string.vs_engine_auto), fontWeight = if (manual == null) FontWeight.Bold else null)
+                                    Text(stringResource(R.string.vs_engine_auto_sub, auto.title), style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            },
+                            onClick = { open = false; set(s.copy(manualEngine = "")) },
+                        )
+                        HorizontalDivider()
+                        for (e in Engine.entries) {
+                            val block = blocked[e]
+                            val gone = missing[e]
+                            DropdownMenuItem(
+                                enabled = block == null && gone == null,
+                                text = {
+                                    Column {
+                                        Text(e.title, fontWeight = if (e == manual) FontWeight.Bold else null)
+                                        Text(
+                                            when {
+                                                block != null -> stringResource(engineBlockRes(block))
+                                                gone != null -> stringResource(R.string.vs_engine_host_missing, gone)
+                                                else -> stringResource(R.string.vs_engine_available)
+                                            },
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                },
+                                onClick = { open = false; set(s.copy(manualEngine = e.id)) },
+                            )
+                        }
+                    }
+                }
+            },
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Text(stringResource(R.string.vs_engine_note), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+    }
 }
 
 @Composable

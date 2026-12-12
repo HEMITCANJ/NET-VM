@@ -9,7 +9,12 @@ NETVM runs Android firmware inside a normal app, in two ways:
 | Way | What it is | When it is picked |
 | --- | --- | --- |
 | **Shared kernel (native)** | The firmware's own arm64 code runs natively on the phone; nothing is translated. | arm64 firmware, the default. |
-| **AEMU virtual hardware** | The universal engine: a patched QEMU translates the firmware and the virtual hardware is emulated. | 32-bit and older firmware (and when you switch it on in the settings). |
+| **AEMU virtual hardware** | The universal engine: a patched QEMU translates the firmware and the virtual hardware is emulated. | 32-bit and older firmware. |
+
+Both ways run the guest's userspace on the phone's own kernel; there is no fully virtualized hardware mode. The engine is
+picked automatically from the firmware, and *Settings → Emulation → Engine* now picks it by hand: an engine this
+firmware cannot start, or one this build does not carry, stays disabled and says why, and a choice that stops being
+possible later falls back to the automatic one.
 
 The machine settings (resolution, DPI, refresh rate, RAM, memory pressure, SoC and sensors) apply to both.
 

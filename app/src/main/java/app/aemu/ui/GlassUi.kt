@@ -24,7 +24,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +39,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 
 /**
  * The wallpaper the glass sits on.
@@ -44,21 +47,36 @@ import androidx.compose.ui.unit.dp
  * KernelSU's signature is a near-black shell with one saturated green; iOS 26 glass reads as glass only when there is
  * something colourful behind it. Three slow aurora blobs (green, blue, violet) drift under a dark wash. It is a plain
  * Canvas: no blur, no per-frame allocation, and it is drawn once behind the whole screen instead of per card.
+ *
+ * The drift is decoration and must not cost battery: it does not run at all in power-save mode or with the system's
+ * animations switched off, and while it runs the phase is quantised, so the screen is redrawn a few times a second
+ * instead of on every frame.
  */
 @Composable
 fun NetVmBackdrop(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    val drift = rememberInfiniteTransition(label = "netvm-aurora")
-    val phase by drift.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(28_000, easing = LinearEasing), RepeatMode.Reverse),
-        label = "phase",
-    )
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val animate = remember(ctx) {
+        val power = ctx.getSystemService(android.content.Context.POWER_SERVICE) as? android.os.PowerManager
+        power?.isPowerSaveMode != true &&
+            android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
+    }
+    val phase = if (animate) {
+        val drift = rememberInfiniteTransition(label = "netvm-aurora")
+        val raw = drift.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(28_000, easing = LinearEasing), RepeatMode.Reverse),
+            label = "phase",
+        )
+        // one step moves a blob by about a pixel on a phone screen: no visible difference, a fraction of the redraws
+        remember { derivedStateOf { (raw.value * AURORA_STEPS).roundToInt() / AURORA_STEPS } }
+    } else remember { mutableStateOf(0f) }
     val scheme = MaterialTheme.colorScheme
     Box(modifier.background(scheme.background)) {
         androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
             val w = size.width
             val h = size.height
+            val p = phase.value
             val travel = w * 0.22f
             // base wash: a touch lighter in the middle, so glass edges have something to sit on
             drawRect(
@@ -81,9 +99,9 @@ fun NetVmBackdrop(modifier: Modifier = Modifier, content: @Composable BoxScope.(
                     center = Offset(cx, cy),
                 )
             }
-            blob(w * 0.18f + travel * phase, h * 0.14f, w * 0.62f, scheme.primary, 0.16f)
-            blob(w * 0.92f - travel * phase, h * 0.34f, w * 0.55f, scheme.secondary, 0.13f)
-            blob(w * 0.45f, h * 0.92f - travel * 0.6f * phase, w * 0.75f, scheme.tertiary, 0.10f)
+            blob(w * 0.18f + travel * p, h * 0.14f, w * 0.62f, scheme.primary, 0.16f)
+            blob(w * 0.92f - travel * p, h * 0.34f, w * 0.55f, scheme.secondary, 0.13f)
+            blob(w * 0.45f, h * 0.92f - travel * 0.6f * p, w * 0.75f, scheme.tertiary, 0.10f)
             // KernelSU-style vignette: darker at the very top and bottom
             drawRect(
                 Brush.verticalGradient(
@@ -97,6 +115,9 @@ fun NetVmBackdrop(modifier: Modifier = Modifier, content: @Composable BoxScope.(
         content()
     }
 }
+
+/** Steps the aurora's phase is quantised to (see [NetVmBackdrop]). */
+private const val AURORA_STEPS = 240f
 
 /**
  * iOS 26 liquid glass surface: a translucent gradient fill, a hairline rim that catches the light, a bright top edge

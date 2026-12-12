@@ -102,7 +102,7 @@ private fun MarketScreen(onBack: () -> Unit) {
     var archive by remember { mutableStateOf<File?>(null) }
     var previews by remember { mutableStateOf<List<File>>(emptyList()) }
     var message by remember { mutableStateOf<String?>(null) }
-    var copied by remember { mutableStateOf<File?>(null) }
+    var copied by remember { mutableStateOf<Pair<String, File>?>(null) }
 
     LaunchedEffect(Unit) { entries = withContext(Dispatchers.IO) { loadMarketLinks(ctx) } }
 
@@ -116,7 +116,8 @@ private fun MarketScreen(onBack: () -> Unit) {
                 val result = withContext(Dispatchers.IO) {
                     runCatching {
                         val file = localCopy(ctx, uri, copied) ?: error(ctx.getString(R.string.netvm_market_need_file))
-                        copied = file
+                        // only the app's own copies are remembered (and cleaned up); a file: URI is the user's file
+                        if (uri.scheme != "file") copied = uri.toString() to file
                         val inspected = RomArchive.inspect(file)
                         val out = File(ctx.cacheDir, "rom-previews").apply { deleteRecursively(); mkdirs() }
                         val extracted = inspected.previewEntries.mapNotNull { entry ->
@@ -142,7 +143,7 @@ private fun MarketScreen(onBack: () -> Unit) {
             TopAppBar(
                 title = { Text(stringResource(R.string.netvm_market_title), fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cancel)) }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
@@ -324,8 +325,11 @@ private fun MarketHero(onCatalog: () -> Unit) {
 
 @Composable
 private fun PreviewThumb(file: File) {
-    val bitmap by produceState<android.graphics.Bitmap?>(initialValue = null, file.path) {
-        value = withContext(Dispatchers.IO) { BitmapFactory.decodeFile(file.absolutePath) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    // decoded at the size it is drawn at: a 4K screenshot shown in a 150 dp box would otherwise cost tens of megabytes
+    val target = with(density) { 150.dp.roundToPx() }
+    val bitmap by produceState<android.graphics.Bitmap?>(initialValue = null, file.path, target) {
+        value = withContext(Dispatchers.IO) { decodeScaled(file, target) }
     }
     val bmp = bitmap
     if (bmp != null) {
@@ -342,6 +346,16 @@ private fun PreviewThumb(file: File) {
             contentAlignment = Alignment.Center,
         ) { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) }
     }
+}
+
+/** The image at [file], downsampled so that its shorter side is still at least [target] pixels; null when it is no image. */
+private fun decodeScaled(file: File, target: Int): android.graphics.Bitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeFile(file.absolutePath, bounds)
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+    var sample = 1
+    while (minOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= target) sample *= 2
+    return BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })
 }
 
 /** Reads the placeholder manifest; an absent or broken file just means "no links yet". */
@@ -361,13 +375,37 @@ private fun loadMarketLinks(ctx: Context): List<MarketLink> = runCatching {
     }
 }.getOrDefault(emptyList())
 
-/** A real file for ZipFile: the picked file itself, or a copy of a content:// document in the cache. */
-private fun localCopy(ctx: Context, uri: Uri, cached: File?): File? {
-    if (uri.scheme == "file") return uri.path?.let(::File)?.takeIf { it.isFile }
-    val name = uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "rom.zip"
-    if (cached != null && cached.name == name && cached.length() > 0) return cached
+/**
+ * A real file for ZipFile: the picked file itself, or a copy of a content:// document in the cache. [cached] is the
+ * (uri, file) pair of the previous copy: the same document is not copied twice, a different one replaces it. Throws when
+ * the cache cannot hold the archive.
+ */
+private fun localCopy(ctx: Context, uri: Uri, cached: Pair<String, File>?): File? {
+    if (uri.scheme == "file") return uri.path?.let(::File)?.takeIf { it.isFile && it.canRead() }
+    val key = uri.toString()
+    if (cached != null && cached.first == key && cached.second.length() > 0) return cached.second
+    cached?.second?.delete()
+    val (displayName, size) = documentInfo(ctx, uri)
+    val name = displayName?.map { if (it.isLetterOrDigit() || it in "._-") it else '_' }?.joinToString("")?.takeIf { it.isNotBlank() } ?: "rom.zip"
     val out = File(ctx.cacheDir, "inspect-$name")
+    if (size > 0) {
+        val free = ctx.cacheDir.usableSpace
+        if (free < size + CACHE_HEADROOM) error(ctx.getString(R.string.netvm_market_no_space, size / (1024 * 1024), free / (1024 * 1024)))
+    }
     val input = ctx.contentResolver.openInputStream(uri) ?: return null
     input.use { source -> out.outputStream().use { sink -> source.copyTo(sink, 256 * 1024) } }
     return out.takeIf { it.length() > 0 }
 }
+
+/** Room left in the cache next to a copy, so that inspecting it (the extracted previews) does not run out of space. */
+private const val CACHE_HEADROOM = 64L * 1024 * 1024
+
+/** The provider's name and size for a content:// document; (null, 0) when it does not say. */
+private fun documentInfo(ctx: Context, uri: Uri): Pair<String?, Long> = runCatching {
+    ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME, android.provider.OpenableColumns.SIZE), null, null, null)?.use { c ->
+        if (!c.moveToFirst()) return@use null
+        val name = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME).takeIf { it >= 0 && !c.isNull(it) }?.let { c.getString(it) }
+        val size = c.getColumnIndex(android.provider.OpenableColumns.SIZE).takeIf { it >= 0 && !c.isNull(it) }?.let { c.getLong(it) } ?: 0L
+        name to size
+    }
+}.getOrNull() ?: (null to 0L)

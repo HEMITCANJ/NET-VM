@@ -27,6 +27,7 @@
     <string name="netvm_market_inspecting">读取中…</string>
     <string name="netvm_market_add_library">添加到库</string>
     <string name="netvm_market_need_file">无法读取该文件，请改从内部存储中选择。</string>
+    <string name="netvm_market_no_space">应用缓存空间不足，无法复制该压缩包（需要 %1$d MB，可用 %2$d MB）。</string>
     <string name="netvm_market_not_zip">未找到 README 或预览图（该文件可能不是 ZIP）。</string>
     <string name="netvm_market_archive">ROM 压缩包</string>
     <string name="netvm_market_archive_stats">压缩包内共 %1$d 个文件</string>
@@ -34,4 +35,20 @@
     <string name="netvm_market_links">市场链接</string>
     <string name="netvm_market_links_empty">暂无链接，首个正式版时会写入 rom-market.json。</string>
     <string name="netvm_market_catalog">打开 ROM 目录</string>
+
+    <!-- 手动选择引擎（模拟设置） -->
+    <string name="vs_engine_mode">引擎</string>
+    <string name="vs_engine_auto">自动</string>
+    <string name="vs_engine_auto_sub">按固件自动选择：%1$s</string>
+    <string name="vs_engine_manual_sub">手动选择：%1$s，下次启动生效。</string>
+    <string name="vs_engine_available">可用</string>
+    <string name="vs_engine_host_missing">此版本的应用不包含 %1$s</string>
+    <string name="vs_engine_note">NETVM 没有完全虚拟化的硬件模式：所有引擎都在手机自身内核之上运行客户机用户态。这里手动选择引擎；固件无法启动的引擎会被禁用。</string>
+    <string name="vs_engine_block_legacy_2x">2.x 备用引擎只能运行 Android 2.x（API 13 及更早）。</string>
+    <string name="vs_engine_block_legacy_arm">2.x 备用引擎没有此固件架构的版本。</string>
+    <string name="vs_engine_block_universal_64">通用引擎只翻译 32 位代码；64 位固件需要原生引擎。</string>
+    <string name="vs_engine_block_universal_x86">Android 8.0 起的 x86 固件需要原生引擎：通用引擎的 binder 守护进程无法支持它。</string>
+    <string name="vs_engine_block_universal_binder">通用引擎的 binder 守护进程只支持协议 7；此固件的用户态需要协议 8。</string>
+    <string name="vs_engine_block_native_old">原生引擎没有此固件架构与安卓版本的版本。</string>
+    <string name="vs_engine_block_native_new">32 位 ARM 固件只有在 Android 8.0 及以上，或按 64 位 binder 构建时，才能在原生引擎上运行。</string>
 </resources>
