@@ -154,7 +154,8 @@ internal class RecoveryFlashModel(app: Application, val id: String) : AndroidVie
     /** True when [source] is our copy in the cache (a content: URI), so that it can be deleted. */
     private var copied = false
 
-    fun setTab(i: Int) {
+    /** The tab the person picked. (Not "setTab": the property's own setter already has that JVM name.) */
+    fun selectTab(i: Int) {
         tab = i
         if (i == 1) refresh()
     }
@@ -468,7 +469,7 @@ internal fun RecoveryBottomSheet(img: GuestImage, onDismiss: () -> Unit, onSetti
                     selected = model.tab,
                     labels = listOf(stringResource(R.string.netvm_flash_tab_flash), stringResource(R.string.netvm_flash_tab_manage)),
                     enabled = !model.busy,
-                    onSelect = model::setTab,
+                    onSelect = model::selectTab,
                 )
                 Spacer(Modifier.height(14.dp))
                 if (model.tab == 0) FlashTab(model) { pick.launch(arrayOf("*/*")) } else ManageTab(model, onSettings)
