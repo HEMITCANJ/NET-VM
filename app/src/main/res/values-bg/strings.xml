@@ -15,7 +15,7 @@
     <string name="name">Име</string>
     <string name="save">Запазване</string>
     <string name="storage_title">Споделена папка за системите</string>
-    <string name="storage_text">Разрешете достъп до всички файлове: тогава картата с памет на всяка система се намира в папката AEmulator във вътрешната памет — удобно за APK файлове, музика и снимки.</string>
+    <string name="storage_text">Разрешете достъп до всички файлове: тогава картата с памет на всяка система се намира в папката NETVM във вътрешната памет — удобно за APK файлове, музика и снимки.</string>
     <string name="allow">Разрешаване</string>
     <string name="empty_title">Още няма системи</string>
     <string name="empty_text">Добавете ARM фърмуер за Android 1.0–17: recovery ZIP, архив на Odin (.tar.md5), system.img или фабричен образ.</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">Създателят на емулаторите за Desire HD и One M7, от които израсна този проект</string>
     <string name="as_github">Изходен код в GitHub</string>
     <string name="as_version">Версия %1$s</string>
-    <string name="as_about">AEmulator Plus стартира класически фърмуер за Android на модерни телефони. Безплатен е и с отворен код.</string>
+    <string name="as_about">NETVM стартира класически фърмуер за Android на модерни телефони. Безплатен е и с отворен код.</string>
     <string name="log_copy">Копиране</string>
     <string name="log_export">Експортиране на .log</string>
     <string name="log_copied">Копирано в клипборда</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">Изтеглянето не бе успешно: %1$s</string>
     <string name="update_open_github">Преглед в GitHub</string>
     <string name="vs_camera">Камера на хоста (експериментално)</string>
-    <string name="vs_camera_sub">ROM с HAL1: преглед и снимки 640×480, задна/предна камера. Изисква разрешение и пълно рестартиране на виртуалната машина. Камерата се затваря, когато AEmulator Plus премине на заден план; отворете отново приложението за камера на госта. Видеото се записва в 640×480.</string>
+    <string name="vs_camera_sub">ROM с HAL1: преглед и снимки 640×480, задна/предна камера. Изисква разрешение и пълно рестартиране на виртуалната машина. Камерата се затваря, когато NETVM премине на заден план; отворете отново приложението за камера на госта. Видеото се записва в 640×480.</string>
     <string name="vs_microphone">Микрофон на хоста (експериментално)</string>
-    <string name="vs_microphone_sub">Приложенията на госта записват от микрофона на телефона (диктофон, бележки). Изисква разрешение и пълно рестартиране на виртуалната машина. Записът спира, когато AEmulator Plus премине на заден план; отворете отново приложението за запис на госта. Само ROM за 4.x.</string>
+    <string name="vs_microphone_sub">Приложенията на госта записват от микрофона на телефона (диктофон, бележки). Изисква разрешение и пълно рестартиране на виртуалната машина. Записът спира, когато NETVM премине на заден план; отворете отново приложението за запис на госта. Само ROM за 4.x.</string>
     <string name="microphone_permission_denied">Разрешението за микрофон е отказано. Приложенията на госта ще записват тишина; дайте разрешение в настройките на приложението в Android и рестартирайте напълно виртуалната машина, за да опитате отново.</string>
     <string name="vs_sim_title">SIM карти</string>
     <string name="vs_sim_present">SIM картата е поставена</string>
@@ -586,7 +586,7 @@
     <string name="vs_gl_trace">Записване на GL извиквания (за доклади за грешки)</string>
     <string name="vs_gl_trace_sub">Пази в паметта последните 16 000 извиквания на GPU моста с GL грешката и състоянието на всяко чертане и ги добавя към експорта на лога като gl-trace.txt. Леко забавя чертането, затова обикновено го дръжте изключено. Отворете екрана, който се чертае грешно, после експортирайте логовете. Прилага се при следващото стартиране.</string>
     <string name="vs_folder_share">Споделяне на папка</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Допълнителни свойства при зареждане</string>
     <string name="vs_boot_props_sub">По един key=value на ред, подава се на системата при зареждане като bootloader на телефон (MIUI избира по тях име, регион, тапети и предварително инсталирани приложения). Копирайте ги от истинския телефон с getprop, напр. ro.boot.hwc, ro.boot.hwversion и ro.boot.product.hardware.sku. Прилага се при следващото зареждане.</string>
     <string name="vs_wifi_network_n">Мрежа %1$d</string>

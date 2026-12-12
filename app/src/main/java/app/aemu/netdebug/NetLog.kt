@@ -100,6 +100,6 @@ class NetLog(private val capacity: Int = 2000) {
                 "comment" to listOf(e.outcome, e.ruleName, e.tls).filter { it.isNotEmpty() }.joinToString(" | "),
             )
         }
-        return Json.stringify(mapOf("log" to mapOf("version" to "1.2", "creator" to mapOf("name" to "AEmulator Plus HTTP debugger", "version" to "1"), "entries" to entries)), pretty = true)
+        return Json.stringify(mapOf("log" to mapOf("version" to "1.2", "creator" to mapOf("name" to "NETVM HTTP debugger", "version" to "1"), "entries" to entries)), pretty = true)
     }
 }

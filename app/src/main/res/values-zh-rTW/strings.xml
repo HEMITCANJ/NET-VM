@@ -15,7 +15,7 @@
     <string name="name">名稱</string>
     <string name="save">儲存</string>
     <string name="storage_title">系統共用資料夾</string>
-    <string name="storage_text">允許存取所有檔案：每個系統的記憶卡都會放在內部儲存空間的 AEmulator 資料夾中，方便存放 APK、音樂和照片。</string>
+    <string name="storage_text">允許存取所有檔案：每個系統的記憶卡都會放在內部儲存空間的 NETVM 資料夾中，方便存放 APK、音樂和照片。</string>
     <string name="allow">允許</string>
     <string name="empty_title">尚無系統</string>
     <string name="empty_text">新增適用於 Android 2.2–6.0 的 ARM 韌體：Recovery ZIP、Odin 壓縮檔（.tar.md5）、system.img 或原廠映像檔。</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Desire HD 與 One M7 模擬器的作者，本專案即由此發展而來</string>
     <string name="as_github">GitHub 上的原始碼</string>
     <string name="as_version">版本 %1$s</string>
-    <string name="as_about">AEmulator Plus 可在現代手機上執行經典 Android 韌體。免費且開放原始碼。</string>
+    <string name="as_about">NETVM 可在現代手機上執行經典 Android 韌體。免費且開放原始碼。</string>
     <string name="vs_memory_mode">記憶體管理</string>
     <string name="vs_memory_light">輕度</string>
     <string name="vs_memory_medium">中度</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">下載失敗：%1$s</string>
     <string name="update_open_github">在 GitHub 上檢視</string>
     <string name="vs_camera">主機相機（實驗性）</string>
-    <string name="vs_camera_sub">HAL1 ROM：640×480 預覽與相片，支援後置/前置相機。需要權限並完整重新啟動虛擬機器。AEmulator Plus 轉到背景時相機會關閉；請重新開啟客體的相機應用程式。影片以 640×480 錄製。</string>
+    <string name="vs_camera_sub">HAL1 ROM：640×480 預覽與相片，支援後置/前置相機。需要權限並完整重新啟動虛擬機器。NETVM 轉到背景時相機會關閉；請重新開啟客體的相機應用程式。影片以 640×480 錄製。</string>
     <string name="vs_microphone">主機麥克風（實驗性）</string>
-    <string name="vs_microphone_sub">客體應用程式使用手機麥克風錄音（錄音機、筆記）。需要權限並完整重新啟動虛擬機器。AEmulator Plus 轉到背景時錄音會停止；請重新開啟客體的錄音應用程式。僅支援 4.x ROM。</string>
+    <string name="vs_microphone_sub">客體應用程式使用手機麥克風錄音（錄音機、筆記）。需要權限並完整重新啟動虛擬機器。NETVM 轉到背景時錄音會停止；請重新開啟客體的錄音應用程式。僅支援 4.x ROM。</string>
     <string name="microphone_permission_denied">麥克風權限遭拒。客體應用程式將錄到靜音；請在 Android 應用程式設定中授予權限，並完整重新啟動虛擬機器後重試。</string>
     <string name="vs_sim_title">SIM 卡</string>
     <string name="vs_sim_present">已插入 SIM 卡</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">記錄 GL 呼叫（供問題回報）</string>
     <string name="vs_gl_trace_sub">在記憶體中保留 GPU 橋接最近 16,000 次呼叫，包含每次繪製的 GL 錯誤與狀態，並以 gl-trace.txt 加入日誌匯出。會稍微拖慢繪製，平時請保持關閉。先開啟繪製異常的畫面，再匯出日誌。下次啟動生效。</string>
     <string name="vs_folder_share">資料夾共用</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">額外啟動屬性</string>
     <string name="vs_boot_props_sub">每行一個 key=value，開機時像手機的 bootloader 一樣傳給系統（MIUI 會據此選擇機型名、地區、桌布和預裝應用程式）。用 getprop 從真機複製，例如 ro.boot.hwc、ro.boot.hwversion、ro.boot.product.hardware.sku。下次開機生效。</string>
     <string name="vs_wifi_network_n">網路 %1$d</string>

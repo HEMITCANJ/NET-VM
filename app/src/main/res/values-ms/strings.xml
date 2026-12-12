@@ -15,7 +15,7 @@
     <string name="name">Nama</string>
     <string name="save">Simpan</string>
     <string name="storage_title">Folder kongsi untuk sistem</string>
-    <string name="storage_text">Benarkan akses kepada semua fail: kad memori setiap sistem akan berada dalam folder AEmulator pada storan dalaman — mudah untuk APK, muzik dan foto.</string>
+    <string name="storage_text">Benarkan akses kepada semua fail: kad memori setiap sistem akan berada dalam folder NETVM pada storan dalaman — mudah untuk APK, muzik dan foto.</string>
     <string name="allow">Benarkan</string>
     <string name="empty_title">Belum ada sistem</string>
     <string name="empty_text">Tambah perisian tegar ARM untuk Android 2.2–6.0: ZIP pemulihan, arkib Odin (.tar.md5), system.img atau imej kilang.</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Pencipta emulator Desire HD dan One M7 yang menjadi asas projek ini</string>
     <string name="as_github">Kod sumber di GitHub</string>
     <string name="as_version">Versi %1$s</string>
-    <string name="as_about">AEmulator Plus menjalankan perisian tegar Android klasik pada telefon moden. Percuma dan sumber terbuka.</string>
+    <string name="as_about">NETVM menjalankan perisian tegar Android klasik pada telefon moden. Percuma dan sumber terbuka.</string>
     <string name="vs_memory_mode">Pengurusan memori</string>
     <string name="vs_memory_light">Ringan</string>
     <string name="vs_memory_medium">Sederhana</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">Muat turun gagal: %1$s</string>
     <string name="update_open_github">Lihat di GitHub</string>
     <string name="vs_camera">Kamera hos (eksperimen)</string>
-    <string name="vs_camera_sub">ROM HAL1: pratonton dan foto 640×480, kamera belakang/depan. Memerlukan kebenaran dan mulakan semula VM sepenuhnya. Kamera ditutup apabila AEmulator Plus berada di latar belakang; buka semula aplikasi kamera tetamu. Video dirakam pada 640×480.</string>
+    <string name="vs_camera_sub">ROM HAL1: pratonton dan foto 640×480, kamera belakang/depan. Memerlukan kebenaran dan mulakan semula VM sepenuhnya. Kamera ditutup apabila NETVM berada di latar belakang; buka semula aplikasi kamera tetamu. Video dirakam pada 640×480.</string>
     <string name="vs_microphone">Mikrofon hos (eksperimen)</string>
-    <string name="vs_microphone_sub">Aplikasi tetamu merakam daripada mikrofon telefon (perakam suara, nota). Memerlukan kebenaran dan mulakan semula VM sepenuhnya. Rakaman berhenti apabila AEmulator Plus berada di latar belakang; buka semula aplikasi perakam tetamu. ROM 4.x sahaja.</string>
+    <string name="vs_microphone_sub">Aplikasi tetamu merakam daripada mikrofon telefon (perakam suara, nota). Memerlukan kebenaran dan mulakan semula VM sepenuhnya. Rakaman berhenti apabila NETVM berada di latar belakang; buka semula aplikasi perakam tetamu. ROM 4.x sahaja.</string>
     <string name="microphone_permission_denied">Kebenaran mikrofon ditolak. Aplikasi tetamu akan merakam senyap; berikan kebenaran dalam tetapan aplikasi Android dan mulakan semula VM sepenuhnya untuk mencuba lagi.</string>
     <string name="vs_sim_title">Kad SIM</string>
     <string name="vs_sim_present">Kad SIM dimasukkan</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">Rakam panggilan GL (untuk laporan pepijat)</string>
     <string name="vs_gl_trace_sub">Menyimpan 16,000 panggilan jambatan GPU terakhir dalam memori bersama ralat GL dan status setiap lukisan, lalu menambahkannya pada eksport log sebagai gl-trace.txt. Melambatkan lukisan sedikit, jadi biasanya biarkan mati. Buka skrin yang dilukis salah kemudian eksport log. Berkuat kuasa pada but seterusnya.</string>
     <string name="vs_folder_share">Perkongsian folder</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Sifat but tambahan</string>
     <string name="vs_boot_props_sub">Satu key=value setiap baris, dihantar kepada guest semasa but seperti bootloader telefon (MIUI memilih nama, wilayah, wallpaper dan aplikasi prasang daripada mereka). Salin daripada telefon sebenar dengan getprop, cth ro.boot.hwc, ro.boot.hwversion dan ro.boot.product.hardware.sku. Digunakan pada but seterusnya.</string>
     <string name="vs_wifi_network_n">Rangkaian %1$d</string>

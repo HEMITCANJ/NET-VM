@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AEmulator Plus: strings of the built-in file browser (FileBrowser.kt). Add the same names to the translated values-xx folders. -->
+<!-- NETVM: strings of the built-in file browser (FileBrowser.kt). Add the same names to the translated values-xx folders. -->
 <resources>
     <string name="fb_title_multi">Choose files</string>
     <string name="fb_title_single">Choose a file</string>

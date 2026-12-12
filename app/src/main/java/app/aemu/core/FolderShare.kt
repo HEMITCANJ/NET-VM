@@ -269,7 +269,7 @@ internal class FolderShare(sdcard: File, private val stateFile: File, private va
     }
 
     companion object {
-        internal const val DIR = "AEmulatorPlus"
+        internal const val DIR = "NETVM"
         private const val POLL_MS = 1_000L
         private const val SWITCH = "folder-share.off"
 

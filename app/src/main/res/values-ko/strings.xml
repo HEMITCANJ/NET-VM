@@ -15,7 +15,7 @@
     <string name="name">이름</string>
     <string name="save">저장</string>
     <string name="storage_title">시스템 공유 폴더</string>
-    <string name="storage_text">모든 파일 접근을 허용하면 각 시스템의 메모리 카드가 내부 저장소의 AEmulator 폴더에 생겨 APK, 음악, 사진을 넣기 편합니다.</string>
+    <string name="storage_text">모든 파일 접근을 허용하면 각 시스템의 메모리 카드가 내부 저장소의 NETVM 폴더에 생겨 APK, 음악, 사진을 넣기 편합니다.</string>
     <string name="allow">허용</string>
     <string name="empty_title">아직 시스템이 없습니다</string>
     <string name="empty_text">Android 2.3–6.0용 ARM 펌웨어를 추가하세요: 리커버리 ZIP, Odin 아카이브(.tar.md5), system.img 또는 팩토리 이미지.</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">이 프로젝트의 출발점인 Desire HD·One M7 에뮬레이터 제작자</string>
     <string name="as_github">GitHub 소스 코드</string>
     <string name="as_version">버전 %1$s</string>
-    <string name="as_about">AEmulator Plus는 최신 휴대폰에서 클래식 Android 펌웨어를 실행합니다. 무료 오픈 소스입니다.</string>
+    <string name="as_about">NETVM는 최신 휴대폰에서 클래식 Android 펌웨어를 실행합니다. 무료 오픈 소스입니다.</string>
     <string name="vs_memory_mode">메모리 관리</string>
     <string name="vs_memory_light">가벼움</string>
     <string name="vs_memory_medium">보통</string>
@@ -222,9 +222,9 @@
     <string name="update_download_error">다운로드 실패: %1$s</string>
     <string name="update_open_github">GitHub에서 보기</string>
     <string name="vs_camera">호스트 카메라(실험적)</string>
-    <string name="vs_camera_sub">HAL1 ROM: 640×480 미리보기 및 사진, 후면/전면 카메라. 권한과 VM 전체 재시작이 필요합니다. AEmulator Plus가 백그라운드로 가면 카메라가 닫힙니다. 게스트 카메라 앱을 다시 여세요. 동영상 녹화는 지원하지 않습니다.</string>
+    <string name="vs_camera_sub">HAL1 ROM: 640×480 미리보기 및 사진, 후면/전면 카메라. 권한과 VM 전체 재시작이 필요합니다. NETVM가 백그라운드로 가면 카메라가 닫힙니다. 게스트 카메라 앱을 다시 여세요. 동영상 녹화는 지원하지 않습니다.</string>
     <string name="vs_microphone">호스트 마이크(실험적)</string>
-    <string name="vs_microphone_sub">게스트 앱이 휴대폰 마이크로 녹음합니다(녹음기, 메모). 권한과 VM 전체 재시작이 필요합니다. AEmulator Plus가 백그라운드로 가면 녹음이 멈춥니다. 게스트 녹음 앱을 다시 여세요. 4.x ROM만.</string>
+    <string name="vs_microphone_sub">게스트 앱이 휴대폰 마이크로 녹음합니다(녹음기, 메모). 권한과 VM 전체 재시작이 필요합니다. NETVM가 백그라운드로 가면 녹음이 멈춥니다. 게스트 녹음 앱을 다시 여세요. 4.x ROM만.</string>
     <string name="microphone_permission_denied">마이크 권한이 거부되었습니다. 게스트 앱은 무음을 녹음합니다. Android 앱 설정에서 권한을 허용하고 VM을 완전히 재시작하세요.</string>
     <string name="camera_permission_denied">카메라 권한이 거부되었습니다. ROM은 호스트 카메라 없이 부팅됩니다. 다시 시도하려면 Android 앱 설정에서 권한을 허용하고 VM을 완전히 재시작하세요.</string>
     <string name="vs_skip_setup">설정 마법사 건너뛰기</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">GL 호출 기록(버그 보고용)</string>
     <string name="vs_gl_trace_sub">GPU 브리지의 최근 16,000회 호출을 각 드로우의 GL 오류와 상태와 함께 메모리에 보관하고 로그 내보내기에 gl-trace.txt로 추가합니다. 렌더링이 조금 느려지므로 평소에는 꺼 두세요. 잘못 그려지는 화면을 연 뒤 로그를 내보내세요. 다음 시작 시 적용됩니다.</string>
     <string name="vs_folder_share">폴더 공유</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">추가 부팅 속성</string>
     <string name="vs_boot_props_sub">한 줄에 하나의 key=value, 휴대폰 부트로더처럼 부팅 시 시스템에 전달됩니다(MIUI는 이를 기준으로 이름, 지역, 배경화면, 사전 설치 앱을 선택). 실제 휴대폰에서 getprop으로 복사하세요(예: ro.boot.hwc, ro.boot.hwversion, ro.boot.product.hardware.sku). 다음 부팅 시 적용됩니다.</string>
     <string name="vs_wifi_network_n">네트워크 %1$d</string>

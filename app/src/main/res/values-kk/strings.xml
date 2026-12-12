@@ -15,7 +15,7 @@
     <string name="name">Атауы</string>
     <string name="save">Сақтау</string>
     <string name="storage_title">Жүйелерге арналған ортақ қалта</string>
-    <string name="storage_text">Барлық файлдарға рұқсат беріңіз: сонда әр жүйенің жад картасы ішкі жадтағы AEmulator қалтасында орналасады — APK файлдары, музыка және фотосуреттер үшін ыңғайлы.</string>
+    <string name="storage_text">Барлық файлдарға рұқсат беріңіз: сонда әр жүйенің жад картасы ішкі жадтағы NETVM қалтасында орналасады — APK файлдары, музыка және фотосуреттер үшін ыңғайлы.</string>
     <string name="allow">Рұқсат беру</string>
     <string name="empty_title">Әзірге жүйелер жоқ</string>
     <string name="empty_text">Android 1.0–17 үшін ARM микробағдарламасын қосыңыз: recovery ZIP, Odin мұрағаты (.tar.md5), system.img немесе зауыттық образ.</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">Осы жоба негізделген Desire HD және One M7 эмуляторларының жасаушысы</string>
     <string name="as_github">GitHub-тағы бастапқы код</string>
     <string name="as_version">%1$s нұсқасы</string>
-    <string name="as_about">AEmulator Plus классикалық Android микробағдарламасын заманауи телефондарда іске қосады. Тегін және ашық бастапқы кодты.</string>
+    <string name="as_about">NETVM классикалық Android микробағдарламасын заманауи телефондарда іске қосады. Тегін және ашық бастапқы кодты.</string>
     <string name="log_copy">Көшіру</string>
     <string name="log_export">.log экспорттау</string>
     <string name="log_copied">Буферге көшірілді</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">Жүктеу сәтсіз аяқталды: %1$s</string>
     <string name="update_open_github">GitHub-та қарау</string>
     <string name="vs_camera">Хост камерасы (эксперименттік)</string>
-    <string name="vs_camera_sub">HAL1 ROM-дары: 640×480 алдын ала қарау және фотолар, артқы/алдыңғы камера. Рұқсат пен VM-ді толық қайта іске қосу қажет. AEmulator Plus фонға өткенде камера жабылады; қонақтың камера қолданбасын қайта ашыңыз. Бейне 640×480 өлшемінде жазылады.</string>
+    <string name="vs_camera_sub">HAL1 ROM-дары: 640×480 алдын ала қарау және фотолар, артқы/алдыңғы камера. Рұқсат пен VM-ді толық қайта іске қосу қажет. NETVM фонға өткенде камера жабылады; қонақтың камера қолданбасын қайта ашыңыз. Бейне 640×480 өлшемінде жазылады.</string>
     <string name="vs_microphone">Хост микрофоны (эксперименттік)</string>
-    <string name="vs_microphone_sub">Қонақ қолданбалары телефон микрофонынан жазады (диктофон, жазбалар). Рұқсат пен VM-ді толық қайта іске қосу қажет. AEmulator Plus фонға өткенде жазу тоқтайды; қонақтың диктофон қолданбасын қайта ашыңыз. Тек 4.x ROM-дары.</string>
+    <string name="vs_microphone_sub">Қонақ қолданбалары телефон микрофонынан жазады (диктофон, жазбалар). Рұқсат пен VM-ді толық қайта іске қосу қажет. NETVM фонға өткенде жазу тоқтайды; қонақтың диктофон қолданбасын қайта ашыңыз. Тек 4.x ROM-дары.</string>
     <string name="microphone_permission_denied">Микрофонға рұқсат берілмеді. Қонақ қолданбалары тыныштықты жазады; Android қолданба параметрлерінде рұқсат беріп, қайталау үшін VM-ді толық қайта іске қосыңыз.</string>
     <string name="vs_sim_title">SIM карталар</string>
     <string name="vs_sim_present">SIM карта салынған</string>
@@ -586,7 +586,7 @@
     <string name="vs_gl_trace">GL шақыруларын жазу (қате есептері үшін)</string>
     <string name="vs_gl_trace_sub">Жадында GPU-көпірінің соңғы 16 000 шақыруын GL қатесімен және әр сурет салу күйімен ұстайды және оларды журнал экспортына gl-trace.txt ретінде қосады. Сурет салуды сәл баяулатады, сондықтан әдетте өшірулі қалдырыңыз. Дұрыс салынбаған экранды ашып, содан кейін журналдарды экспорттаңыз. Келесі іске қосуда күшіне енеді.</string>
     <string name="vs_folder_share">Қалтаны бөлісу</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Қосымша жүктеу қасиеттері</string>
     <string name="vs_boot_props_sub">Жолына бір key=value, телефонның bootloader-ы сияқты жүктеу кезінде жүйеге беріледі (MIUI олардан атауын, аймағын, тұсқағаздарын және алдын ала орнатылған қолданбаларды таңдайды). Оларды нақты телефоннан getprop арқылы көшіріңіз, мыс. ro.boot.hwc, ro.boot.hwversion және ro.boot.product.hardware.sku. Келесі жүктеуде қолданылады.</string>
     <string name="vs_wifi_network_n">Желі %1$d</string>

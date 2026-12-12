@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AEmulator Plus: install an APK of an app already installed on the phone (InstallAppDialog.kt). -->
+<!-- NETVM: install an APK of an app already installed on the phone (InstallAppDialog.kt). -->
 <resources>
     <string name="m_install_app">Install app from phone…</string>
     <string name="m_install_app_title">Choose an app from this phone</string>

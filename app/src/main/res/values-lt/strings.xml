@@ -14,7 +14,7 @@
     <string name="name">Pavadinimas</string>
     <string name="save">Išsaugoti</string>
     <string name="storage_title">Bendras sistemų aplankas</string>
-    <string name="storage_text">Leiskite pasiekti visus failus: tada kiekvienos sistemos atminties kortelė bus vidinės atminties aplanke AEmulator – patogu APK failams, muzikai ir nuotraukoms.</string>
+    <string name="storage_text">Leiskite pasiekti visus failus: tada kiekvienos sistemos atminties kortelė bus vidinės atminties aplanke NETVM – patogu APK failams, muzikai ir nuotraukoms.</string>
     <string name="allow">Leisti</string>
     <string name="empty_title">Sistemų dar nėra</string>
     <string name="empty_text">Pridėkite ARM programinę įrangą, skirtą „Android“ 1.0–17: atkūrimo ZIP, „Odin“ archyvą (.tar.md5), system.img arba gamyklinį vaizdą.</string>
@@ -108,7 +108,7 @@
     <string name="as_orig_sub">„Desire HD“ ir „One M7“ emuliatorių, iš kurių išaugo šis projektas, kūrėjas</string>
     <string name="as_github">Šaltinio kodas „GitHub“</string>
     <string name="as_version">Versija %1$s</string>
-    <string name="as_about">AEmulator Plus paleidžia klasikinę „Android“ programinę įrangą šiuolaikiniuose telefonuose. Nemokama ir atvirojo kodo.</string>
+    <string name="as_about">NETVM paleidžia klasikinę „Android“ programinę įrangą šiuolaikiniuose telefonuose. Nemokama ir atvirojo kodo.</string>
     <string name="log_copy">Kopijuoti</string>
     <string name="log_export">Eksportuoti .log</string>
     <string name="log_copied">Nukopijuota į mainų sritį</string>
@@ -255,9 +255,9 @@
     <string name="update_download_error">Nepavyko atsisiųsti: %1$s</string>
     <string name="update_open_github">Peržiūrėti „GitHub“</string>
     <string name="vs_camera">Šeimininko kamera (eksperimentinė)</string>
-    <string name="vs_camera_sub">HAL1 ROM: 640×480 peržiūra ir nuotraukos, galinė / priekinė kamera. Reikia leidimo ir visiško virtualios mašinos paleidimo iš naujo. Kamera užsidaro, kai AEmulator Plus perkeliama į foną; svečio kameros programą atidarykite iš naujo. Vaizdo įrašai įrašomi 640×480.</string>
+    <string name="vs_camera_sub">HAL1 ROM: 640×480 peržiūra ir nuotraukos, galinė / priekinė kamera. Reikia leidimo ir visiško virtualios mašinos paleidimo iš naujo. Kamera užsidaro, kai NETVM perkeliama į foną; svečio kameros programą atidarykite iš naujo. Vaizdo įrašai įrašomi 640×480.</string>
     <string name="vs_microphone">Šeimininko mikrofonas (eksperimentinis)</string>
-    <string name="vs_microphone_sub">Svečio programos įrašo iš telefono mikrofono (diktofonas, užrašai). Reikia leidimo ir visiško virtualios mašinos paleidimo iš naujo. Įrašymas sustoja, kai AEmulator Plus perkeliama į foną; svečio diktofono programą atidarykite iš naujo. Tik 4.x ROM.</string>
+    <string name="vs_microphone_sub">Svečio programos įrašo iš telefono mikrofono (diktofonas, užrašai). Reikia leidimo ir visiško virtualios mašinos paleidimo iš naujo. Įrašymas sustoja, kai NETVM perkeliama į foną; svečio diktofono programą atidarykite iš naujo. Tik 4.x ROM.</string>
     <string name="microphone_permission_denied">Mikrofono leidimas atmestas. Svečio programos įrašys tylą; suteikite leidimą „Android“ programų nustatymuose ir visiškai iš naujo paleiskite virtualią mašiną, kad bandytumėte dar kartą.</string>
     <string name="vs_sim_title">SIM kortelės</string>
     <string name="vs_sim_present">SIM kortelė įdėta</string>
@@ -589,7 +589,7 @@
     <string name="vs_gl_trace">Registruoti GL kvietimus (klaidų ataskaitoms)</string>
     <string name="vs_gl_trace_sub">Laiko atmintyje paskutinius 16 000 GPU tilto kvietimų su GL klaida ir kiekvieno piešimo būsena ir prideda juos prie žurnalų eksporto kaip gl-trace.txt. Šiek tiek sulėtina piešimą, todėl paprastai palikite išjungtą. Atidarykite blogai piešiamą ekraną, tada eksportuokite žurnalus. Įsigalioja kitą kartą paleidus.</string>
     <string name="vs_folder_share">Aplanko bendrinimas</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Papildomos paleidimo savybės</string>
     <string name="vs_boot_props_sub">Viena key=value eilutėje, perduodama sistemai paleidžiant kaip telefono bootloader (MIUI pagal juos renkasi pavadinimą, regioną, ekrano fonus ir iš anksto įdiegtas programas). Nusikopijuokite iš tikro telefono su getprop, pvz., ro.boot.hwc, ro.boot.hwversion ir ro.boot.product.hardware.sku. Taikoma kitą paleidimą.</string>
     <string name="vs_wifi_network_n">Tinklas %1$d</string>

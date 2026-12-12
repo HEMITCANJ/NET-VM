@@ -15,7 +15,7 @@
     <string name="name">Navn</string>
     <string name="save">Lagre</string>
     <string name="storage_title">Delt mappe for systemer</string>
-    <string name="storage_text">Gi tilgang til alle filer: da ligger hvert systems minnekort i mappen AEmulator i internminnet – praktisk for APK-er, musikk og bilder.</string>
+    <string name="storage_text">Gi tilgang til alle filer: da ligger hvert systems minnekort i mappen NETVM i internminnet – praktisk for APK-er, musikk og bilder.</string>
     <string name="allow">Tillat</string>
     <string name="empty_title">Ingen systemer ennå</string>
     <string name="empty_text">Legg til en ARM-fastvare for Android 1.0–17: en recovery-ZIP, et Odin-arkiv (.tar.md5), system.img eller et fabrikkbilde.</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">Skaperen av Desire HD- og One M7-emulatorene dette prosjektet vokste ut av</string>
     <string name="as_github">Kildekode på GitHub</string>
     <string name="as_version">Versjon %1$s</string>
-    <string name="as_about">AEmulator Plus kjører klassisk Android-fastvare på moderne telefoner. Gratis og åpen kildekode.</string>
+    <string name="as_about">NETVM kjører klassisk Android-fastvare på moderne telefoner. Gratis og åpen kildekode.</string>
     <string name="log_copy">Kopier</string>
     <string name="log_export">Eksporter .log</string>
     <string name="log_copied">Kopiert til utklippstavlen</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">Nedlastingen mislyktes: %1$s</string>
     <string name="update_open_github">Vis på GitHub</string>
     <string name="vs_camera">Vertens kamera (eksperimentelt)</string>
-    <string name="vs_camera_sub">HAL1-ROM-er: forhåndsvisning og bilder i 640×480, bak-/frontkamera. Krever tillatelse og en full omstart av VM-en. Kameraet lukkes når AEmulator Plus går i bakgrunnen; åpne gjestens kameraapp på nytt. Video tas opp i 640×480.</string>
+    <string name="vs_camera_sub">HAL1-ROM-er: forhåndsvisning og bilder i 640×480, bak-/frontkamera. Krever tillatelse og en full omstart av VM-en. Kameraet lukkes når NETVM går i bakgrunnen; åpne gjestens kameraapp på nytt. Video tas opp i 640×480.</string>
     <string name="vs_microphone">Vertens mikrofon (eksperimentelt)</string>
-    <string name="vs_microphone_sub">Gjesteapper tar opp fra telefonens mikrofon (lydopptaker, notater). Krever tillatelse og en full omstart av VM-en. Opptaket stopper når AEmulator Plus går i bakgrunnen; åpne gjestens opptaksapp på nytt. Kun 4.x-ROM-er.</string>
+    <string name="vs_microphone_sub">Gjesteapper tar opp fra telefonens mikrofon (lydopptaker, notater). Krever tillatelse og en full omstart av VM-en. Opptaket stopper når NETVM går i bakgrunnen; åpne gjestens opptaksapp på nytt. Kun 4.x-ROM-er.</string>
     <string name="microphone_permission_denied">Mikrofontillatelse avslått. Gjesteapper vil ta opp stillhet; gi tillatelse i Androids appinnstillinger og start VM-en helt på nytt for å prøve igjen.</string>
     <string name="vs_sim_title">SIM-kort</string>
     <string name="vs_sim_present">SIM-kort satt inn</string>
@@ -586,7 +586,7 @@
     <string name="vs_gl_trace">Logg GL-kall (for feilrapporter)</string>
     <string name="vs_gl_trace_sub">Holder de siste 16 000 kallene til GPU-broen med GL-feilen og tilstanden for hver tegning i minnet og legger dem i logg-eksporten som gl-trace.txt. Gjør tegningen litt tregere, så la den vanligvis være av. Åpne skjermen som tegnes feil, og eksporter deretter loggene. Gjelder ved neste start.</string>
     <string name="vs_folder_share">Mappedeling</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Ekstra oppstartsegenskaper</string>
     <string name="vs_boot_props_sub">Én key=value per linje, gis til systemet ved oppstart slik telefonens bootloader gjør (MIUI velger navn, region, bakgrunner og forhåndsinstallerte apper ut fra dem). Kopier dem fra den ekte telefonen med getprop, f.eks. ro.boot.hwc, ro.boot.hwversion og ro.boot.product.hardware.sku. Brukes ved neste oppstart.</string>
     <string name="vs_wifi_network_n">Nettverk %1$d</string>

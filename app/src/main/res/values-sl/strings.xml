@@ -14,7 +14,7 @@
     <string name="name">Ime</string>
     <string name="save">Shrani</string>
     <string name="storage_title">Skupna mapa za sisteme</string>
-    <string name="storage_text">Dovolite dostop do vseh datotek: pomnilniška kartica vsakega sistema bo nato v mapi AEmulator v notranjem pomnilniku – priročno za APK-je, glasbo in fotografije.</string>
+    <string name="storage_text">Dovolite dostop do vseh datotek: pomnilniška kartica vsakega sistema bo nato v mapi NETVM v notranjem pomnilniku – priročno za APK-je, glasbo in fotografije.</string>
     <string name="allow">Dovoli</string>
     <string name="empty_title">Še ni sistemov</string>
     <string name="empty_text">Dodajte vdelano programsko opremo ARM za Android 1.0–17: recovery ZIP, arhiv Odin (.tar.md5), system.img ali tovarniško sliko.</string>
@@ -108,7 +108,7 @@
     <string name="as_orig_sub">Ustvarjalec emulatorjev Desire HD in One M7, iz katerih je zrasel ta projekt</string>
     <string name="as_github">Izvorna koda na GitHubu</string>
     <string name="as_version">Različica %1$s</string>
-    <string name="as_about">AEmulator Plus zaganja klasično vdelano programsko opremo Androida na sodobnih telefonih. Brezplačno in odprtokodno.</string>
+    <string name="as_about">NETVM zaganja klasično vdelano programsko opremo Androida na sodobnih telefonih. Brezplačno in odprtokodno.</string>
     <string name="log_copy">Kopiraj</string>
     <string name="log_export">Izvozi .log</string>
     <string name="log_copied">Kopirano v odložišče</string>
@@ -255,9 +255,9 @@
     <string name="update_download_error">Prenos ni uspel: %1$s</string>
     <string name="update_open_github">Poglej na GitHubu</string>
     <string name="vs_camera">Kamera gostitelja (poskusno)</string>
-    <string name="vs_camera_sub">ROM-i HAL1: predogled in fotografije 640×480, zadnja/sprednja kamera. Zahteva dovoljenje in popoln ponovni zagon navideznega stroja. Kamera se zapre, ko AEmulator Plus preide v ozadje; ponovno odprite aplikacijo kamere v gostu. Video se snema v ločljivosti 640×480.</string>
+    <string name="vs_camera_sub">ROM-i HAL1: predogled in fotografije 640×480, zadnja/sprednja kamera. Zahteva dovoljenje in popoln ponovni zagon navideznega stroja. Kamera se zapre, ko NETVM preide v ozadje; ponovno odprite aplikacijo kamere v gostu. Video se snema v ločljivosti 640×480.</string>
     <string name="vs_microphone">Mikrofon gostitelja (poskusno)</string>
-    <string name="vs_microphone_sub">Aplikacije v gostu snemajo z mikrofona telefona (snemalnik glasu, zapiski). Zahteva dovoljenje in popoln ponovni zagon navideznega stroja. Snemanje se ustavi, ko AEmulator Plus preide v ozadje; ponovno odprite aplikacijo snemalnika. Samo ROM-i 4.x.</string>
+    <string name="vs_microphone_sub">Aplikacije v gostu snemajo z mikrofona telefona (snemalnik glasu, zapiski). Zahteva dovoljenje in popoln ponovni zagon navideznega stroja. Snemanje se ustavi, ko NETVM preide v ozadje; ponovno odprite aplikacijo snemalnika. Samo ROM-i 4.x.</string>
     <string name="microphone_permission_denied">Dovoljenje za mikrofon zavrnjeno. Aplikacije v gostu bodo snemale tišino; dovolite dostop v nastavitvah aplikacij Androida in za ponoven poskus popolnoma znova zaženite navidezni stroj.</string>
     <string name="vs_sim_title">Kartice SIM</string>
     <string name="vs_sim_present">Kartica SIM vstavljena</string>
@@ -589,7 +589,7 @@
     <string name="vs_gl_trace">Snemaj klice GL (za poročila o napakah)</string>
     <string name="vs_gl_trace_sub">V pomnilniku hrani zadnjih 16 000 klicev mostu GPU z napako GL in stanjem vsakega izrisa ter jih doda v izvoz dnevnika kot gl-trace.txt. Rahlo upočasni izrisovanje, zato naj bo običajno izklopljeno. Odprite zaslon, ki se riše napačno, nato izvozite dnevnike. Velja ob naslednjem zagonu.</string>
     <string name="vs_folder_share">Skupna raba mape</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Dodatne lastnosti ob zagonu</string>
     <string name="vs_boot_props_sub">En key=value v vrstici, posreduje se sistemu ob zagonu kot pri bootloaderju telefona (MIUI po njih izbere ime, regijo, ozadja in vnaprej nameščene aplikacije). Kopirajte jih s pravega telefona z getprop, npr. ro.boot.hwc, ro.boot.hwversion in ro.boot.product.hardware.sku. Uporabi se ob naslednjem zagonu.</string>
     <string name="vs_wifi_network_n">Omrežje %1$d</string>

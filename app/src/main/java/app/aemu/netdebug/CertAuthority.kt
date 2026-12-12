@@ -122,7 +122,7 @@ class CertAuthority private constructor(
             val gen = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }
             val caPair = gen.generateKeyPair()
             val leafPair = gen.generateKeyPair()
-            val name = Der.name(CA_COMMON_NAME, "AEmulator Plus")
+            val name = Der.name(CA_COMMON_NAME, "NETVM")
             val spki = caPair.public.encoded
             val exts = Der.seq(
                 Der.ext("2.5.29.19", true, Der.seq(Der.bool(true))),                      // basicConstraints: CA

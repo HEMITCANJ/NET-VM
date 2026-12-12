@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AEmulator Plus: Magisk root for the native engine (MagiskCore.kt). English only for now; untranslated locales fall back to these. -->
+<!-- NETVM: Magisk root for the native engine (MagiskCore.kt). English only for now; untranslated locales fall back to these. -->
 <resources>
     <string name="vm_magisk_title">Root (Magisk)</string>
     <string name="vm_magisk_sub">Starts Magisk\'s daemon at boot, puts su on the PATH and runs module scripts and module files (Zygisk: switch it on in the Magisk app). Applies at the next full boot. Experimental.</string>

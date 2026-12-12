@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AEmulator Plus: the single "Import partition" option of the VM settings (PartitionImport.kt). Add the same names to the translated values-xx folders. -->
+<!-- NETVM: the single "Import partition" option of the VM settings (PartitionImport.kt). Add the same names to the translated values-xx folders. -->
 <resources>
     <string name="vm_import_partition">Import partition</string>
     <string name="vm_import_partition_working">Reading %1$s partition… Stop all VMs before importing.</string>

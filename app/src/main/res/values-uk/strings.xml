@@ -15,7 +15,7 @@
     <string name="name">Назва</string>
     <string name="save">Зберегти</string>
     <string name="storage_title">Спільна папка систем</string>
-    <string name="storage_text">Дозвольте доступ до всіх файлів — тоді «карта пам’яті» кожної системи лежатиме в папці AEmulator внутрішньої пам’яті, куди зручно класти APK, музику й фото.</string>
+    <string name="storage_text">Дозвольте доступ до всіх файлів — тоді «карта пам’яті» кожної системи лежатиме в папці NETVM внутрішньої пам’яті, куди зручно класти APK, музику й фото.</string>
     <string name="allow">Дозволити</string>
     <string name="empty_title">Ще немає жодної системи</string>
     <string name="empty_text">Додайте прошивку Android 2.3–6.0 для ARM: ZIP для рекавері, архів Odin (.tar.md5), system.img або factory-образ.</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Творець емуляторів Desire HD та One M7, з яких виріс проєкт</string>
     <string name="as_github">Вихідний код на GitHub</string>
     <string name="as_version">Версія %1$s</string>
-    <string name="as_about">AEmulator Plus запускає старі прошивки Android на сучасних телефонах. Безкоштовно й з відкритим кодом.</string>
+    <string name="as_about">NETVM запускає старі прошивки Android на сучасних телефонах. Безкоштовно й з відкритим кодом.</string>
     <string name="vs_memory_mode">Керування пам’яттю</string>
     <string name="vs_memory_light">Легке</string>
     <string name="vs_memory_medium">Середнє</string>
@@ -226,9 +226,9 @@
     <string name="update_download_error">Помилка завантаження: %1$s</string>
     <string name="update_open_github">Відкрити на GitHub</string>
     <string name="vs_camera">Камера хоста (експериментально)</string>
-    <string name="vs_camera_sub">ROM із HAL1: перегляд і фото 640×480, задня/передня камера. Потрібні дозвіл і повний перезапуск ВМ. Камера закривається, коли AEmulator Plus переходить у фон; відкрийте застосунок камери гостя знову. Відеозапису немає.</string>
+    <string name="vs_camera_sub">ROM із HAL1: перегляд і фото 640×480, задня/передня камера. Потрібні дозвіл і повний перезапуск ВМ. Камера закривається, коли NETVM переходить у фон; відкрийте застосунок камери гостя знову. Відеозапису немає.</string>
     <string name="vs_microphone">Мікрофон хоста (експериментально)</string>
-    <string name="vs_microphone_sub">Застосунки гостя записують із мікрофона телефона (диктофон, нотатки). Потрібні дозвіл і повний перезапуск ВМ. Запис зупиняється, коли AEmulator Plus переходить у фон; відкрийте застосунок запису гостя знову. Лише ROM 4.x.</string>
+    <string name="vs_microphone_sub">Застосунки гостя записують із мікрофона телефона (диктофон, нотатки). Потрібні дозвіл і повний перезапуск ВМ. Запис зупиняється, коли NETVM переходить у фон; відкрийте застосунок запису гостя знову. Лише ROM 4.x.</string>
     <string name="microphone_permission_denied">Дозвіл на мікрофон відхилено. Застосунки гостя записуватимуть тишу; надайте дозвіл у налаштуваннях застосунку Android і повністю перезапустіть ВМ.</string>
     <string name="camera_permission_denied">Дозвіл на камеру відхилено. ROM завантажиться без доступу до камери хоста; надайте дозвіл у налаштуваннях застосунку Android і повністю перезапустіть ВМ, щоб спробувати знову.</string>
     <string name="vs_skip_setup">Пропустити майстер налаштування</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">Записувати виклики GL (для звітів про помилки)</string>
     <string name="vs_gl_trace_sub">Тримає в пам\'яті останні 16 000 викликів GPU-мосту разом з помилкою GL і станом кожної мальовки та додає їх до експорту журналу як gl-trace.txt. Трохи сповільнює малювання, тож зазвичай тримайте вимкненим. Відкрийте екран, що малюється неправильно, потім експортуйте журнали. Застосовується під час наступного запуску.</string>
     <string name="vs_folder_share">Спільний доступ до папки</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Додаткові властивості завантаження</string>
     <string name="vs_boot_props_sub">Один key=value на рядок, передається системі під час завантаження, як це робить завантажувач телефона (MIUI за ними вибирає ім\'я, регіон, шпалери та попередньо встановлені застосунки). Скопіюйте їх із реального телефона через getprop, напр. ro.boot.hwc, ro.boot.hwversion і ro.boot.product.hardware.sku. Застосовується під час наступного завантаження.</string>
     <string name="vs_wifi_network_n">Мережа %1$d</string>

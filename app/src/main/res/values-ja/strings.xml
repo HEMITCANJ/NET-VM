@@ -15,7 +15,7 @@
     <string name="name">名前</string>
     <string name="save">保存</string>
     <string name="storage_title">システム用の共有フォルダー</string>
-    <string name="storage_text">すべてのファイルへのアクセスを許可すると、各システムのメモリーカードが内部ストレージの AEmulator フォルダーに置かれ、APK や音楽、写真を入れやすくなります。</string>
+    <string name="storage_text">すべてのファイルへのアクセスを許可すると、各システムのメモリーカードが内部ストレージの NETVM フォルダーに置かれ、APK や音楽、写真を入れやすくなります。</string>
     <string name="allow">許可</string>
     <string name="empty_title">まだシステムがありません</string>
     <string name="empty_text">Android 2.3〜6.0 の ARM ファームウェアを追加してください：リカバリー用 ZIP、Odin アーカイブ（.tar.md5）、system.img、またはファクトリーイメージ。</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">本プロジェクトの原点となった Desire HD・One M7 エミュレーターの作者</string>
     <string name="as_github">GitHub のソースコード</string>
     <string name="as_version">バージョン %1$s</string>
-    <string name="as_about">AEmulator Plus は最新のスマホで懐かしの Android ファームウェアを動かします。無料でオープンソースです。</string>
+    <string name="as_about">NETVM は最新のスマホで懐かしの Android ファームウェアを動かします。無料でオープンソースです。</string>
     <string name="vs_memory_mode">メモリー管理</string>
     <string name="vs_memory_light">軽量</string>
     <string name="vs_memory_medium">標準</string>
@@ -222,9 +222,9 @@
     <string name="update_download_error">ダウンロードに失敗しました：%1$s</string>
     <string name="update_open_github">GitHubで見る</string>
     <string name="vs_camera">ホストのカメラ（実験的）</string>
-    <string name="vs_camera_sub">HAL1 ROM：640×480のプレビューと写真、背面/前面カメラ。権限と仮想マシンの完全な再起動が必要です。AEmulator Plusがバックグラウンドになるとカメラは閉じます。ゲストのカメラアプリを開き直してください。動画の録画はできません。</string>
+    <string name="vs_camera_sub">HAL1 ROM：640×480のプレビューと写真、背面/前面カメラ。権限と仮想マシンの完全な再起動が必要です。NETVMがバックグラウンドになるとカメラは閉じます。ゲストのカメラアプリを開き直してください。動画の録画はできません。</string>
     <string name="vs_microphone">ホストのマイク（実験的）</string>
-    <string name="vs_microphone_sub">ゲストアプリがスマートフォンのマイクで録音します（ボイスレコーダー、メモ）。権限と仮想マシンの完全な再起動が必要です。AEmulator Plusがバックグラウンドになると録音は停止します。ゲストの録音アプリを開き直してください。4.x ROMのみ。</string>
+    <string name="vs_microphone_sub">ゲストアプリがスマートフォンのマイクで録音します（ボイスレコーダー、メモ）。権限と仮想マシンの完全な再起動が必要です。NETVMがバックグラウンドになると録音は停止します。ゲストの録音アプリを開き直してください。4.x ROMのみ。</string>
     <string name="microphone_permission_denied">マイクの権限が拒否されました。ゲストアプリは無音を録音します。Androidのアプリ設定で権限を許可し、仮想マシンを完全に再起動してもう一度お試しください。</string>
     <string name="camera_permission_denied">カメラの権限が拒否されました。ROMはホストのカメラにアクセスできない状態で起動します。Androidのアプリ設定で権限を許可し、仮想マシンを完全に再起動してもう一度お試しください。</string>
     <string name="vs_skip_setup">セットアップウィザードをスキップ</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">GL 呼び出しを記録（不具合報告用）</string>
     <string name="vs_gl_trace_sub">GPU ブリッジの直近 16,000 回の呼び出しを、各描画の GL エラーと状態とともにメモリに保持し、ログ出力に gl-trace.txt として追加します。描画が少し遅くなるので通常はオフにしてください。描画がおかしい画面を開いてからログを出力してください。次回起動時に反映されます。</string>
     <string name="vs_folder_share">フォルダ共有</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">追加の起動プロパティ</string>
     <string name="vs_boot_props_sub">1 行に 1 つの key=value。電話のブートローダーと同じく起動時にシステムへ渡します（MIUI はこれらで名前・地域・壁紙・プリインストールアプリを選びます）。実機から getprop でコピーしてください（例: ro.boot.hwc、ro.boot.hwversion、ro.boot.product.hardware.sku）。次回起動時に適用されます。</string>
     <string name="vs_wifi_network_n">ネットワーク %1$d</string>

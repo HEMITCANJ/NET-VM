@@ -15,7 +15,7 @@
     <string name="name">Nome</string>
     <string name="save">Guardar</string>
     <string name="storage_title">Pasta partilhada dos sistemas</string>
-    <string name="storage_text">Permita o acesso a todos os ficheiros: o cartão de memória de cada sistema ficará na pasta AEmulator do armazenamento interno, prática para APKs, músicas e fotografias.</string>
+    <string name="storage_text">Permita o acesso a todos os ficheiros: o cartão de memória de cada sistema ficará na pasta NETVM do armazenamento interno, prática para APKs, músicas e fotografias.</string>
     <string name="allow">Permitir</string>
     <string name="empty_title">Ainda não há sistemas</string>
     <string name="empty_text">Adicione um firmware ARM do Android 2.2–6.0: ZIP de recovery, ficheiro do Odin (.tar.md5), system.img ou imagem de fábrica.</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Criador dos emuladores do Desire HD e do One M7 que deram origem ao projeto</string>
     <string name="as_github">Código-fonte no GitHub</string>
     <string name="as_version">Versão %1$s</string>
-    <string name="as_about">O AEmulator Plus executa firmwares clássicos do Android em telemóveis modernos. Gratuito e de código aberto.</string>
+    <string name="as_about">O NETVM executa firmwares clássicos do Android em telemóveis modernos. Gratuito e de código aberto.</string>
     <string name="vs_memory_mode">Gestão de memória</string>
     <string name="vs_memory_light">Ligeira</string>
     <string name="vs_memory_medium">Média</string>
@@ -223,10 +223,10 @@
     <string name="update_download_error">A transferência falhou: %1$s</string>
     <string name="update_open_github">Ver no GitHub</string>
     <string name="vs_camera">Câmara do anfitrião (experimental)</string>
-    <string name="vs_camera_sub">ROMs HAL1: pré-visualização e fotografias a 640×480, câmara traseira/frontal. Requer autorização e um reinício completo da VM. A câmara fecha quando o AEmulator Plus passa para segundo plano; volte a abrir a aplicação de câmara do convidado. Os vídeos são gravados a 640×480.</string>
+    <string name="vs_camera_sub">ROMs HAL1: pré-visualização e fotografias a 640×480, câmara traseira/frontal. Requer autorização e um reinício completo da VM. A câmara fecha quando o NETVM passa para segundo plano; volte a abrir a aplicação de câmara do convidado. Os vídeos são gravados a 640×480.</string>
     <string name="camera_permission_denied">Autorização da câmara recusada. A ROM vai arrancar sem acesso à câmara do anfitrião; conceda a autorização nas definições da aplicação no Android e reinicie completamente a VM para tentar novamente.</string>
     <string name="vs_microphone">Microfone do anfitrião (experimental)</string>
-    <string name="vs_microphone_sub">As aplicações convidadas gravam com o microfone do telemóvel (gravador, notas). Requer autorização e um reinício completo da VM. A gravação pára quando o AEmulator Plus passa para segundo plano; volte a abrir a aplicação de gravação do convidado. Só ROMs 4.x.</string>
+    <string name="vs_microphone_sub">As aplicações convidadas gravam com o microfone do telemóvel (gravador, notas). Requer autorização e um reinício completo da VM. A gravação pára quando o NETVM passa para segundo plano; volte a abrir a aplicação de gravação do convidado. Só ROMs 4.x.</string>
     <string name="microphone_permission_denied">Autorização do microfone recusada. As aplicações convidadas vão gravar silêncio; conceda a autorização nas definições da aplicação no Android e reinicie completamente a VM para tentar novamente.</string>
     <string name="vs_skip_setup">Saltar o assistente de configuração</string>
     <string name="vs_skip_setup_sub">Marca a configuração como concluída e desativa as aplicações de configuração reconhecidas no próximo arranque completo. Desativar não anula uma configuração já concluída. O suporte pode variar consoante o fabricante.</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">Registar chamadas GL (para relatórios de erro)</string>
     <string name="vs_gl_trace_sub">Mantém na memória as últimas 16 000 chamadas à ponte de GPU com o erro GL e o estado de cada desenho, e acrescenta-as à exportação de registos como gl-trace.txt. Torna o desenho um pouco mais lento, por isso normalmente deixe desligado. Abra o ecrã que desenha mal e depois exporte os registos. Aplica-se no próximo arranque.</string>
     <string name="vs_folder_share">Partilha de pasta</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Propriedades de arranque adicionais</string>
     <string name="vs_boot_props_sub">Um key=value por linha, passado ao sistema no arranque como o bootloader de um telemóvel (o MIUI escolhe com eles nome, região, fundos e apps pré-instaladas). Copie do telemóvel real com getprop, p. ex. ro.boot.hwc, ro.boot.hwversion e ro.boot.product.hardware.sku. Aplicado no próximo arranque.</string>
     <string name="vs_wifi_network_n">Rede %1$d</string>

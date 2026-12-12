@@ -21,7 +21,7 @@ object CatalogLoader {
                 connection.readTimeout = 15_000
                 connection.instanceFollowRedirects = false
                 connection.setRequestProperty("Accept", "application/json, text/plain")
-                connection.setRequestProperty("User-Agent", "AEmulator-Sunset-RomCatalog")
+                connection.setRequestProperty("User-Agent", "NETVM-RomCatalog")
                 val code = connection.responseCode
                 if (code in listOf(301, 302, 303, 307, 308)) {
                     if (hop >= 5) localizedError("Too many redirects", R.string.catalog_err_too_many_redirects)

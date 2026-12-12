@@ -1,8 +1,14 @@
 package app.aemu.ui
 
 import android.os.Build
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -11,48 +17,54 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Modified for AEmulator Sunset on 2026-09-30: sunset-orange Material 3 palette.
+// NETVM theme: KernelSU kit structure + iOS 26 liquid glass surfaces.
+// Dark-first palette (KernelSU signature), with translucent glass panels and soft borders.
 private val Light = lightColorScheme(
-    primary = Color(0xFFF4511E), onPrimary = Color.White,
-    primaryContainer = Color(0xFFFFDBCF), onPrimaryContainer = Color(0xFF3B0900),
-    secondary = Color(0xFF77574D), onSecondary = Color.White,
-    secondaryContainer = Color(0xFFFFDBCF), onSecondaryContainer = Color(0xFF2C150F),
-    tertiary = Color(0xFF6D5D2F), onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFF7E2A7), onTertiaryContainer = Color(0xFF231B00),
-    background = Color(0xFFFFF8F5), surface = Color(0xFFFFF8F5),
-    surfaceContainer = Color(0xFFF8ECE7), surfaceContainerHigh = Color(0xFFF2E6E1),
-    surfaceContainerHighest = Color(0xFFECE0DB), surfaceContainerLow = Color(0xFFFFF1EC),
-    error = Color(0xFFBA1A1A),
+    primary = Color(0xFF3DDC84), onPrimary = Color(0xFF003D1A),
+    primaryContainer = Color(0xFFB8F5D0), onPrimaryContainer = Color(0xFF002210),
+    secondary = Color(0xFF4F8CFF), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFD6E4FF), onSecondaryContainer = Color(0xFF001B3F),
+    tertiary = Color(0xFF7CE7C4), onTertiary = Color(0xFF00382A),
+    tertiaryContainer = Color(0xFFB0F0DC), onTertiaryContainer = Color(0xFF002218),
+    background = Color(0xFFF4F6FA), surface = Color(0xFFF4F6FA),
+    surfaceContainer = Color(0xFFE8ECF2), surfaceContainerHigh = Color(0xFFDDE2EA),
+    surfaceContainerHighest = Color(0xFFD0D6E0), surfaceContainerLow = Color(0xFFEDF0F5),
+    outline = Color(0xFF8A92A3), outlineVariant = Color(0xFFC4CAD4),
+    error = Color(0xFFC62828),
 )
 
 private val Dark = darkColorScheme(
-    primary = Color(0xFFFFB59F), onPrimary = Color(0xFF5F1600),
-    primaryContainer = Color(0xFF862200), onPrimaryContainer = Color(0xFFFFDBCF),
-    secondary = Color(0xFFE7BDB0), onSecondary = Color(0xFF442A22),
-    secondaryContainer = Color(0xFF5D4037), onSecondaryContainer = Color(0xFFFFDBCF),
-    tertiary = Color(0xFFDAC68D), onTertiary = Color(0xFF3B2F05),
-    tertiaryContainer = Color(0xFF534619), onTertiaryContainer = Color(0xFFF7E2A7),
-    background = Color(0xFF18120F), surface = Color(0xFF18120F),
-    surfaceContainer = Color(0xFF251D1A), surfaceContainerHigh = Color(0xFF302825),
-    surfaceContainerHighest = Color(0xFF3B322F), surfaceContainerLow = Color(0xFF211A17),
+    primary = Color(0xFF3DDC84), onPrimary = Color(0xFF003D1A),
+    primaryContainer = Color(0xFF0A5C30), onPrimaryContainer = Color(0xFFB8F5D0),
+    secondary = Color(0xFF7FA9FF), onSecondary = Color(0xFF002050),
+    secondaryContainer = Color(0xFF1A3A6E), onSecondaryContainer = Color(0xFFD6E4FF),
+    tertiary = Color(0xFF7CE7C4), onTertiary = Color(0xFF00382A),
+    tertiaryContainer = Color(0xFF0A4838), onTertiaryContainer = Color(0xFFB0F0DC),
+    background = Color(0xFF0A0C10), surface = Color(0xFF0A0C10),
+    surfaceContainer = Color(0xFF11141B), surfaceContainerHigh = Color(0xFF171B24),
+    surfaceContainerHighest = Color(0xFF1D2230), surfaceContainerLow = Color(0xFF0D1016),
+    outline = Color(0xFF6C7486), outlineVariant = Color(0xFF2A2F3A),
+    error = Color(0xFFFF6B6B),
 )
 
 private val AppShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(28.dp),
-    extraLarge = RoundedCornerShape(36.dp),
+    extraSmall = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(16.dp),
+    medium = RoundedCornerShape(24.dp),
+    large = RoundedCornerShape(32.dp),
+    extraLarge = RoundedCornerShape(40.dp),
 )
 
 private val base = Typography()
@@ -135,6 +147,39 @@ fun AemuTheme(forceDark: Boolean? = null, content: @Composable () -> Unit) {
         motionScheme = MotionScheme.expressive(),
         shapes = AppShapes,
         typography = AppType,
+        content = content,
+    )
+}
+
+/** NETVM alias — the theme name the app uses everywhere. */
+@Composable
+fun NetVmTheme(forceDark: Boolean? = null, content: @Composable () -> Unit) =
+    AemuTheme(forceDark, content)
+
+/**
+ * iOS 26 liquid glass surface.
+ *
+ * A translucent panel with a hairline border and top-edge highlight — the three cues that make
+ * glass read as glass. Backdrop blur is approximated with a translucent fill since we cannot
+ * sample the composition behind us.
+ */
+@Composable
+fun GlassSurface(
+    modifier: Modifier = Modifier,
+    cornerRadius: Dp = 20.dp,
+    alpha: Float = 0.08f,
+    borderAlpha: Float = 0.12f,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(cornerRadius)
+    val surfaceColor = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
+    val borderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = borderAlpha)
+
+    Box(
+        modifier = modifier
+            .clip(shape)
+            .background(surfaceColor)
+            .border(1.dp, borderColor, shape),
         content = content,
     )
 }

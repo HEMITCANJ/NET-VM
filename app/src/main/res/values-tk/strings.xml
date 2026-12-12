@@ -15,7 +15,7 @@
     <string name="name">Ady</string>
     <string name="save">Sakla</string>
     <string name="storage_title">Ulgamlar üçin umumy bukja</string>
-    <string name="storage_text">Ähli faýllara rugsat beriň: şonda her ulgamyň ýat kartasy içki ýat ýerindäki AEmulator bukjasynda bolar — APK, aýdym-saz we suratlar üçin amatly.</string>
+    <string name="storage_text">Ähli faýllara rugsat beriň: şonda her ulgamyň ýat kartasy içki ýat ýerindäki NETVM bukjasynda bolar — APK, aýdym-saz we suratlar üçin amatly.</string>
     <string name="allow">Rugsat ber</string>
     <string name="empty_title">Entek ulgam ýok</string>
     <string name="empty_text">Android 1.0–17 üçin ARM proşiwkasyny goşuň; dikeldiş ZIP faýlyny, Odin arhiwini (.tar.md5), system.img ýa-da zawod obrazyny.</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">Bu taslamanyň ösen Desire HD we One M7 emulýatorlarynyň döredijisi</string>
     <string name="as_github">GitHub-daky çeşme kody</string>
     <string name="as_version">Wersiýa %1$s</string>
-    <string name="as_about">AEmulator Plus nusgawy Android proşiwkalaryny häzirki zaman telefonlarda işledýär. Mugt we açyk çeşmeli.</string>
+    <string name="as_about">NETVM nusgawy Android proşiwkalaryny häzirki zaman telefonlarda işledýär. Mugt we açyk çeşmeli.</string>
     <string name="log_copy">Göçür</string>
     <string name="log_export">.log eksport et</string>
     <string name="log_copied">Alyş-çalyş buferine göçürildi</string>
@@ -256,9 +256,9 @@
     <string name="update_download_error">Ýükläp almak şowsuz boldy: %1$s</string>
     <string name="update_open_github">GitHub-da gör</string>
     <string name="vs_camera">Host kamerasy (synag)</string>
-    <string name="vs_camera_sub">HAL1 ROM-lar: 640×480 deslapky görnüş we suratlar, yzky/öňdäki kamera. Rugsat we VM-i doly täzeden başlatmak talap edilýär. AEmulator Plus arka fona geçende kamera ýapylýar; myhman kamera programmasyny täzeden açyň. Wideo 640×480 görnüşinde ýazylýar.</string>
+    <string name="vs_camera_sub">HAL1 ROM-lar: 640×480 deslapky görnüş we suratlar, yzky/öňdäki kamera. Rugsat we VM-i doly täzeden başlatmak talap edilýär. NETVM arka fona geçende kamera ýapylýar; myhman kamera programmasyny täzeden açyň. Wideo 640×480 görnüşinde ýazylýar.</string>
     <string name="vs_microphone">Host mikrofony (synag)</string>
-    <string name="vs_microphone_sub">Myhman programmalar telefonyň mikrofonyndan ýazýar (ses ýazgyçy, bellikler). Rugsat we VM-i doly täzeden başlatmak talap edilýär. AEmulator Plus arka fona geçende ýazgy durýar; myhman ýazgyç programmasyny täzeden açyň. Diňe 4.x ROM-lar üçin.</string>
+    <string name="vs_microphone_sub">Myhman programmalar telefonyň mikrofonyndan ýazýar (ses ýazgyçy, bellikler). Rugsat we VM-i doly täzeden başlatmak talap edilýär. NETVM arka fona geçende ýazgy durýar; myhman ýazgyç programmasyny täzeden açyň. Diňe 4.x ROM-lar üçin.</string>
     <string name="microphone_permission_denied">Mikrofon rugsady ret edildi. Myhman programmalar dymyşlygy ýazar; Android programma sazlamalarynda rugsat beriň we gaýtadan synanyşmak üçin VM-i doly täzeden başladyň.</string>
     <string name="vs_sim_title">SIM kartalar</string>
     <string name="vs_sim_present">SIM karta salnan</string>
@@ -588,7 +588,7 @@
     <string name="vs_gl_trace">GL çagyryşlaryny ýazga al (ýalňyşlyk hasabatlary üçin)</string>
     <string name="vs_gl_trace_sub">Ýatda GPU-köprüsiniň soňky 16 000 çagyryşyny GL ýalňyşlygy we her çyzgyjylyşyň ýagdaýy bilen saklaýar we olary žurnal eksportyna gl-trace.txt hökmünde goşýar. Çyzmaklygy azajyk haýyşladýar, şonuň üçin adatça öçürik goýuň. Ýalňyş çyzylýan ekrany açyň, soň žurnallary eksport ediň. Indiki işe goýberilişde güýje girýär.</string>
     <string name="vs_folder_share">Bukjany paýlaşmak</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Goşmaça ýükleme häsiýetleri</string>
     <string name="vs_boot_props_sub">Her setirde bir key=value, telefonyň bootloader-y ýaly ýükleme wagtynda ulgama berilýär (MIUI at, sebit, diwar suratlary we öňünden gurnalan programmalary şolardan saýlaýar). Olary hakyky telefondan getprop bilen göçüriň, mys. ro.boot.hwc, ro.boot.hwversion we ro.boot.product.hardware.sku. Indiki ýüklemede ulanylýar.</string>
     <string name="vs_wifi_network_n">Tor %1$d</string>

@@ -15,7 +15,7 @@
     <string name="name">အမည်</string>
     <string name="save">သိမ်းရန်</string>
     <string name="storage_title">စနစ်များအတွက် မျှဝေဖိုလ်ဒါ</string>
-    <string name="storage_text">ဖိုင်အားလုံးသို့ ဝင်ခွင့်ပြုပါ- ထိုအခါ စနစ်တစ်ခုစီ၏ မမ်မိုရီကတ်သည် ဖုန်းမှတ်ဉာဏ်ရှိ AEmulator ဖိုလ်ဒါထဲတွင် ရှိနေမည်။ APK၊ တေးဂီတနှင့် ဓာတ်ပုံများအတွက် အဆင်ပြေသည်။</string>
+    <string name="storage_text">ဖိုင်အားလုံးသို့ ဝင်ခွင့်ပြုပါ- ထိုအခါ စနစ်တစ်ခုစီ၏ မမ်မိုရီကတ်သည် ဖုန်းမှတ်ဉာဏ်ရှိ NETVM ဖိုလ်ဒါထဲတွင် ရှိနေမည်။ APK၊ တေးဂီတနှင့် ဓာတ်ပုံများအတွက် အဆင်ပြေသည်။</string>
     <string name="allow">ခွင့်ပြုရန်</string>
     <string name="empty_title">စနစ် မရှိသေးပါ</string>
     <string name="empty_text">Android 1.0–17 အတွက် ARM ဖမ်းဝဲတစ်ခု ထည့်ပါ- recovery ZIP၊ Odin ဖိုင်ဆောင် (.tar.md5)၊ system.img သို့မဟုတ် စက်ရုံထုတ်ပုံရိပ်။</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">ဤစီမံကိန်း ဆင်းသက်လာသည့် Desire HD နှင့် One M7 အီမူလေတာများကို ဖန်တီးသူ</string>
     <string name="as_github">GitHub ပေါ်ရှိ ရင်းမြစ်ကုဒ်</string>
     <string name="as_version">ဗားရှင်း %1$s</string>
-    <string name="as_about">AEmulator Plus သည် ဂန္ထဝင် Android ဖမ်းဝဲကို ခေတ်မီဖုန်းများပေါ်တွင် လည်ပတ်စေသည်။ အခမဲ့ဖြစ်ပြီး ရင်းမြစ်ကုဒ်ဖွင့်ထားသည်။</string>
+    <string name="as_about">NETVM သည် ဂန္ထဝင် Android ဖမ်းဝဲကို ခေတ်မီဖုန်းများပေါ်တွင် လည်ပတ်စေသည်။ အခမဲ့ဖြစ်ပြီး ရင်းမြစ်ကုဒ်ဖွင့်ထားသည်။</string>
     <string name="log_copy">ကူးယူရန်</string>
     <string name="log_export">.log ထုတ်ယူရန်</string>
     <string name="log_copied">ကလစ်ဘုတ်သို့ ကူးယူပြီးပါပြီ</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">ဒေါင်းလုဒ် မအောင်မြင်ပါ- %1$s</string>
     <string name="update_open_github">GitHub တွင် ကြည့်ရန်</string>
     <string name="vs_camera">ဟို့စ်ကင်မရာ (စမ်းသပ်ဆဲ)</string>
-    <string name="vs_camera_sub">HAL1 ROM များ- 640×480 ကြိုတင်ကြည့်ရှုမှုနှင့် ဓာတ်ပုံများ၊ နောက်/ရှေ့ကင်မရာ။ ခွင့်ပြုချက်နှင့် VM ကို အပြည့်အဝ ပြန်စတင်ရန် လိုအပ်သည်။ AEmulator Plus ကို နောက်ခံသို့ ပို့လျှင် ကင်မရာပိတ်သွားသည်၊ ဧည့်သည်၏ ကင်မရာအက်ပ်ကို ပြန်ဖွင့်ပါ။ ဗီဒီယိုကို 640×480 ဖြင့် ရိုက်ကူးသည်။</string>
+    <string name="vs_camera_sub">HAL1 ROM များ- 640×480 ကြိုတင်ကြည့်ရှုမှုနှင့် ဓာတ်ပုံများ၊ နောက်/ရှေ့ကင်မရာ။ ခွင့်ပြုချက်နှင့် VM ကို အပြည့်အဝ ပြန်စတင်ရန် လိုအပ်သည်။ NETVM ကို နောက်ခံသို့ ပို့လျှင် ကင်မရာပိတ်သွားသည်၊ ဧည့်သည်၏ ကင်မရာအက်ပ်ကို ပြန်ဖွင့်ပါ။ ဗီဒီယိုကို 640×480 ဖြင့် ရိုက်ကူးသည်။</string>
     <string name="vs_microphone">ဟို့စ်မိုက်ခရိုဖုန်း (စမ်းသပ်ဆဲ)</string>
-    <string name="vs_microphone_sub">ဧည့်သည်အက်ပ်များက ဖုန်း၏ မိုက်ခရိုဖုန်းမှ အသံသွင်းသည် (အသံသွင်းစက်၊ မှတ်စုများ)။ ခွင့်ပြုချက်နှင့် VM ကို အပြည့်အဝ ပြန်စတင်ရန် လိုအပ်သည်။ AEmulator Plus ကို နောက်ခံသို့ ပို့လျှင် အသံသွင်းခြင်း ရပ်သွားသည်၊ ဧည့်သည်၏ အသံသွင်းအက်ပ်ကို ပြန်ဖွင့်ပါ။ 4.x ROM များအတွက်သာ။</string>
+    <string name="vs_microphone_sub">ဧည့်သည်အက်ပ်များက ဖုန်း၏ မိုက်ခရိုဖုန်းမှ အသံသွင်းသည် (အသံသွင်းစက်၊ မှတ်စုများ)။ ခွင့်ပြုချက်နှင့် VM ကို အပြည့်အဝ ပြန်စတင်ရန် လိုအပ်သည်။ NETVM ကို နောက်ခံသို့ ပို့လျှင် အသံသွင်းခြင်း ရပ်သွားသည်၊ ဧည့်သည်၏ အသံသွင်းအက်ပ်ကို ပြန်ဖွင့်ပါ။ 4.x ROM များအတွက်သာ။</string>
     <string name="microphone_permission_denied">မိုက်ခရိုဖုန်းခွင့်ပြုချက်ကို ငြင်းပယ်ထားသည်။ ဧည့်သည်အက်ပ်များသည် တိတ်ဆိတ်သံကိုသာ သွင်းမည်၊ Android အက်ပ်ဆက်တင်များတွင် ခွင့်ပြုပြီး ထပ်စမ်းရန် VM ကို အပြည့်အဝ ပြန်စတင်ပါ။</string>
     <string name="vs_sim_title">SIM ကတ်များ</string>
     <string name="vs_sim_present">SIM ကတ် ထည့်ထားသည်</string>
@@ -584,7 +584,7 @@
     <string name="vs_gl_trace">GL ခေါ်ဆိုမှုများ မှတ်တမ်းတင် (ချို့ယွင်းချက် အစီရင်ခံစာများအတွက်)</string>
     <string name="vs_gl_trace_sub">GPU တံတား၏ နောက်ဆုံး ခေါ်ဆိုမှု 16,000 ကို GL အမှားနှင့် ရေးဆွဲမှုတစ်ခုစီ၏ အခြေအနေနှင့်အတူ မမ်မိုရီတွင် သိမ်းထားပြီး ၎င်းတို့ကို မှတ်တမ်း ထုတ်ယူမှုထဲသို့ gl-trace.txt အဖြစ် ထည့်သည်။ ရေးဆွဲမှုကို အနည်းငယ် နှေးစေသဖြင့် ပုံမှန်အားဖြင့် ပိတ်ထားပါ။ မှားရေးဆွဲသော မျက်နှာပြင်ကို ဖွင့်ပြီး မှတ်တမ်းများ ထုတ်ယူပါ။ နောက်စတင်ချိန်တွင် သက်ရောက်မည်။</string>
     <string name="vs_folder_share">ဖိုလ်ဒါ မျှဝေခြင်း</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">ထပ်ဆောင်း boot ဂုဏ်သတ္တိများ</string>
     <string name="vs_boot_props_sub">တစ်ကြောင်းလျှင် key=value တစ်ခု၊ ဖုန်း၏ bootloader ကဲ့သို့ boot တွင် စနစ်သို့ ပေးပို့သည် (MIUI သည် ယင်းတို့ဖြင့် အမည်၊ ဒေသ၊ နောက်ခံပုံများနှင့် ကြိုတင်ထည့်သွင်းထားသော အက်ပ်များကို ရွေးသည်)။ getprop ဖြင့် ဖုန်းအစစ်မှ ကူးယူပါ၊ ဥပမာ ro.boot.hwc၊ ro.boot.hwversion၊ ro.boot.product.hardware.sku။ နောက် boot တွင် သက်ရောက်မည်။</string>
     <string name="vs_wifi_network_n">ကွန်ရက် %1$d</string>

@@ -15,7 +15,7 @@
     <string name="name">Namn</string>
     <string name="save">Spara</string>
     <string name="storage_title">Delad mapp för system</string>
-    <string name="storage_text">Tillåt åtkomst till alla filer: då ligger varje systems minneskort i mappen AEmulator i det interna minnet – praktiskt för APK-filer, musik och foton.</string>
+    <string name="storage_text">Tillåt åtkomst till alla filer: då ligger varje systems minneskort i mappen NETVM i det interna minnet – praktiskt för APK-filer, musik och foton.</string>
     <string name="allow">Tillåt</string>
     <string name="empty_title">Inga system ännu</string>
     <string name="empty_text">Lägg till en ARM-firmware för Android 1.0–17: en recovery-ZIP, ett Odin-arkiv (.tar.md5), system.img eller en fabriksavbild.</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">Skaparen av emulatorerna för Desire HD och One M7 som det här projektet växte fram ur</string>
     <string name="as_github">Källkod på GitHub</string>
     <string name="as_version">Version %1$s</string>
-    <string name="as_about">AEmulator Plus kör klassisk Android-firmware på moderna telefoner. Gratis och med öppen källkod.</string>
+    <string name="as_about">NETVM kör klassisk Android-firmware på moderna telefoner. Gratis och med öppen källkod.</string>
     <string name="log_copy">Kopiera</string>
     <string name="log_export">Exportera .log</string>
     <string name="log_copied">Kopierat till Urklipp</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">Nedladdningen misslyckades: %1$s</string>
     <string name="update_open_github">Visa på GitHub</string>
     <string name="vs_camera">Värdens kamera (experimentell)</string>
-    <string name="vs_camera_sub">HAL1-ROM: förhandsvisning och foton i 640×480, bakre/främre kamera. Kräver behörighet och en fullständig omstart av den virtuella maskinen. Kameran stängs när AEmulator Plus hamnar i bakgrunden; öppna gästens kameraapp igen. Video spelas in i 640×480.</string>
+    <string name="vs_camera_sub">HAL1-ROM: förhandsvisning och foton i 640×480, bakre/främre kamera. Kräver behörighet och en fullständig omstart av den virtuella maskinen. Kameran stängs när NETVM hamnar i bakgrunden; öppna gästens kameraapp igen. Video spelas in i 640×480.</string>
     <string name="vs_microphone">Värdens mikrofon (experimentell)</string>
-    <string name="vs_microphone_sub">Gästappar spelar in från telefonens mikrofon (röstinspelare, anteckningar). Kräver behörighet och en fullständig omstart av den virtuella maskinen. Inspelningen avbryts när AEmulator Plus hamnar i bakgrunden; öppna gästens inspelningsapp igen. Endast 4.x-ROM.</string>
+    <string name="vs_microphone_sub">Gästappar spelar in från telefonens mikrofon (röstinspelare, anteckningar). Kräver behörighet och en fullständig omstart av den virtuella maskinen. Inspelningen avbryts när NETVM hamnar i bakgrunden; öppna gästens inspelningsapp igen. Endast 4.x-ROM.</string>
     <string name="microphone_permission_denied">Mikrofonbehörighet nekad. Gästappar spelar in tystnad; ge behörighet i Androids appinställningar och starta om den virtuella maskinen helt för att försöka igen.</string>
     <string name="vs_sim_title">SIM-kort</string>
     <string name="vs_sim_present">SIM-kort isatt</string>
@@ -586,7 +586,7 @@
     <string name="vs_gl_trace">Logga GL-anrop (för felrapporter)</string>
     <string name="vs_gl_trace_sub">Håller de senaste 16 000 anropen till GPU-bryggan med GL-felet och tillståndet för varje ritning i minnet och lägger dem i loggexporten som gl-trace.txt. Saktar ner ritningen något, så låt den oftast vara av. Öppna skärmen som ritas fel och exportera sedan loggarna. Gäller vid nästa start.</string>
     <string name="vs_folder_share">Mappdelning</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Extra uppstartsegenskaper</string>
     <string name="vs_boot_props_sub">En key=value per rad, ges till systemet vid start som telefonens bootloader gör (MIUI väljer namn, region, bakgrunder och förinstallerade appar utifrån dem). Kopiera dem från den riktiga telefonen med getprop, t.ex. ro.boot.hwc, ro.boot.hwversion och ro.boot.product.hardware.sku. Tillämpas vid nästa start.</string>
     <string name="vs_wifi_network_n">Nätverk %1$d</string>

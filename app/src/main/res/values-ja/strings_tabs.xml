@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Added for AEmulator Plus, 2026-11-10: tabs and several machines at once -->
+<!-- Added for NETVM, 2026-11-10: tabs and several machines at once -->
 <resources>
     <string name="tab_home">ライブラリ</string>
     <string name="tab_close">タブを閉じる</string>

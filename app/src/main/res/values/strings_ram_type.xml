@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Added for AEmulator Plus (2026-11-21). Other languages fall back to these. -->
+<!-- Added for NETVM (2026-11-21). Other languages fall back to these. -->
 <resources>
     <string name="vs_ram_type">RAM type</string>
     <string name="vs_ram_type_auto">Default</string>

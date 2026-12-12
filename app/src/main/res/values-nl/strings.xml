@@ -15,7 +15,7 @@
     <string name="name">Naam</string>
     <string name="save">Opslaan</string>
     <string name="storage_title">Gedeelde map voor systemen</string>
-    <string name="storage_text">Sta toegang tot alle bestanden toe: dan staat de geheugenkaart van elk systeem in de map AEmulator van de interne opslag — handig voor apk’s, muziek en foto’s.</string>
+    <string name="storage_text">Sta toegang tot alle bestanden toe: dan staat de geheugenkaart van elk systeem in de map NETVM van de interne opslag — handig voor apk’s, muziek en foto’s.</string>
     <string name="allow">Toestaan</string>
     <string name="empty_title">Nog geen systemen</string>
     <string name="empty_text">Voeg een ARM-firmware voor Android 1.0–17 toe: een recovery-zip, een Odin-archief (.tar.md5), system.img of een factory image.</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">Maker van de Desire HD- en One M7-emulators waaruit dit project is voortgekomen</string>
     <string name="as_github">Broncode op GitHub</string>
     <string name="as_version">Versie %1$s</string>
-    <string name="as_about">AEmulator Plus draait klassieke Android-firmware op moderne telefoons. Gratis en open source.</string>
+    <string name="as_about">NETVM draait klassieke Android-firmware op moderne telefoons. Gratis en open source.</string>
     <string name="log_copy">Kopiëren</string>
     <string name="log_export">.log exporteren</string>
     <string name="log_copied">Gekopieerd naar klembord</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">Downloaden mislukt: %1$s</string>
     <string name="update_open_github">Bekijken op GitHub</string>
     <string name="vs_camera">Hostcamera (experimenteel)</string>
-    <string name="vs_camera_sub">HAL1-ROM’s: voorbeeld en foto’s van 640×480, achter-/voorcamera. Vereist toestemming en een volledige herstart van de VM. De camera wordt gesloten als AEmulator Plus naar de achtergrond gaat; open de camera-app van de gast opnieuw. Video wordt opgenomen in 640×480.</string>
+    <string name="vs_camera_sub">HAL1-ROM’s: voorbeeld en foto’s van 640×480, achter-/voorcamera. Vereist toestemming en een volledige herstart van de VM. De camera wordt gesloten als NETVM naar de achtergrond gaat; open de camera-app van de gast opnieuw. Video wordt opgenomen in 640×480.</string>
     <string name="vs_microphone">Hostmicrofoon (experimenteel)</string>
-    <string name="vs_microphone_sub">Gast-apps nemen op via de microfoon van de telefoon (voicerecorder, notities). Vereist toestemming en een volledige herstart van de VM. De opname stopt als AEmulator Plus naar de achtergrond gaat; open de recorder-app van de gast opnieuw. Alleen 4.x-ROM’s.</string>
+    <string name="vs_microphone_sub">Gast-apps nemen op via de microfoon van de telefoon (voicerecorder, notities). Vereist toestemming en een volledige herstart van de VM. De opname stopt als NETVM naar de achtergrond gaat; open de recorder-app van de gast opnieuw. Alleen 4.x-ROM’s.</string>
     <string name="microphone_permission_denied">Microfoontoestemming geweigerd. Gast-apps nemen stilte op; geef toestemming in de Android-app-instellingen en herstart de VM volledig om het opnieuw te proberen.</string>
     <string name="vs_sim_title">Simkaarten</string>
     <string name="vs_sim_present">Simkaart geplaatst</string>
@@ -586,7 +586,7 @@
     <string name="vs_gl_trace">GL-aanroepen opnemen (voor foutmeldingen)</string>
     <string name="vs_gl_trace_sub">Houdt de laatste 16.000 aanroepen van de GPU-brug met de GL-fout en de status van elke tekening in het geheugen en voegt ze als gl-trace.txt toe aan de log-export. Vertraagt het tekenen licht, dus laat het meestal uit. Open het scherm dat verkeerd tekent en exporteer daarna de logs. Geldt bij de volgende start.</string>
     <string name="vs_folder_share">Map delen</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Extra opstarteigenschappen</string>
     <string name="vs_boot_props_sub">Eén key=value per regel, bij het opstarten aan het systeem gegeven zoals de bootloader van een telefoon (MIUI kiest daarmee naam, regio, achtergronden en vooraf geïnstalleerde apps). Kopieer ze van het echte toestel met getprop, bv. ro.boot.hwc, ro.boot.hwversion en ro.boot.product.hardware.sku. Geldt bij de volgende start.</string>
     <string name="vs_wifi_network_n">Netwerk %1$d</string>

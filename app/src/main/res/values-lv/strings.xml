@@ -14,7 +14,7 @@
     <string name="name">Nosaukums</string>
     <string name="save">Saglabāt</string>
     <string name="storage_title">Kopīga mape sistēmām</string>
-    <string name="storage_text">Atļaujiet piekļuvi visiem failiem: tad katras sistēmas atmiņas karte atradīsies iekšējās krātuves mapē AEmulator — ērti APK failiem, mūzikai un fotoattēliem.</string>
+    <string name="storage_text">Atļaujiet piekļuvi visiem failiem: tad katras sistēmas atmiņas karte atradīsies iekšējās krātuves mapē NETVM — ērti APK failiem, mūzikai un fotoattēliem.</string>
     <string name="allow">Atļaut</string>
     <string name="empty_title">Sistēmu vēl nav</string>
     <string name="empty_text">Pievienojiet ARM aparātprogrammatūru Android 1.0–17 versijām: atkopšanas ZIP, Odin arhīvu (.tar.md5), system.img vai rūpnīcas attēlu.</string>
@@ -108,7 +108,7 @@
     <string name="as_orig_sub">Desire HD un One M7 emulatoru veidotājs, no kuriem izaudzis šis projekts</string>
     <string name="as_github">Pirmkods vietnē GitHub</string>
     <string name="as_version">Versija %1$s</string>
-    <string name="as_about">AEmulator Plus palaiž klasisko Android aparātprogrammatūru modernos tālruņos. Bezmaksas un ar atvērto pirmkodu.</string>
+    <string name="as_about">NETVM palaiž klasisko Android aparātprogrammatūru modernos tālruņos. Bezmaksas un ar atvērto pirmkodu.</string>
     <string name="log_copy">Kopēt</string>
     <string name="log_export">Eksportēt .log</string>
     <string name="log_copied">Nokopēts starpliktuvē</string>
@@ -255,9 +255,9 @@
     <string name="update_download_error">Lejupielāde neizdevās: %1$s</string>
     <string name="update_open_github">Skatīt vietnē GitHub</string>
     <string name="vs_camera">Saimnieka kamera (eksperimentāla)</string>
-    <string name="vs_camera_sub">HAL1 ROM: 640×480 priekšskatījums un fotoattēli, aizmugures/priekšējā kamera. Nepieciešama atļauja un pilna virtuālās mašīnas restartēšana. Kamera aizveras, kad AEmulator Plus tiek pārslēgta uz fonu; atkārtoti atveriet viesa kameras lietotni. Video tiek ierakstīts 640×480.</string>
+    <string name="vs_camera_sub">HAL1 ROM: 640×480 priekšskatījums un fotoattēli, aizmugures/priekšējā kamera. Nepieciešama atļauja un pilna virtuālās mašīnas restartēšana. Kamera aizveras, kad NETVM tiek pārslēgta uz fonu; atkārtoti atveriet viesa kameras lietotni. Video tiek ierakstīts 640×480.</string>
     <string name="vs_microphone">Saimnieka mikrofons (eksperimentāls)</string>
-    <string name="vs_microphone_sub">Viesa lietotnes ieraksta no tālruņa mikrofona (diktofons, piezīmes). Nepieciešama atļauja un pilna virtuālās mašīnas restartēšana. Ierakstīšana apstājas, kad AEmulator Plus tiek pārslēgta uz fonu; atkārtoti atveriet viesa diktofona lietotni. Tikai 4.x ROM.</string>
+    <string name="vs_microphone_sub">Viesa lietotnes ieraksta no tālruņa mikrofona (diktofons, piezīmes). Nepieciešama atļauja un pilna virtuālās mašīnas restartēšana. Ierakstīšana apstājas, kad NETVM tiek pārslēgta uz fonu; atkārtoti atveriet viesa diktofona lietotni. Tikai 4.x ROM.</string>
     <string name="microphone_permission_denied">Mikrofona atļauja liegta. Viesa lietotnes ierakstīs klusumu; piešķiriet atļauju Android lietotņu iestatījumos un pilnībā restartējiet virtuālo mašīnu, lai mēģinātu vēlreiz.</string>
     <string name="vs_sim_title">SIM kartes</string>
     <string name="vs_sim_present">SIM karte ievietota</string>
@@ -587,7 +587,7 @@
     <string name="vs_gl_trace">Ierakstīt GL izsaukumus (kļūdu ziņojumiem)</string>
     <string name="vs_gl_trace_sub">Atmiņā tur pēdējos 16 000 GPU tilta izsaukumus ar GL kļūdu un katras zīmēšanas stāvokli un pievieno tos žurnālu eksportam kā gl-trace.txt. Nedaudz palēnina zīmēšanu, tāpēc parasti atstājiet izslēgtu. Atveriet ekrānu, kas zīmējas nepareizi, un tad eksportējiet žurnālus. Stājas spēkā nākamajā palaišanā.</string>
     <string name="vs_folder_share">Mapes koplietošana</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Papildu sāknēšanas rekvizīti</string>
     <string name="vs_boot_props_sub">Viens key=value katrā rindā, nodots sistēmai startēšanas laikā kā telefona bootloader (MIUI pēc tiem izvēlas nosaukumu, reģionu, fona attēlus un iepriekš instalētas lietotnes). Nokopējiet tos no īstā telefona ar getprop, piem., ro.boot.hwc, ro.boot.hwversion un ro.boot.product.hardware.sku. Tiek piemērots nākamajā startēšanā.</string>
     <string name="vs_wifi_network_n">Tīkls %1$d</string>

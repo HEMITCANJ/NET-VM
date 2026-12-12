@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Added for AEmulator Plus, 2026-12-06: the camera manager (what each guest camera is fed with). English only for now; other languages fall back to it. -->
+<!-- Added for NETVM, 2026-12-06: the camera manager (what each guest camera is fed with). English only for now; other languages fall back to it. -->
 <resources>
     <string name="m_camera_manager">Camera manager</string>
     <string name="cm_title">Camera manager</string>

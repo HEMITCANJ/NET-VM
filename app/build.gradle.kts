@@ -53,13 +53,13 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.aemu.plus" // Modified for AEmulator Plus, 2026-10-04: single variant, no clone
+        applicationId = "net.netvm.app" // NETVM: single variant
         minSdk = 26
         // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
-        versionCode = 320
-        versionName = "0.0.0.3.20" // <AEmulator base>.<Plus release>
+        versionCode = 1
+        versionName = "0.1.0-beta" // NETVM v0.1.0-beta
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 

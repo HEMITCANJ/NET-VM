@@ -42,7 +42,7 @@
         android:usesCleartextTraffic="true"
         android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AEmulator"
+        android:theme="@style/Theme.NETVM"
         tools:targetApi="28">
 
         <activity
@@ -87,7 +87,7 @@
             android:resizeableActivity="true"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.AEmulator.Vm" />
+            android:theme="@style/Theme.NETVM.Vm" />
 
         <!-- Added for AEmulator Plus, 2026-11-09: process slot 1 (a machine of its own, running next to the others) -->
         <activity
@@ -99,7 +99,7 @@
             android:resizeableActivity="true"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.AEmulator.Vm" />
+            android:theme="@style/Theme.NETVM.Vm" />
 
         <!-- Added for AEmulator Plus, 2026-11-09: process slot 2 (a machine of its own, running next to the others) -->
         <activity
@@ -111,7 +111,7 @@
             android:resizeableActivity="true"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.AEmulator.Vm" />
+            android:theme="@style/Theme.NETVM.Vm" />
 
         <!-- Added for AEmulator Plus, 2026-11-09: process slot 3 (a machine of its own, running next to the others) -->
         <activity
@@ -123,7 +123,7 @@
             android:resizeableActivity="true"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.AEmulator.Vm" />
+            android:theme="@style/Theme.NETVM.Vm" />
 
         <!-- Added for AEmulator Plus, 2026-11-09: the translucent windows of a tab with two machines (the one on top) -->
         <activity
@@ -135,7 +135,7 @@
             android:resizeableActivity="true"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.AEmulator.Vm.Overlay" />
+            android:theme="@style/Theme.NETVM.Vm.Overlay" />
         <activity
             android:name=".ui.VmOverlayActivity1"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|navigation"
@@ -145,7 +145,7 @@
             android:resizeableActivity="true"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.AEmulator.Vm.Overlay" />
+            android:theme="@style/Theme.NETVM.Vm.Overlay" />
         <activity
             android:name=".ui.VmOverlayActivity2"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|navigation"
@@ -155,7 +155,7 @@
             android:resizeableActivity="true"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.AEmulator.Vm.Overlay" />
+            android:theme="@style/Theme.NETVM.Vm.Overlay" />
         <activity
             android:name=".ui.VmOverlayActivity3"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|navigation"
@@ -165,7 +165,7 @@
             android:resizeableActivity="true"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.AEmulator.Vm.Overlay" />
+            android:theme="@style/Theme.NETVM.Vm.Overlay" />
 
         <!-- Added for AEmulator Plus, 2026-11-10: the tab bar's dialogs, in a transparent window over everything (both halves of a split) -->
         <activity
@@ -173,7 +173,7 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="standard"
-            android:theme="@style/Theme.AEmulator.TabDialog" />
+            android:theme="@style/Theme.NETVM.TabDialog" />
 
         <activity android:name=".ui.VmRestartActivity" android:exported="false" />
 

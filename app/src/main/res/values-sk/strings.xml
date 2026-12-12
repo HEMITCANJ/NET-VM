@@ -14,7 +14,7 @@
     <string name="name">Názov</string>
     <string name="save">Uložiť</string>
     <string name="storage_title">Zdieľaný priečinok pre systémy</string>
-    <string name="storage_text">Povoľte prístup ku všetkým súborom: pamäťová karta každého systému bude potom v priečinku AEmulator vo vnútornom úložisku – vhodné pre APK, hudbu a fotografie.</string>
+    <string name="storage_text">Povoľte prístup ku všetkým súborom: pamäťová karta každého systému bude potom v priečinku NETVM vo vnútornom úložisku – vhodné pre APK, hudbu a fotografie.</string>
     <string name="allow">Povoliť</string>
     <string name="empty_title">Zatiaľ žiadne systémy</string>
     <string name="empty_text">Pridajte firmvér ARM pre Android 1.0–17: recovery ZIP, archív Odin (.tar.md5), system.img alebo továrenský obraz.</string>
@@ -108,7 +108,7 @@
     <string name="as_orig_sub">Tvorca emulátorov Desire HD a One M7, z ktorých tento projekt vyrástol</string>
     <string name="as_github">Zdrojový kód na GitHube</string>
     <string name="as_version">Verzia %1$s</string>
-    <string name="as_about">AEmulator Plus spúšťa klasický firmvér Androidu na moderných telefónoch. Zadarmo a s otvoreným zdrojovým kódom.</string>
+    <string name="as_about">NETVM spúšťa klasický firmvér Androidu na moderných telefónoch. Zadarmo a s otvoreným zdrojovým kódom.</string>
     <string name="log_copy">Kopírovať</string>
     <string name="log_export">Exportovať .log</string>
     <string name="log_copied">Skopírované do schránky</string>
@@ -255,9 +255,9 @@
     <string name="update_download_error">Sťahovanie zlyhalo: %1$s</string>
     <string name="update_open_github">Zobraziť na GitHube</string>
     <string name="vs_camera">Kamera hostiteľa (experimentálne)</string>
-    <string name="vs_camera_sub">ROM HAL1: ukážka a fotografie 640×480, zadná/predná kamera. Vyžaduje povolenie a úplný reštart VM. Kamera sa zatvorí, keď AEmulator Plus prejde do pozadia; znova otvorte aplikáciu fotoaparátu v hosťovanom systéme. Video sa nahráva v rozlíšení 640×480.</string>
+    <string name="vs_camera_sub">ROM HAL1: ukážka a fotografie 640×480, zadná/predná kamera. Vyžaduje povolenie a úplný reštart VM. Kamera sa zatvorí, keď NETVM prejde do pozadia; znova otvorte aplikáciu fotoaparátu v hosťovanom systéme. Video sa nahráva v rozlíšení 640×480.</string>
     <string name="vs_microphone">Mikrofón hostiteľa (experimentálne)</string>
-    <string name="vs_microphone_sub">Aplikácie v hosťovanom systéme nahrávajú z mikrofónu telefónu (diktafón, poznámky). Vyžaduje povolenie a úplný reštart VM. Nahrávanie sa zastaví, keď AEmulator Plus prejde do pozadia; znova otvorte aplikáciu diktafónu. Iba ROM 4.x.</string>
+    <string name="vs_microphone_sub">Aplikácie v hosťovanom systéme nahrávajú z mikrofónu telefónu (diktafón, poznámky). Vyžaduje povolenie a úplný reštart VM. Nahrávanie sa zastaví, keď NETVM prejde do pozadia; znova otvorte aplikáciu diktafónu. Iba ROM 4.x.</string>
     <string name="microphone_permission_denied">Povolenie mikrofónu bolo zamietnuté. Aplikácie v hosťovanom systéme budú nahrávať ticho; udeľte povolenie v nastaveniach aplikácií Androidu a pre nový pokus VM úplne reštartujte.</string>
     <string name="vs_sim_title">Karty SIM</string>
     <string name="vs_sim_present">SIM karta vložená</string>
@@ -589,7 +589,7 @@
     <string name="vs_gl_trace">Zaznamenávať volania GL (pre hlásenia chýb)</string>
     <string name="vs_gl_trace_sub">Uchováva v pamäti posledných 16 000 volaní mosta GPU vrátane chyby GL a stavu každého vykreslenia a pridáva ich do exportu logu ako gl-trace.txt. Mierne spomaľuje vykresľovanie, preto ho bežne nechajte vypnuté. Otvorte obrazovku, ktorá sa kreslí zle, a potom exportujte logy. Prejaví sa pri nasledujúcom spustení.</string>
     <string name="vs_folder_share">Zdieľanie priečinka</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Ďalšie vlastnosti pri spustení</string>
     <string name="vs_boot_props_sub">Jeden key=value na riadok, odovzdáva sa systému pri spustení ako pri bootloaderi telefónu (MIUI podľa nich volí názov, región, tapety a predinštalované aplikácie). Skopírujte ich z reálneho telefónu pomocou getprop, napr. ro.boot.hwc, ro.boot.hwversion a ro.boot.product.hardware.sku. Prejaví sa pri nasledujúcom spustení.</string>
     <string name="vs_wifi_network_n">Sieť %1$d</string>

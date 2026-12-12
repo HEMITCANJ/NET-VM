@@ -143,7 +143,7 @@ object RomSubmitClient {
             connection.readTimeout = 15_000
             connection.instanceFollowRedirects = false
             connection.setRequestProperty("Accept", "application/json")
-            connection.setRequestProperty("User-Agent", "AEmulator-Sunset-RomCatalog")
+            connection.setRequestProperty("User-Agent", "NETVM-RomCatalog")
             if (json != null) {
                 connection.requestMethod = "POST"
                 connection.doOutput = true

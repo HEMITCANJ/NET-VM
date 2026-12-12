@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Added for AEmulator Plus: ROM submission form and JSON ROM catalog (other languages fall back to these) -->
+<!-- Added for NETVM: ROM submission form and JSON ROM catalog (other languages fall back to these) -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Submit form -->
     <string name="submit_title">Submit a ROM</string>

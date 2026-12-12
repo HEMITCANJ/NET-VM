@@ -15,7 +15,7 @@
     <string name="name">Nimi</string>
     <string name="save">Tallenna</string>
     <string name="storage_title">Järjestelmien jaettu kansio</string>
-    <string name="storage_text">Salli pääsy kaikkiin tiedostoihin: silloin kunkin järjestelmän muistikortti sijaitsee sisäisen tallennustilan AEmulator-kansiossa — kätevää APK-tiedostoille, musiikille ja kuville.</string>
+    <string name="storage_text">Salli pääsy kaikkiin tiedostoihin: silloin kunkin järjestelmän muistikortti sijaitsee sisäisen tallennustilan NETVM-kansiossa — kätevää APK-tiedostoille, musiikille ja kuville.</string>
     <string name="allow">Salli</string>
     <string name="empty_title">Ei vielä järjestelmiä</string>
     <string name="empty_text">Lisää ARM-laiteohjelmisto Android 1.0–17:lle: recovery-ZIP, Odin-arkisto (.tar.md5), system.img tai tehdaskuva.</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">Desire HD- ja One M7 -emulaattorien luoja, joista tämä projekti kasvoi</string>
     <string name="as_github">Lähdekoodi GitHubissa</string>
     <string name="as_version">Versio %1$s</string>
-    <string name="as_about">AEmulator Plus ajaa klassista Android-laiteohjelmistoa moderneilla puhelimilla. Ilmainen ja avoimen lähdekoodin.</string>
+    <string name="as_about">NETVM ajaa klassista Android-laiteohjelmistoa moderneilla puhelimilla. Ilmainen ja avoimen lähdekoodin.</string>
     <string name="log_copy">Kopioi</string>
     <string name="log_export">Vie .log</string>
     <string name="log_copied">Kopioitu leikepöydälle</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">Lataus epäonnistui: %1$s</string>
     <string name="update_open_github">Näytä GitHubissa</string>
     <string name="vs_camera">Isännän kamera (kokeellinen)</string>
-    <string name="vs_camera_sub">HAL1-ROMit: 640×480-esikatselu ja valokuvat, taka-/etukamera. Vaatii luvan ja järjestelmän täyden uudelleenkäynnistyksen. Kamera sulkeutuu, kun AEmulator Plus siirtyy taustalle; avaa vieraan kamerasovellus uudelleen. Video tallennetaan tarkkuudella 640×480.</string>
+    <string name="vs_camera_sub">HAL1-ROMit: 640×480-esikatselu ja valokuvat, taka-/etukamera. Vaatii luvan ja järjestelmän täyden uudelleenkäynnistyksen. Kamera sulkeutuu, kun NETVM siirtyy taustalle; avaa vieraan kamerasovellus uudelleen. Video tallennetaan tarkkuudella 640×480.</string>
     <string name="vs_microphone">Isännän mikrofoni (kokeellinen)</string>
-    <string name="vs_microphone_sub">Vieraan sovellukset tallentavat puhelimen mikrofonista (ääninauhuri, muistiinpanot). Vaatii luvan ja järjestelmän täyden uudelleenkäynnistyksen. Tallennus pysähtyy, kun AEmulator Plus siirtyy taustalle; avaa vieraan nauhurisovellus uudelleen. Vain 4.x-ROMit.</string>
+    <string name="vs_microphone_sub">Vieraan sovellukset tallentavat puhelimen mikrofonista (ääninauhuri, muistiinpanot). Vaatii luvan ja järjestelmän täyden uudelleenkäynnistyksen. Tallennus pysähtyy, kun NETVM siirtyy taustalle; avaa vieraan nauhurisovellus uudelleen. Vain 4.x-ROMit.</string>
     <string name="microphone_permission_denied">Mikrofonilupa evätty. Vieraan sovellukset tallentavat hiljaisuutta; anna lupa Androidin sovellusasetuksissa ja käynnistä järjestelmä kokonaan uudelleen yrittääksesi uudestaan.</string>
     <string name="vs_sim_title">SIM-kortit</string>
     <string name="vs_sim_present">SIM-kortti asennettu</string>
@@ -586,7 +586,7 @@
     <string name="vs_gl_trace">Tallenna GL-kutsut (virheraportteja varten)</string>
     <string name="vs_gl_trace_sub">Pitää muistissa viimeiset 16 000 GPU-sillan kutsua GL-virheineen ja kunkin piirron tiloineen ja lisää ne lokien vientiin tiedostona gl-trace.txt. Hidastaa piirtoa hieman, joten pidä se yleensä pois päältä. Avaa väärin piirtyvä näyttö ja vie sitten lokit. Astuu voimaan seuraavalla käynnistyksellä.</string>
     <string name="vs_folder_share">Kansion jakaminen</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Ylimääräiset käynnistysominaisuudet</string>
     <string name="vs_boot_props_sub">Yksi key=value per rivi, välitetään järjestelmälle käynnistyksessä kuten puhelimen bootloader (MIUI valitsee niistä nimen, alueen, taustakuvat ja esiasennetut sovellukset). Kopioi ne oikeasta puhelimesta getpropilla, esim. ro.boot.hwc, ro.boot.hwversion ja ro.boot.product.hardware.sku. Otetaan käyttöön seuraavalla käynnistyskerralla.</string>
     <string name="vs_wifi_network_n">Verkko %1$d</string>

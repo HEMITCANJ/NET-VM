@@ -15,7 +15,7 @@
     <string name="name">Ad</string>
     <string name="save">Kaydet</string>
     <string name="storage_title">Sistemler için ortak klasör</string>
-    <string name="storage_text">Tüm dosyalara erişime izin verin: her sistemin hafıza kartı dahili depolamadaki AEmulator klasöründe olur; APK, müzik ve fotoğraflar için kullanışlıdır.</string>
+    <string name="storage_text">Tüm dosyalara erişime izin verin: her sistemin hafıza kartı dahili depolamadaki NETVM klasöründe olur; APK, müzik ve fotoğraflar için kullanışlıdır.</string>
     <string name="allow">İzin ver</string>
     <string name="empty_title">Henüz sistem yok</string>
     <string name="empty_text">Android 2.3–6.0 için bir ARM yazılımı ekleyin: recovery ZIP, Odin arşivi (.tar.md5), system.img veya fabrika imajı.</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Projenin doğduğu Desire HD ve One M7 emülatörlerinin yaratıcısı</string>
     <string name="as_github">GitHub’da kaynak kod</string>
     <string name="as_version">Sürüm %1$s</string>
-    <string name="as_about">AEmulator Plus klasik Android yazılımlarını modern telefonlarda çalıştırır. Ücretsiz ve açık kaynak.</string>
+    <string name="as_about">NETVM klasik Android yazılımlarını modern telefonlarda çalıştırır. Ücretsiz ve açık kaynak.</string>
     <string name="vs_memory_mode">Bellek yönetimi</string>
     <string name="vs_memory_light">Hafif</string>
     <string name="vs_memory_medium">Orta</string>
@@ -222,9 +222,9 @@
     <string name="update_download_error">İndirme başarısız: %1$s</string>
     <string name="update_open_github">GitHub’da görüntüle</string>
     <string name="vs_camera">Ana makine kamerası (deneysel)</string>
-    <string name="vs_camera_sub">HAL1 ROM’ları: 640×480 önizleme ve fotoğraf, arka/ön kamera. İzin ve sanal makinenin tamamen yeniden başlatılması gerekir. AEmulator Plus arka plana alındığında kamera kapanır; misafir kamera uygulamasını yeniden açın. Video kaydı yok.</string>
+    <string name="vs_camera_sub">HAL1 ROM’ları: 640×480 önizleme ve fotoğraf, arka/ön kamera. İzin ve sanal makinenin tamamen yeniden başlatılması gerekir. NETVM arka plana alındığında kamera kapanır; misafir kamera uygulamasını yeniden açın. Video kaydı yok.</string>
     <string name="vs_microphone">Ana makine mikrofonu (deneysel)</string>
-    <string name="vs_microphone_sub">Misafir uygulamalar telefon mikrofonundan kaydeder (ses kayıt cihazı, notlar). İzin ve sanal makinenin tamamen yeniden başlatılması gerekir. AEmulator Plus arka plana alındığında kayıt durur; misafir kayıt uygulamasını yeniden açın. Yalnızca 4.x ROM’ları.</string>
+    <string name="vs_microphone_sub">Misafir uygulamalar telefon mikrofonundan kaydeder (ses kayıt cihazı, notlar). İzin ve sanal makinenin tamamen yeniden başlatılması gerekir. NETVM arka plana alındığında kayıt durur; misafir kayıt uygulamasını yeniden açın. Yalnızca 4.x ROM’ları.</string>
     <string name="microphone_permission_denied">Mikrofon izni reddedildi. Misafir uygulamalar sessizlik kaydeder; Android uygulama ayarlarından izin verin ve sanal makineyi tamamen yeniden başlatın.</string>
     <string name="camera_permission_denied">Kamera izni reddedildi. ROM, ana makine kamerasına erişim olmadan açılacak; yeniden denemek için Android uygulama ayarlarından izin verin ve sanal makineyi tamamen yeniden başlatın.</string>
     <string name="vs_skip_setup">Kurulum sihirbazını atla</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">GL çağrılarını kaydet (hata raporları için)</string>
     <string name="vs_gl_trace_sub">GPU köprüsünün son 16.000 çağrısını GL hatası ve her çizimin durumuyla bellekte tutar ve günlük dışa aktarımına gl-trace.txt olarak ekler. Çizimi biraz yavaşlatır, bu yüzden genellikle kapalı bırakın. Yanlış çizilen ekranı açın, sonra günlükleri dışa aktarın. Bir sonraki başlatmada geçerli olur.</string>
     <string name="vs_folder_share">Klasör paylaşımı</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Ek önyükleme özellikleri</string>
     <string name="vs_boot_props_sub">Satır başına bir key=value, telefonun bootloader\'ı gibi açılışta sisteme verilir (MIUI ad, bölge, duvar kağıtları ve önceden yüklü uygulamaları bunlardan seçer). Gerçek telefondan getprop ile kopyalayın, örn. ro.boot.hwc, ro.boot.hwversion ve ro.boot.product.hardware.sku. Sonraki açılışta uygulanır.</string>
     <string name="vs_wifi_network_n">Ağ %1$d</string>

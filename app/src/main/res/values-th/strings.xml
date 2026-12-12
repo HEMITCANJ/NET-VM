@@ -15,7 +15,7 @@
     <string name="name">ชื่อ</string>
     <string name="save">บันทึก</string>
     <string name="storage_title">โฟลเดอร์ที่ใช้ร่วมกันสำหรับระบบ</string>
-    <string name="storage_text">อนุญาตให้เข้าถึงไฟล์ทั้งหมด: การ์ดหน่วยความจำของแต่ละระบบจะอยู่ในโฟลเดอร์ AEmulator ของที่เก็บข้อมูลภายใน สะดวกสำหรับ APK เพลง และรูปภาพ</string>
+    <string name="storage_text">อนุญาตให้เข้าถึงไฟล์ทั้งหมด: การ์ดหน่วยความจำของแต่ละระบบจะอยู่ในโฟลเดอร์ NETVM ของที่เก็บข้อมูลภายใน สะดวกสำหรับ APK เพลง และรูปภาพ</string>
     <string name="allow">อนุญาต</string>
     <string name="empty_title">ยังไม่มีระบบ</string>
     <string name="empty_text">เพิ่มเฟิร์มแวร์ ARM สำหรับ Android 2.2–6.0: ไฟล์ ZIP รีคัฟเวอรี, ไฟล์เก็บถาวร Odin (.tar.md5), system.img หรืออิมเมจจากโรงงาน</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">ผู้สร้างอีมูเลเตอร์ Desire HD และ One M7 ซึ่งเป็นต้นกำเนิดของโปรเจกต์นี้</string>
     <string name="as_github">ซอร์สโค้ดบน GitHub</string>
     <string name="as_version">เวอร์ชัน %1$s</string>
-    <string name="as_about">AEmulator Plus รันเฟิร์มแวร์ Android รุ่นคลาสสิกบนโทรศัพท์ยุคใหม่ ฟรีและโอเพนซอร์ส</string>
+    <string name="as_about">NETVM รันเฟิร์มแวร์ Android รุ่นคลาสสิกบนโทรศัพท์ยุคใหม่ ฟรีและโอเพนซอร์ส</string>
     <string name="vs_memory_mode">การจัดการหน่วยความจำ</string>
     <string name="vs_memory_light">เบา</string>
     <string name="vs_memory_medium">ปานกลาง</string>
@@ -245,9 +245,9 @@
     <string name="update_download_error">ดาวน์โหลดไม่สำเร็จ: %1$s</string>
     <string name="update_open_github">ดูบน GitHub</string>
     <string name="vs_camera">กล้องของโฮสต์ (ทดลอง)</string>
-    <string name="vs_camera_sub">รอม HAL1: พรีวิวและภาพถ่าย 640×480 กล้องหลัง/หน้า ต้องได้รับสิทธิ์และรีสตาร์ท VM ทั้งหมด กล้องจะปิดเมื่อ AEmulator Plus ทำงานเบื้องหลัง; เปิดแอปกล้องของเกสต์อีกครั้ง วิดีโอบันทึกที่ 640×480</string>
+    <string name="vs_camera_sub">รอม HAL1: พรีวิวและภาพถ่าย 640×480 กล้องหลัง/หน้า ต้องได้รับสิทธิ์และรีสตาร์ท VM ทั้งหมด กล้องจะปิดเมื่อ NETVM ทำงานเบื้องหลัง; เปิดแอปกล้องของเกสต์อีกครั้ง วิดีโอบันทึกที่ 640×480</string>
     <string name="vs_microphone">ไมโครโฟนของโฮสต์ (ทดลอง)</string>
-    <string name="vs_microphone_sub">แอปของเกสต์บันทึกเสียงจากไมโครโฟนของโทรศัพท์ (เครื่องบันทึกเสียง, โน้ต) ต้องได้รับสิทธิ์และรีสตาร์ท VM ทั้งหมด การบันทึกจะหยุดเมื่อ AEmulator Plus ทำงานเบื้องหลัง; เปิดแอปบันทึกเสียงของเกสต์อีกครั้ง เฉพาะรอม 4.x</string>
+    <string name="vs_microphone_sub">แอปของเกสต์บันทึกเสียงจากไมโครโฟนของโทรศัพท์ (เครื่องบันทึกเสียง, โน้ต) ต้องได้รับสิทธิ์และรีสตาร์ท VM ทั้งหมด การบันทึกจะหยุดเมื่อ NETVM ทำงานเบื้องหลัง; เปิดแอปบันทึกเสียงของเกสต์อีกครั้ง เฉพาะรอม 4.x</string>
     <string name="microphone_permission_denied">ไม่ได้รับสิทธิ์ไมโครโฟน แอปของเกสต์จะบันทึกได้แต่เสียงเงียบ; ให้สิทธิ์ในการตั้งค่าแอปของ Android แล้วรีสตาร์ท VM ทั้งหมดเพื่อลองอีกครั้ง</string>
     <string name="vs_sim_title">ซิมการ์ด</string>
     <string name="vs_sim_present">ใส่ซิมการ์ดแล้ว</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">บันทึกการเรียก GL (สำหรับรายงานบั๊ก)</string>
     <string name="vs_gl_trace_sub">เก็บการเรียกบริดจ์ GPU 16,000 ครั้งล่าสุดพร้อมข้อผิดพลาด GL และสถานะของการวาดแต่ละครั้งไว้ในหน่วยความจำ แล้วเพิ่มลงในการส่งออกบันทึกเป็น gl-trace.txt ทำให้วาดช้าลงเล็กน้อย จึงปกติควรปิดไว้ เปิดหน้าจอที่วาดผิด แล้วส่งออกบันทึก มีผลเมื่อเริ่มครั้งถัดไป</string>
     <string name="vs_folder_share">แชร์โฟลเดอร์</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">คุณสมบัติการบูตเพิ่มเติม</string>
     <string name="vs_boot_props_sub">บรรทัดละหนึ่ง key=value ส่งให้ระบบตอนบูตเหมือน bootloader ของโทรศัพท์ (MIUI เลือกชื่อ ภูมิภาค วอลเปเปอร์ และแอปที่ติดตั้งไว้ล่วงหน้าจากค่าเหล่านี้) คัดลอกจากโทรศัพท์จริงด้วย getprop เช่น ro.boot.hwc, ro.boot.hwversion และ ro.boot.product.hardware.sku มีผลในการบูตครั้งถัดไป</string>
     <string name="vs_wifi_network_n">เครือข่าย %1$d</string>

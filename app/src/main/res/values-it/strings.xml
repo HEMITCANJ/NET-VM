@@ -15,7 +15,7 @@
     <string name="name">Nome</string>
     <string name="save">Salva</string>
     <string name="storage_title">Cartella condivisa dei sistemi</string>
-    <string name="storage_text">Consenti l’accesso a tutti i file: la scheda di memoria di ogni sistema starà nella cartella AEmulator della memoria interna, comoda per APK, musica e foto.</string>
+    <string name="storage_text">Consenti l’accesso a tutti i file: la scheda di memoria di ogni sistema starà nella cartella NETVM della memoria interna, comoda per APK, musica e foto.</string>
     <string name="allow">Consenti</string>
     <string name="empty_title">Ancora nessun sistema</string>
     <string name="empty_text">Aggiungi un firmware ARM per Android 2.3–6.0: ZIP per recovery, archivio Odin (.tar.md5), system.img o immagine di fabbrica.</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Creatore degli emulatori Desire HD e One M7 da cui è nato il progetto</string>
     <string name="as_github">Codice sorgente su GitHub</string>
     <string name="as_version">Versione %1$s</string>
-    <string name="as_about">AEmulator Plus esegue firmware Android classici sui telefoni moderni. Gratuito e open source.</string>
+    <string name="as_about">NETVM esegue firmware Android classici sui telefoni moderni. Gratuito e open source.</string>
     <string name="vs_memory_mode">Gestione della memoria</string>
     <string name="vs_memory_light">Leggera</string>
     <string name="vs_memory_medium">Media</string>
@@ -222,9 +222,9 @@
     <string name="update_download_error">Download non riuscito: %1$s</string>
     <string name="update_open_github">Vedi su GitHub</string>
     <string name="vs_camera">Fotocamera dell’host (sperimentale)</string>
-    <string name="vs_camera_sub">ROM HAL1: anteprima e foto 640×480, fotocamera posteriore/anteriore. Richiede un’autorizzazione e un riavvio completo della VM. La fotocamera si chiude quando AEmulator Plus passa in background; riapri l’app fotocamera dell’ospite. Nessuna registrazione video.</string>
+    <string name="vs_camera_sub">ROM HAL1: anteprima e foto 640×480, fotocamera posteriore/anteriore. Richiede un’autorizzazione e un riavvio completo della VM. La fotocamera si chiude quando NETVM passa in background; riapri l’app fotocamera dell’ospite. Nessuna registrazione video.</string>
     <string name="vs_microphone">Microfono dell’host (sperimentale)</string>
-    <string name="vs_microphone_sub">Le app ospiti registrano dal microfono del telefono (registratore, note). Richiede un’autorizzazione e un riavvio completo della VM. La registrazione si ferma quando AEmulator Plus passa in background; riapri l’app di registrazione dell’ospite. Solo ROM 4.x.</string>
+    <string name="vs_microphone_sub">Le app ospiti registrano dal microfono del telefono (registratore, note). Richiede un’autorizzazione e un riavvio completo della VM. La registrazione si ferma quando NETVM passa in background; riapri l’app di registrazione dell’ospite. Solo ROM 4.x.</string>
     <string name="microphone_permission_denied">Autorizzazione al microfono negata. Le app ospiti registreranno silenzio; concedi l’autorizzazione nelle impostazioni Android dell’app e riavvia completamente la VM per riprovare.</string>
     <string name="camera_permission_denied">Autorizzazione della fotocamera negata. La ROM si avvierà senza accesso alla fotocamera dell’host; concedi l’autorizzazione nelle impostazioni Android dell’app e riavvia completamente la VM per riprovare.</string>
     <string name="vs_skip_setup">Salta la configurazione guidata</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">Registra le chiamate GL (per le segnalazioni di bug)</string>
     <string name="vs_gl_trace_sub">Tiene in memoria le ultime 16 000 chiamate al ponte GPU con l’errore GL e lo stato di ogni disegno e le aggiunge all’esportazione dei log come gl-trace.txt. Rallenta un po’ il disegno, quindi di solito lascialo disattivato. Apri la schermata disegnata male, poi esporta i log. Ha effetto al prossimo avvio.</string>
     <string name="vs_folder_share">Condivisione cartella</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Proprietà di avvio aggiuntive</string>
     <string name="vs_boot_props_sub">Un key=value per riga, passato al sistema all\'avvio come fa il bootloader di un telefono (MIUI sceglie nome, regione, sfondi e app preinstallate in base a essi). Copiali dal telefono reale con getprop, ad es. ro.boot.hwc, ro.boot.hwversion e ro.boot.product.hardware.sku. Applicato al prossimo avvio.</string>
     <string name="vs_wifi_network_n">Rete %1$d</string>

@@ -15,7 +15,7 @@
     <string name="name">Tên</string>
     <string name="save">Lưu</string>
     <string name="storage_title">Thư mục chung cho hệ thống</string>
-    <string name="storage_text">Cho phép truy cập mọi tệp: thẻ nhớ của mỗi hệ thống sẽ nằm trong thư mục AEmulator của bộ nhớ trong — tiện để chép APK, nhạc và ảnh.</string>
+    <string name="storage_text">Cho phép truy cập mọi tệp: thẻ nhớ của mỗi hệ thống sẽ nằm trong thư mục NETVM của bộ nhớ trong — tiện để chép APK, nhạc và ảnh.</string>
     <string name="allow">Cho phép</string>
     <string name="empty_title">Chưa có hệ thống nào</string>
     <string name="empty_text">Thêm firmware ARM cho Android 2.3–6.0: ZIP recovery, gói Odin (.tar.md5), system.img hoặc factory image.</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Người tạo trình giả lập Desire HD và One M7, nền tảng của dự án</string>
     <string name="as_github">Mã nguồn trên GitHub</string>
     <string name="as_version">Phiên bản %1$s</string>
-    <string name="as_about">AEmulator Plus chạy firmware Android cổ điển trên điện thoại hiện đại. Miễn phí và mã nguồn mở.</string>
+    <string name="as_about">NETVM chạy firmware Android cổ điển trên điện thoại hiện đại. Miễn phí và mã nguồn mở.</string>
     <string name="vs_memory_mode">Quản lý bộ nhớ</string>
     <string name="vs_memory_light">Nhẹ</string>
     <string name="vs_memory_medium">Vừa</string>
@@ -222,9 +222,9 @@
     <string name="update_download_error">Tải xuống thất bại: %1$s</string>
     <string name="update_open_github">Xem trên GitHub</string>
     <string name="vs_camera">Camera máy chủ (thử nghiệm)</string>
-    <string name="vs_camera_sub">ROM HAL1: xem trước và ảnh 640×480, camera sau/trước. Cần cấp quyền và khởi động lại hoàn toàn máy ảo. Camera đóng khi AEmulator Plus chạy nền; hãy mở lại ứng dụng camera của máy khách. Không quay video.</string>
+    <string name="vs_camera_sub">ROM HAL1: xem trước và ảnh 640×480, camera sau/trước. Cần cấp quyền và khởi động lại hoàn toàn máy ảo. Camera đóng khi NETVM chạy nền; hãy mở lại ứng dụng camera của máy khách. Không quay video.</string>
     <string name="vs_microphone">Micrô của máy chủ (thử nghiệm)</string>
-    <string name="vs_microphone_sub">Ứng dụng khách ghi âm từ micrô điện thoại (ghi âm, ghi chú). Cần cấp quyền và khởi động lại hoàn toàn máy ảo. Ghi âm dừng khi AEmulator Plus chạy nền; hãy mở lại ứng dụng ghi âm của máy khách. Chỉ ROM 4.x.</string>
+    <string name="vs_microphone_sub">Ứng dụng khách ghi âm từ micrô điện thoại (ghi âm, ghi chú). Cần cấp quyền và khởi động lại hoàn toàn máy ảo. Ghi âm dừng khi NETVM chạy nền; hãy mở lại ứng dụng ghi âm của máy khách. Chỉ ROM 4.x.</string>
     <string name="microphone_permission_denied">Quyền micrô bị từ chối. Ứng dụng khách sẽ ghi âm thanh im lặng; hãy cấp quyền trong cài đặt ứng dụng Android và khởi động lại hoàn toàn máy ảo.</string>
     <string name="camera_permission_denied">Quyền camera bị từ chối. ROM sẽ khởi động mà không có quyền truy cập camera máy chủ; hãy cấp quyền trong cài đặt ứng dụng Android và khởi động lại hoàn toàn máy ảo để thử lại.</string>
     <string name="vs_skip_setup">Bỏ qua trình hướng dẫn thiết lập</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">Ghi lại các lệnh gọi GL (cho báo cáo lỗi)</string>
     <string name="vs_gl_trace_sub">Giữ trong bộ nhớ 16.000 lệnh gọi cầu GPU gần nhất cùng lỗi GL và trạng thái của mỗi lần vẽ, rồi thêm vào bản xuất nhật ký dưới dạng gl-trace.txt. Làm vẽ chậm một chút, nên thường để tắt. Mở màn hình vẽ sai rồi xuất nhật ký. Có hiệu lực ở lần khởi động kế tiếp.</string>
     <string name="vs_folder_share">Chia sẻ thư mục</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Thuộc tính khởi động bổ sung</string>
     <string name="vs_boot_props_sub">Mỗi dòng một key=value, được truyền cho hệ thống khi khởi động như bootloader của điện thoại (MIUI chọn tên, khu vực, hình nền và ứng dụng cài sẵn dựa vào chúng). Sao chép từ điện thoại thật bằng getprop, ví dụ ro.boot.hwc, ro.boot.hwversion và ro.boot.product.hardware.sku. Áp dụng ở lần khởi động sau.</string>
     <string name="vs_wifi_network_n">Mạng %1$d</string>

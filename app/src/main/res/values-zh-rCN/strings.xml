@@ -15,7 +15,7 @@
     <string name="name">名称</string>
     <string name="save">保存</string>
     <string name="storage_title">系统共享文件夹</string>
-    <string name="storage_text">允许访问所有文件后，每个系统的存储卡都位于内部存储的 AEmulator 文件夹中，方便放入 APK、音乐和照片。</string>
+    <string name="storage_text">允许访问所有文件后，每个系统的存储卡都位于内部存储的 NETVM 文件夹中，方便放入 APK、音乐和照片。</string>
     <string name="allow">允许</string>
     <string name="empty_title">还没有系统</string>
     <string name="empty_text">添加适用于 Android 2.3–6.0 的 ARM 固件：Recovery 卡刷包、Odin 包（.tar.md5）、system.img 或官方出厂镜像。</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Desire HD 与 One M7 模拟器的作者，本项目由此发展而来</string>
     <string name="as_github">GitHub 源代码</string>
     <string name="as_version">版本 %1$s</string>
-    <string name="as_about">AEmulator Plus 可在现代手机上运行经典 Android 固件。免费且开源。</string>
+    <string name="as_about">NETVM 可在现代手机上运行经典 Android 固件。免费且开源。</string>
     <string name="vs_memory_mode">内存管理</string>
     <string name="vs_memory_light">轻度</string>
     <string name="vs_memory_medium">中度</string>
@@ -222,9 +222,9 @@
     <string name="update_download_error">下载失败：%1$s</string>
     <string name="update_open_github">在 GitHub 上查看</string>
     <string name="vs_camera">主机摄像头（实验性）</string>
-    <string name="vs_camera_sub">HAL1 ROM：640×480 预览和拍照，支持后置/前置摄像头。需要授权并完全重启虚拟机。AEmulator Plus 进入后台时摄像头会关闭；请重新打开客户机的相机应用。不支持录像。</string>
+    <string name="vs_camera_sub">HAL1 ROM：640×480 预览和拍照，支持后置/前置摄像头。需要授权并完全重启虚拟机。NETVM 进入后台时摄像头会关闭；请重新打开客户机的相机应用。不支持录像。</string>
     <string name="vs_microphone">主机麦克风（实验性）</string>
-    <string name="vs_microphone_sub">客户机应用可通过手机麦克风录音（录音机、备忘录）。需要授权并完全重启虚拟机。AEmulator Plus 进入后台时录音会停止；请重新打开客户机的录音应用。仅支持 4.x ROM。</string>
+    <string name="vs_microphone_sub">客户机应用可通过手机麦克风录音（录音机、备忘录）。需要授权并完全重启虚拟机。NETVM 进入后台时录音会停止；请重新打开客户机的录音应用。仅支持 4.x ROM。</string>
     <string name="microphone_permission_denied">麦克风权限被拒绝。客户机应用将录制静音；请在 Android 应用设置中授予权限，并完全重启虚拟机后重试。</string>
     <string name="camera_permission_denied">摄像头权限被拒绝。ROM 将在无法访问主机摄像头的情况下启动；请在 Android 应用设置中授予权限，并完全重启虚拟机后重试。</string>
     <string name="vs_skip_setup">跳过设置向导</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">记录 GL 调用（用于问题报告）</string>
     <string name="vs_gl_trace_sub">在内存里保留 GPU 桥最近 16,000 次调用，含每次绘制的 GL 错误与状态，并作为 gl-trace.txt 加入日志导出。会略微拖慢渲染，平时请保持关闭。先打开渲染异常的那个界面，再导出日志。下次启动生效。</string>
     <string name="vs_folder_share">文件夹共享</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">额外启动属性</string>
     <string name="vs_boot_props_sub">每行一个 key=value，开机时像手机的 bootloader 一样传给系统（MIUI 会据此选择机型名、地区、壁纸和预装应用）。用 getprop 从真机复制，例如 ro.boot.hwc、ro.boot.hwversion、ro.boot.product.hardware.sku。下次开机生效。</string>
     <string name="vs_wifi_network_n">网络 %1$d</string>

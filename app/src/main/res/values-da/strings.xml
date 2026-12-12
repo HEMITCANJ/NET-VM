@@ -14,7 +14,7 @@
     <string name="name">Navn</string>
     <string name="save">Gem</string>
     <string name="storage_title">Delt mappe til systemer</string>
-    <string name="storage_text">Tillad adgang til alle filer: så ligger hvert systems hukommelseskort i mappen AEmulator i det interne lager – praktisk til APK-filer, musik og fotos.</string>
+    <string name="storage_text">Tillad adgang til alle filer: så ligger hvert systems hukommelseskort i mappen NETVM i det interne lager – praktisk til APK-filer, musik og fotos.</string>
     <string name="allow">Tillad</string>
     <string name="empty_title">Ingen systemer endnu</string>
     <string name="empty_text">Tilføj ARM-firmware til Android 1.0–17: en recovery-ZIP, et Odin-arkiv (.tar.md5), system.img eller et fabriksimage.</string>
@@ -108,7 +108,7 @@
     <string name="as_orig_sub">Skaberen af Desire HD- og One M7-emulatorerne, som dette projekt voksede ud af</string>
     <string name="as_github">Kildekode på GitHub</string>
     <string name="as_version">Version %1$s</string>
-    <string name="as_about">AEmulator Plus kører klassisk Android-firmware på moderne telefoner. Gratis og open source.</string>
+    <string name="as_about">NETVM kører klassisk Android-firmware på moderne telefoner. Gratis og open source.</string>
     <string name="log_copy">Kopiér</string>
     <string name="log_export">Eksportér .log</string>
     <string name="log_copied">Kopieret til udklipsholderen</string>
@@ -255,9 +255,9 @@
     <string name="update_download_error">Download mislykkedes: %1$s</string>
     <string name="update_open_github">Se på GitHub</string>
     <string name="vs_camera">Værtens kamera (eksperimentelt)</string>
-    <string name="vs_camera_sub">HAL1-ROM\'er: 640×480-forhåndsvisning og fotos, bagside-/frontkamera. Kræver tilladelse og en fuld genstart af den virtuelle maskine. Kameraet lukker, når AEmulator Plus går i baggrunden; åbn gæstens kameraapp igen. Video optages i 640×480.</string>
+    <string name="vs_camera_sub">HAL1-ROM\'er: 640×480-forhåndsvisning og fotos, bagside-/frontkamera. Kræver tilladelse og en fuld genstart af den virtuelle maskine. Kameraet lukker, når NETVM går i baggrunden; åbn gæstens kameraapp igen. Video optages i 640×480.</string>
     <string name="vs_microphone">Værtens mikrofon (eksperimentelt)</string>
-    <string name="vs_microphone_sub">Gæstens apps optager fra telefonens mikrofon (diktafon, noter). Kræver tilladelse og en fuld genstart af den virtuelle maskine. Optagelsen stopper, når AEmulator Plus går i baggrunden; åbn gæstens diktafonapp igen. Kun 4.x-ROM\'er.</string>
+    <string name="vs_microphone_sub">Gæstens apps optager fra telefonens mikrofon (diktafon, noter). Kræver tilladelse og en fuld genstart af den virtuelle maskine. Optagelsen stopper, når NETVM går i baggrunden; åbn gæstens diktafonapp igen. Kun 4.x-ROM\'er.</string>
     <string name="microphone_permission_denied">Mikrofontilladelse afvist. Gæstens apps optager stilhed; giv tilladelse i Androids appindstillinger, og genstart den virtuelle maskine helt for at prøve igen.</string>
     <string name="vs_sim_title">SIM-kort</string>
     <string name="vs_sim_present">SIM-kort isat</string>
@@ -585,7 +585,7 @@
     <string name="vs_gl_trace">Log GL-kald (til fejlrapporter)</string>
     <string name="vs_gl_trace_sub">Holder de seneste 16.000 kald til GPU-broen med GL-fejlen og tilstanden for hver tegning i hukommelsen og tilføjer dem til log-eksporten som gl-trace.txt. Sænker tegningen lidt, så lad den normalt være slået fra. Åbn den skærm, der tegnes forkert, og eksportér derefter logfilerne. Gælder ved næste start.</string>
     <string name="vs_folder_share">Mappedeling</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Ekstra opstartsegenskaber</string>
     <string name="vs_boot_props_sub">Én key=value pr. linje, sendes til systemet ved opstart som telefonens bootloader gør (MIUI vælger navn, region, baggrunde og forudinstallerede apps ud fra dem). Kopiér dem fra den rigtige telefon med getprop, f.eks. ro.boot.hwc, ro.boot.hwversion og ro.boot.product.hardware.sku. Anvendes ved næste opstart.</string>
     <string name="vs_wifi_network_n">Netværk %1$d</string>

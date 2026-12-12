@@ -15,7 +15,7 @@
     <string name="name">Nomi</string>
     <string name="save">Saqlash</string>
     <string name="storage_title">Tizimlar uchun umumiy papka</string>
-    <string name="storage_text">Barcha fayllarga ruxsat bering: shunda har bir tizimning xotira kartasi ichki xotiradagi AEmulator papkasida boʻladi — APK, musiqa va suratlar uchun qulay.</string>
+    <string name="storage_text">Barcha fayllarga ruxsat bering: shunda har bir tizimning xotira kartasi ichki xotiradagi NETVM papkasida boʻladi — APK, musiqa va suratlar uchun qulay.</string>
     <string name="allow">Ruxsat berish</string>
     <string name="empty_title">Hozircha tizimlar yoʻq</string>
     <string name="empty_text">Android 1.0–17 uchun ARM proshivkasini qoʻshing; tiklash ZIP-fayli, Odin arxivi (.tar.md5), system.img yoki zavod obrazi.</string>
@@ -109,7 +109,7 @@
     <string name="as_orig_sub">Ushbu loyiha asos boʻlgan Desire HD va One M7 emulyatorlarining yaratuvchisi</string>
     <string name="as_github">GitHub’dagi manba kodi</string>
     <string name="as_version">Versiya %1$s</string>
-    <string name="as_about">AEmulator Plus klassik Android proshivkalarini zamonaviy telefonlarda ishga tushiradi. Bepul va ochiq manbali.</string>
+    <string name="as_about">NETVM klassik Android proshivkalarini zamonaviy telefonlarda ishga tushiradi. Bepul va ochiq manbali.</string>
     <string name="log_copy">Nusxalash</string>
     <string name="log_export">.log eksport qilish</string>
     <string name="log_copied">Vaqtinchalik xotiraga nusxalandi</string>
@@ -256,9 +256,9 @@
     <string name="update_download_error">Yuklab olish amalga oshmadi: %1$s</string>
     <string name="update_open_github">GitHub’da koʻrish</string>
     <string name="vs_camera">Xost kamerasi (tajribaviy)</string>
-    <string name="vs_camera_sub">HAL1 ROMlar: 640×480 koʻrish oynasi va suratlar, orqa/old kamera. Ruxsat va VM ni toʻliq qayta ishga tushirish talab qilinadi. AEmulator Plus fonga oʻtganda kamera yopiladi; mehmon kamera ilovasini qayta oching. Video 640×480 da yozib olinadi.</string>
+    <string name="vs_camera_sub">HAL1 ROMlar: 640×480 koʻrish oynasi va suratlar, orqa/old kamera. Ruxsat va VM ni toʻliq qayta ishga tushirish talab qilinadi. NETVM fonga oʻtganda kamera yopiladi; mehmon kamera ilovasini qayta oching. Video 640×480 da yozib olinadi.</string>
     <string name="vs_microphone">Xost mikrofoni (tajribaviy)</string>
-    <string name="vs_microphone_sub">Mehmon ilovalar telefon mikrofonidan yozib oladi (ovoz yozgich, eslatmalar). Ruxsat va VM ni toʻliq qayta ishga tushirish talab qilinadi. AEmulator Plus fonga oʻtganda yozuv toʻxtaydi; mehmon yozgich ilovasini qayta oching. Faqat 4.x ROMlar uchun.</string>
+    <string name="vs_microphone_sub">Mehmon ilovalar telefon mikrofonidan yozib oladi (ovoz yozgich, eslatmalar). Ruxsat va VM ni toʻliq qayta ishga tushirish talab qilinadi. NETVM fonga oʻtganda yozuv toʻxtaydi; mehmon yozgich ilovasini qayta oching. Faqat 4.x ROMlar uchun.</string>
     <string name="microphone_permission_denied">Mikrofonga ruxsat rad etildi. Mehmon ilovalar sukunatni yozib oladi; Android ilova sozlamalarida ruxsat bering va qayta urinish uchun VM ni toʻliq qayta ishga tushiring.</string>
     <string name="vs_sim_title">SIM-kartalar</string>
     <string name="vs_sim_present">SIM-karta kiritilgan</string>
@@ -588,7 +588,7 @@
     <string name="vs_gl_trace">GL chaqiruvlarini yozib olish (xato hisobotlari uchun)</string>
     <string name="vs_gl_trace_sub">Xotirada GPU ko‘prigining oxirgi 16 000 chaqiruvini GL xatosi va har bir chizish holati bilan saqlaydi va ularni jurnal eksportiga gl-trace.txt sifatida qo‘shadi. Chizishni biroz sekinlashtiradi, shuning uchun odatda o‘chirilgan qoldiring. Noto‘g‘ri chiziladigan ekranni oching, so‘ng jurnallarni eksport qiling. Keyingi ishga tushishda kuchga kiradi.</string>
     <string name="vs_folder_share">Jildni ulashish</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Qoʻshimcha yuklash xossalari</string>
     <string name="vs_boot_props_sub">Har satrda bitta key=value, telefonning bootloader\'i kabi yuklashda tizimga beriladi (MIUI nom, hudud, fon rasmlari va oldindan o\'rnatilgan ilovalarni shulardan tanlaydi). Ularni haqiqiy telefondan getprop bilan ko\'chiring, mas. ro.boot.hwc, ro.boot.hwversion va ro.boot.product.hardware.sku. Keyingi yuklashda qo\'llanadi.</string>
     <string name="vs_wifi_network_n">Tarmoq %1$d</string>

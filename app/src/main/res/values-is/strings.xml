@@ -14,7 +14,7 @@
     <string name="name">Heiti</string>
     <string name="save">Vista</string>
     <string name="storage_title">Sameiginleg mappa fyrir kerfi</string>
-    <string name="storage_text">Leyfðu aðgang að öllum skrám: þá er minniskort hvers kerfis í AEmulator-möppunni í innri geymslu — þægilegt fyrir APK-skrár, tónlist og myndir.</string>
+    <string name="storage_text">Leyfðu aðgang að öllum skrám: þá er minniskort hvers kerfis í NETVM-möppunni í innri geymslu — þægilegt fyrir APK-skrár, tónlist og myndir.</string>
     <string name="allow">Leyfa</string>
     <string name="empty_title">Engin kerfi enn</string>
     <string name="empty_text">Bættu við ARM-fastbúnaði fyrir Android 1.0–17: recovery-ZIP, Odin-safnskrá (.tar.md5), system.img eða verksmiðjumynd.</string>
@@ -108,7 +108,7 @@
     <string name="as_orig_sub">Höfundur Desire HD- og One M7-hermanna sem þetta verkefni þróaðist út frá</string>
     <string name="as_github">Frumkóði á GitHub</string>
     <string name="as_version">Útgáfa %1$s</string>
-    <string name="as_about">AEmulator Plus keyrir klassískan Android-fastbúnað á nútímasímum. Ókeypis og með opnum hugbúnaði.</string>
+    <string name="as_about">NETVM keyrir klassískan Android-fastbúnað á nútímasímum. Ókeypis og með opnum hugbúnaði.</string>
     <string name="log_copy">Afrita</string>
     <string name="log_export">Flytja út .log</string>
     <string name="log_copied">Afritað á klippiborð</string>
@@ -255,9 +255,9 @@
     <string name="update_download_error">Niðurhal mistókst: %1$s</string>
     <string name="update_open_github">Skoða á GitHub</string>
     <string name="vs_camera">Myndavél hýsils (á tilraunastigi)</string>
-    <string name="vs_camera_sub">HAL1-ROM: 640×480 forskoðun og ljósmyndir, aftari/fremri myndavél. Krefst heimildar og fullrar endurræsingar sýndarvélarinnar. Myndavélin lokast þegar AEmulator Plus fer í bakgrunn; opnaðu myndavélarforrit gestsins aftur. Myndskeið eru tekin upp í 640×480.</string>
+    <string name="vs_camera_sub">HAL1-ROM: 640×480 forskoðun og ljósmyndir, aftari/fremri myndavél. Krefst heimildar og fullrar endurræsingar sýndarvélarinnar. Myndavélin lokast þegar NETVM fer í bakgrunn; opnaðu myndavélarforrit gestsins aftur. Myndskeið eru tekin upp í 640×480.</string>
     <string name="vs_microphone">Hljóðnemi hýsils (á tilraunastigi)</string>
-    <string name="vs_microphone_sub">Forrit gests taka upp úr hljóðnema símans (upptökuforrit, minnismiðar). Krefst heimildar og fullrar endurræsingar sýndarvélarinnar. Upptöku lýkur þegar AEmulator Plus fer í bakgrunn; opnaðu upptökuforrit gestsins aftur. Aðeins 4.x ROM.</string>
+    <string name="vs_microphone_sub">Forrit gests taka upp úr hljóðnema símans (upptökuforrit, minnismiðar). Krefst heimildar og fullrar endurræsingar sýndarvélarinnar. Upptöku lýkur þegar NETVM fer í bakgrunn; opnaðu upptökuforrit gestsins aftur. Aðeins 4.x ROM.</string>
     <string name="microphone_permission_denied">Heimild fyrir hljóðnema hafnað. Forrit gests taka upp þögn; veittu heimild í stillingum Android-forritsins og endurræstu sýndarvélina að fullu til að reyna aftur.</string>
     <string name="vs_sim_title">SIM-kort</string>
     <string name="vs_sim_present">SIM-kort í</string>
@@ -584,7 +584,7 @@
     <string name="vs_gl_trace">Skrá GL-köll (fyrir villutilkynningar)</string>
     <string name="vs_gl_trace_sub">Heldur síðustu 16 000 köllum GPU-brúarinnar með GL-villunni og stöðu hverrar teikningar í minni og bætir þeim við annálaútflutninginn sem gl-trace.txt. Hægir aðeins á teikningu, svo hafðu það venjulega slökkt. Opnaðu skjáinn sem teiknast rangt og flyttu svo út annálana. Gildir við næstu ræsingu.</string>
     <string name="vs_folder_share">Deiling möppu</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">Viðbótar ræsingareiginleikar</string>
     <string name="vs_boot_props_sub">Eitt key=value á hverri línu, sent kerfinu við ræsingu eins og stýrikerfisræsir síma gerir (MIUI velur nafn, svæði, bakgrunna og foruppsett forrit út frá þeim). Afritaðu þau af alvöru símanum með getprop, t.d. ro.boot.hwc, ro.boot.hwversion og ro.boot.product.hardware.sku. Tekur gildi við næstu ræsingu.</string>
     <string name="vs_wifi_network_n">Net %1$d</string>

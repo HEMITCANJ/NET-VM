@@ -15,7 +15,7 @@
     <string name="name">नाम</string>
     <string name="save">सहेजें</string>
     <string name="storage_title">सिस्टम के लिए साझा फ़ोल्डर</string>
-    <string name="storage_text">सभी फ़ाइलों की अनुमति दें: हर सिस्टम का मेमोरी कार्ड आंतरिक स्टोरेज के AEmulator फ़ोल्डर में रहेगा — APK, संगीत और फ़ोटो रखने में आसान।</string>
+    <string name="storage_text">सभी फ़ाइलों की अनुमति दें: हर सिस्टम का मेमोरी कार्ड आंतरिक स्टोरेज के NETVM फ़ोल्डर में रहेगा — APK, संगीत और फ़ोटो रखने में आसान।</string>
     <string name="allow">अनुमति दें</string>
     <string name="empty_title">अभी कोई सिस्टम नहीं</string>
     <string name="empty_text">Android 2.3–6.0 का ARM फ़र्मवेयर जोड़ें: रिकवरी ZIP, Odin आर्काइव (.tar.md5), system.img या फ़ैक्टरी इमेज।</string>
@@ -92,7 +92,7 @@
     <string name="as_orig_sub">Desire HD और One M7 एमुलेटर के निर्माता, जिनसे यह प्रोजेक्ट बना</string>
     <string name="as_github">GitHub पर सोर्स कोड</string>
     <string name="as_version">संस्करण %1$s</string>
-    <string name="as_about">AEmulator Plus आधुनिक फ़ोनों पर पुराने Android फ़र्मवेयर चलाता है। मुफ़्त और ओपन सोर्स।</string>
+    <string name="as_about">NETVM आधुनिक फ़ोनों पर पुराने Android फ़र्मवेयर चलाता है। मुफ़्त और ओपन सोर्स।</string>
     <string name="vs_memory_mode">मेमोरी प्रबंधन</string>
     <string name="vs_memory_light">हल्का</string>
     <string name="vs_memory_medium">मध्यम</string>
@@ -222,9 +222,9 @@
     <string name="update_download_error">डाउनलोड विफल: %1$s</string>
     <string name="update_open_github">GitHub पर देखें</string>
     <string name="vs_camera">होस्ट कैमरा (प्रायोगिक)</string>
-    <string name="vs_camera_sub">HAL1 ROM: 640×480 प्रीव्यू और फ़ोटो, पीछे/आगे का कैमरा। अनुमति और VM को पूरी तरह रीस्टार्ट करना ज़रूरी है। AEmulator Plus के बैकग्राउंड में जाने पर कैमरा बंद हो जाता है; गेस्ट का कैमरा ऐप फिर से खोलें। वीडियो रिकॉर्डिंग नहीं।</string>
+    <string name="vs_camera_sub">HAL1 ROM: 640×480 प्रीव्यू और फ़ोटो, पीछे/आगे का कैमरा। अनुमति और VM को पूरी तरह रीस्टार्ट करना ज़रूरी है। NETVM के बैकग्राउंड में जाने पर कैमरा बंद हो जाता है; गेस्ट का कैमरा ऐप फिर से खोलें। वीडियो रिकॉर्डिंग नहीं।</string>
     <string name="vs_microphone">होस्ट माइक्रोफ़ोन (प्रायोगिक)</string>
-    <string name="vs_microphone_sub">गेस्ट ऐप फ़ोन के माइक्रोफ़ोन से रिकॉर्ड करते हैं (वॉइस रिकॉर्डर, नोट्स)। अनुमति और VM का पूरा रीस्टार्ट ज़रूरी है। AEmulator Plus के बैकग्राउंड में जाने पर रिकॉर्डिंग रुक जाती है; गेस्ट का रिकॉर्डर ऐप फिर से खोलें। सिर्फ़ 4.x ROM।</string>
+    <string name="vs_microphone_sub">गेस्ट ऐप फ़ोन के माइक्रोफ़ोन से रिकॉर्ड करते हैं (वॉइस रिकॉर्डर, नोट्स)। अनुमति और VM का पूरा रीस्टार्ट ज़रूरी है। NETVM के बैकग्राउंड में जाने पर रिकॉर्डिंग रुक जाती है; गेस्ट का रिकॉर्डर ऐप फिर से खोलें। सिर्फ़ 4.x ROM।</string>
     <string name="microphone_permission_denied">माइक्रोफ़ोन अनुमति अस्वीकार कर दी गई। गेस्ट ऐप सन्नाटा रिकॉर्ड करेंगे; Android ऐप सेटिंग में अनुमति दें और VM को पूरी तरह रीस्टार्ट करें।</string>
     <string name="camera_permission_denied">कैमरा अनुमति अस्वीकार कर दी गई। ROM होस्ट कैमरा की पहुँच के बिना बूट होगा; दोबारा कोशिश करने के लिए Android ऐप सेटिंग में अनुमति दें और VM को पूरी तरह रीस्टार्ट करें।</string>
     <string name="vs_skip_setup">सेटअप विज़ार्ड छोड़ें</string>
@@ -577,7 +577,7 @@
     <string name="vs_gl_trace">GL कॉल रिकॉर्ड करें (बग रिपोर्ट के लिए)</string>
     <string name="vs_gl_trace_sub">GPU ब्रिज के अंतिम 16,000 कॉल GL त्रुटि और हर ड्रॉइंग की स्थिति के साथ मेमोरी में रखता है और उन्हें लॉग एक्सपोर्ट में gl-trace.txt के रूप में जोड़ता है। ड्रॉइंग को थोड़ा धीमा करता है, इसलिए सामान्यतः इसे बंद रखें। जो स्क्रीन गलत बनती है उसे खोलें, फिर लॉग एक्सपोर्ट करें। अगले स्टार्ट पर लागू होता है।</string>
     <string name="vs_folder_share">फ़ोल्डर साझा करना</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/NETVM &lt;-&gt; /sdcard/NETVM</string>
     <string name="vs_boot_props">अतिरिक्त बूट प्रॉपर्टीज़</string>
     <string name="vs_boot_props_sub">प्रति पंक्ति एक key=value, बूट पर सिस्टम को दिया जाता है जैसे फ़ोन का बूटलोडर करता है (MIUI इनसे नाम, क्षेत्र, वॉलपेपर और प्रीइंस्टॉल ऐप चुनता है)। असली फ़ोन से getprop द्वारा कॉपी करें, जैसे ro.boot.hwc, ro.boot.hwversion और ro.boot.product.hardware.sku। अगले बूट पर लागू होगा।</string>
     <string name="vs_wifi_network_n">नेटवर्क %1$d</string>
